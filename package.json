@@ -1,7 +1,7 @@
 {
   "name": "frameassay",
-  "version": "0.1.0",
-  "description": "Private, in-browser image inspection with pixel models and signed Content Credentials.",
+  "version": "0.2.0",
+  "description": "Inspect signed Content Credentials and pixel signals in photos and video frames locally.",
   "type": "module",
   "private": true,
   "engines": {
@@ -13,7 +13,10 @@
     "check": "node node_modules/typescript/bin/tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
-    "start": "python3 serve.py"
+    "start": "python3 serve.py",
+    "test:web": "node tests/web.mjs && node tests/resilience.mjs",
+    "test:results": "node scripts/results.mjs",
+    "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
     "@contentauth/c2pa-web": "0.17.5",

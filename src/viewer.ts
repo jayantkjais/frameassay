@@ -7,6 +7,7 @@ const view = node('viewport');
 const lens = node('lens');
 const cross = node('cross');
 const area = node('focusArea');
+const guide = node('lensLine');
 const picture = node<HTMLImageElement>('picture');
 export const player = node<HTMLVideoElement>('player');
 const zoom = node<HTMLButtonElement>('zoom');
@@ -38,15 +39,29 @@ function draw() {
     area.style.width = rect.width*box.width+'px';
     area.style.height = rect.height*box.height+'px';
   }
-  if (lens.hidden || picture.hidden) return;
+  if (lens.hidden || picture.hidden || !picture.complete || !picture.naturalWidth) return;
   const radius = lens.offsetWidth/2 + 4;
   const dx = view.clientWidth, dy = view.clientHeight;
   const x = box.x + point.x * box.width;
   const y = box.y + point.y * box.height;
-  lens.style.left = between(x,radius,dx-radius)+'px';
-  lens.style.top = between(y,radius,dy-radius)+'px';
-  cross.style.left = lens.style.left;
-  cross.style.top = lens.style.top;
+  // Show the sampled point beside the enlarged detail, keeping the full
+  // subject visible even when the reader is using a finger on the screen.
+  const separate = !!example && dx>=410 && dy>=240;
+  const gap=Math.min(dx*.32, radius*2.4);
+  const lx=between(separate?x+(x<dx*.54?gap:-gap):x,radius,dx-radius);
+  const ly=between(separate?y-dy*.095:y,radius,dy-radius);
+  lens.style.left=lx+'px';
+  lens.style.top=ly+'px';
+  cross.style.left=(separate?x:lx)+'px';
+  cross.style.top=(separate?y:ly)+'px';
+  cross.classList.toggle('origin',separate);
+  guide.hidden=!separate;
+  if (separate) {
+    guide.style.left=x+'px';
+    guide.style.top=y+'px';
+    guide.style.width=Math.hypot(lx-x,ly-y)+'px';
+    guide.style.transform='rotate('+Math.atan2(ly-y,lx-x)+'rad)';
+  }
   const canvas = lens.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   const scale = 2.8*box.width/picture.naturalWidth*canvas.width/lens.clientWidth;
@@ -59,16 +74,18 @@ function draw() {
 function schedule() {
   if (!frameRequest) frameRequest = requestAnimationFrame(draw);
 }
-function setLoupe(on:boolean) {
+function setLoupe(on:boolean, passive=false) {
   lens.hidden = cross.hidden = !on;
+  guide.hidden = true;
   zoom.setAttribute('aria-pressed',String(on));
   view.classList.toggle('zooming',on);
   view.tabIndex = on ? 0 : -1;
   view.setAttribute('role',on ? 'group':'presentation');
+  view.classList.toggle('hinting',on && passive);
   if (on) {
     view.setAttribute('aria-label','Magnified view. Drag or press arrow keys to move. Escape to stop.');
-    hint.textContent='Drag or use arrow keys to move the lens';
-    view.focus({preventScroll:true});
+    hint.textContent=passive?'Drag to inspect · 2.8×':'Drag or use arrow keys to move the lens';
+    if (!passive) view.focus({preventScroll:true});
   } else view.removeAttribute('aria-label');
   hint.hidden = !on;
   node('sampleTitle').hidden = on || !example || !player.hidden;
@@ -87,9 +104,11 @@ export function highlight(region?: Rect) {
 
 export function showMedia(url:string, video:boolean, sample?:Example) {
   player.pause();
+  player.onplay=null;
+  player.onloadedmetadata=schedule;
   example = sample;
   highlight();
-  point = sample?.url==='fox.jpg' ? {x:.26,y:.3} : {x:.5,y:.5};
+  point = sample?.url==='fox.jpg' ? {x:.284,y:.321} : {x:.5,y:.5};
   zoom.hidden = picture.hidden = video;
   player.hidden = !video;
   player.removeAttribute('src');
@@ -105,7 +124,8 @@ export function showMedia(url:string, video:boolean, sample?:Example) {
     picture.src = url;
   }
   player.load();
-  setLoupe(false);
+  const initial=sample?.url==='fox.jpg' && matchMedia('(min-width: 851px) and (pointer:fine)').matches;
+  setLoupe(initial,true);
 }
 
 export function jump(time: number) {
@@ -117,7 +137,7 @@ export function jump(time: number) {
 export function prepareViewer(select: (index: number) => void) {
   node('strip').innerHTML = examples.map((sample,i) =>
     '<button class="thumb" data-example="'+i+'" aria-label="Preview '+sample.label+'" aria-pressed="'+(i===0)+'">'+
-    '<img src="./examples/'+(sample.poster ?? sample.url)+'" alt="">'+(sample.poster ? icon('play'):'')+'</button>').join('');
+    '<img src="./examples/'+sample.url+'.thumb.jpg" alt="">'+(sample.poster ? icon('play'):'')+'</button>').join('');
   node('strip').addEventListener('click',e=>{
     const b=(e.target as Element).closest<HTMLButtonElement>('[data-example]');
     if (b) select(Number(b.dataset.example));
@@ -145,7 +165,8 @@ export function prepareViewer(select: (index: number) => void) {
   };
   full.onclick = e => { if (e.target === full) full.close(); };
   const move = (e: PointerEvent) => {
-    if (lens.hidden || (e.type==='pointermove' && e.pointerType==='touch' && !e.buttons)) return;
+    if (lens.hidden || (e.type==='pointermove' && !e.buttons && (e.pointerType==='touch' || view.classList.contains('hinting')))) return;
+    if (!picture.complete || !picture.naturalWidth) return;
     const page = view.getBoundingClientRect(), box = position();
     if (!(box.width > 0)) return;
     point = {x:between((e.clientX-page.left-box.x)/box.width,0,1),y:between((e.clientY-page.top-box.y)/box.height,0,1)};
@@ -153,10 +174,11 @@ export function prepareViewer(select: (index: number) => void) {
   };
   view.onpointerdown = e => {
     if (lens.hidden) return;
+    view.classList.remove('hinting');
     view.setPointerCapture(e.pointerId);
     move(e);
   };
-  view.onpointermove = move;
+  view.onpointermove = e=>{ if(e.buttons) move(e); };
   view.onkeydown = e => {
     if (lens.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); setLoupe(false); zoom.focus(); return; }
@@ -182,5 +204,5 @@ export function previewExample(index:number) {
     button.setAttribute('aria-pressed',String(Number(button.dataset.example)===index));
   }
   showMedia('./examples/'+item.url,!!item.poster,item);
-  announce(item.label+' selected. Choose Check example to analyze it.');
+  announce(item.label+' selected. Choose Example report to see the recorded result.');
 }

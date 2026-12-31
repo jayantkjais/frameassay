@@ -3,6 +3,7 @@ import models from '../models.lock.json';
 import { verify } from './cred.ts';
 import { identify, maxBytes, maxPixels, maxVideoBytes, sha256, container } from './files.ts';
 import type { Credential, Format, ModelID, PixelReport, Rect, WorkerMessage, WorkerRequest, Frame, Mode } from './types.ts';
+import { readModel } from './weights.ts';
 import { cornerHint, limitations } from './visual.ts';
 
 import { modelIDs } from './policy.ts';
@@ -75,17 +76,21 @@ function preprocess(img:ImageBitmap,id:ModelID,view?:Rect) {
 async function score(ort:typeof Ort, session:Ort.InferenceSession, image:ImageBitmap, id:ModelID, view?:Rect) {
   const {size,data,window} = preprocess(image,id,view);
   const input = new ort.Tensor('float32',data,[1,3,size,size]);
-  const outputs = await session.run({[session.inputNames[0]!]: input});
-  const out = outputs[session.outputNames[0]!]!;
-  const values = out.data as Float32Array;
-  // PE exports two logits, fake first. Frontier's published calibration includes a bias.
-  let logit = values[0]!;
-  if (id === 'pe_small') logit -= values[1]!;
-  if (id === 'frontier') logit -= 0.7403357915937764;
-  input.dispose();
-  out.dispose();
-  if (!Number.isFinite(logit)) throw new Error('Invalid model output');
-  return { score:1/(1+Math.exp(-logit)), window };
+  let outputs:Ort.InferenceSession.OnnxValueMapType|undefined;
+  try {
+    outputs = await session.run({[session.inputNames[0]!]: input});
+    const out = outputs[session.outputNames[0]!]!;
+    const values = out.data as Float32Array;
+    // PE exports two logits, fake first. Frontier's calibration includes a bias.
+    let logit = values[0]!;
+    if (id === 'pe_small') logit -= values[1]!;
+    if (id === 'frontier') logit -= 0.7403357915937764;
+    if (!Number.isFinite(logit)) throw new Error('Invalid model output');
+    return { score:1/(1+Math.exp(-logit)), window };
+  } finally {
+    input.dispose();
+    if (outputs) for (const value of Object.values(outputs)) value.dispose();
+  }
 }
 
 // A dedicated worker is created for each file. Sessions are shared between
@@ -94,13 +99,8 @@ const sessions = new Map<ModelID, Promise<Ort.InferenceSession>>();
 
 async function load(id: ModelID, ort: typeof Ort) {
   const model = models.find(m => m.id === id)!;
-  const response = await fetch(new URL('./weights/'+id+'.onnx',import.meta.url));
-  if (!response.ok) throw new Error('Model is missing.');
-  const buffer = await response.arrayBuffer();
-  if (buffer.byteLength !== model.bytes || await sha256(buffer) !== model.sha256) {
-    throw new Error('Model integrity check failed.');
-  }
-  return ort.InferenceSession.create(new Uint8Array(buffer),{
+  const verified = await readModel(model,progress);
+  return ort.InferenceSession.create(verified,{
     executionProviders:['wasm'], graphOptimizationLevel:id==='smaug'?'disabled':'all'
   });
 }
@@ -174,6 +174,12 @@ async function provenance(blob: Blob, format: Format): Promise<Credential> {
   catch { return unavailable; }
 }
 
+// Keep the potentially large byte buffer out of the long-lived inspection scope.
+async function identifyAndHash(source:File,video:Format|undefined) {
+  const bytes=await source.arrayBuffer();
+  return {format:video??identify(new Uint8Array(bytes)).format,digest:await sha256(bytes)};
+}
+
 async function inspect({source,region,clip,mode}: WorkerRequest) {
   const video = container(new Uint8Array(await source.slice(0,64).arrayBuffer()));
   if (video && !clip || !video && clip) throw new Error('The file format does not match the selected media.');
@@ -181,10 +187,8 @@ async function inspect({source,region,clip,mode}: WorkerRequest) {
   steps = 2 + (clip ? 0 : 4) + (clip?.frames.length ?? 1) * modelIDs(clip ? 'standard' : mode).length * 2;
   done = 0;
   progress('Identifying this file');
-  const bytes = await source.arrayBuffer();
-  const format = video ?? identify(new Uint8Array(bytes)).format;
+  const {format,digest}=await identifyAndHash(source,video);
   const blob = source.slice(0,source.size,format);
-  const digest = await sha256(bytes);
   done++;
   const credential:Credential = region ? {status:'unavailable',action:'unspecified'} : await provenance(blob,format);
   done++;

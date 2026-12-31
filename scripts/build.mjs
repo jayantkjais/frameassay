@@ -1,3 +1,4 @@
+import { manifest } from './manifest.mjs';
 import { build } from 'esbuild-wasm';
 import { copyFile, mkdir, readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -37,7 +38,8 @@ for (const name of ['ort.wasm.min.mjs', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-
 await copy(c2pa + 'resources/c2pa_bg.wasm', 'dist/runtime/c2pa.wasm');
 await copy('models.lock.json', 'dist/models.lock.json');
 await build({
-  entryPoints: ['src/app.ts', 'src/inspect.ts'],
+  entryPoints: ['src/app.ts', 'src/inspect.ts', 'src/signed-worker.ts'],
   outdir: 'dist', format: 'esm', bundle: true, target: 'es2022',
   legalComments: 'eof', logLevel: 'silent', minify: false
 });
+await manifest();

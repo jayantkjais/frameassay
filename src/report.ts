@@ -105,13 +105,13 @@ export function timeline(clip:Clip,thumbs:string[],selected:number) {
       const repeat = frame.repeatOf !== undefined;
       const label = repeat ? 'Repeat' : names[d.kind];
       return `<button aria-pressed="${i===selected}" data-frame="${i}" class="${repeat?'neutral':tone(d.kind)}">
-        <img src="${thumbs[i]}" alt=""><span>${duration(frame.time)}</span><small>${label}</small></button>`;
+        <img src="${escapeText(thumbs[i]??'')}" alt=""><span>${duration(frame.time)}</span><small>${label}</small></button>`;
     }).join('')}</div>
     <p>Choose a frame to view its scores. Similar frames count once.</p>
     <button class="text-action" id="still">Inspect current video frame ${icon('crop')}</button>`;
 }
 
-export function renderReport(result: Result, selected:number, elapsed:number, derived=false) {
+export function renderReport(result: Result, selected:number, elapsed:number|null, derived=false) {
   const d = decide(result);
   const [state,body]=credentialText(result.credential);
   const signed = d.kind.startsWith('signed-');
@@ -122,17 +122,21 @@ export function renderReport(result: Result, selected:number, elapsed:number, de
       '<button class="text-action" data-info="credentials">About signed records '+icon('right')+'</button>','signed',signed);
   const source = signed && result.credential.signer ? '<span class="source">'+escapeText(result.credential.signer)+'</span>' : '';
   return `<div class="outcome ${tone(d.kind)}">
-      <div class="row"><p>${media} result · ${(elapsed/1000).toFixed(1)}s</p><button class="text-action" data-reset>${icon('close')} Clear</button></div>
-      <h1 tabindex="-1" id="outcome">${d.title}</h1>
+      <div class="row"><p>${elapsed===null ? "Recorded example" : media+" result · "+(elapsed/1000).toFixed(1)+"s"}</p><button class="text-action" data-reset>${icon('close')} Clear</button></div>
+      <h1 tabindex="-1" id="outcome">${escapeText(d.title)}</h1>
       ${source}<p class="finding">${d.detail}</p>
+      ${elapsed===null ? '<button class="text-action fresh" id="rerun">'+icon('flip')+' Run on this device</button>' :
+        (result.kind==='image' ? result.failed.length>0 : result.frames.some(frame=>frame.failed.length>0))
+          ? '<button class="text-action fresh" id="rerun">'+icon('flip')+' Retry incomplete checks</button>' : ''}
     </div>
     ${credential}
     <div id="readings">${frameMarkup(result,selected)}</div>
+    ${result.kind==='image'&&!result.region&&!derived ? '<div id="copyCheck"></div>' : ''}
     <div class="actions">
       <button class="button primary" data-choose>${icon('up')} New file</button>
       <button class="button secondary" id="export" data-info="save">${icon('down')} Save report</button>
     </div>
-    ${result.mode==='standard' ? '<button class="text-action more-check" id="extend">'+icon('plus')+(result.kind==='video'?'Check up to 12 frames':'Cross-check with a third model')+'</button>' : ''}
+    ${result.mode==='standard' ? '<button class="text-action more-check" id="extend">'+icon('plus')+(result.kind==='video'?'Check up to 12 frames':'Third model check · 181 MB')+'</button>' : ''}
     <p class="caution">Use this as a lead. Verify the source before making a decision about a person. <button data-info="limits">See limits</button></p>`;
 }
 
@@ -143,11 +147,11 @@ export function firstFrame(frames:Frame[]) {
 }
 
 export type Origin = {videoSha256:string; time:number};
-export function exportData(result:Result, elapsed:number, origin?:Origin) {
+export function exportData(result:Result, elapsed:number|null, origin?:Origin) {
   const frameMode = result.kind === 'video' ? 'standard' : result.mode;
   const {kind,...report} = result;
   return {
-    schema:'frameassay/v1', policy:ruleVersion, kind, elapsedMs:Math.round(elapsed), extractedFrom:origin,
+    schema:'frameassay/v1', policy:ruleVersion, kind, source:elapsed===null?'recorded-example':'on-device', elapsedMs:elapsed===null?null:Math.round(elapsed), extractedFrom:origin,
     decision:decide(result),
     modelVersions:models.filter(m=>modelIDs(frameMode).includes(m.id as Measurement['id'])),
     trustLists:trust, remoteLookups:false,

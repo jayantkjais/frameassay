@@ -18,6 +18,12 @@ Only a trusted active manifest can supply a signed result. A declared creation u
 
 A score of 90 is a model output on a 0–100 scale. There is no basis for interpreting it as a 90% probability of AI authorship.
 
+## Comparing two photos
+
+Both files get independent checks. The same SHA-256 means the bytes match. Different fingerprints alone do not say which file came first. Re-encoding can remove a signed record while leaving a picture visibly unchanged.
+
+For images of matching proportions, the [difference view](../src/differences.ts) compares opaque previews with a 512-pixel long edge. It averages the absolute differences between corresponding red, green and blue channels on a 0–255 scale. The displayed map multiplies each difference by six and clips at 255. The reported mean uses the original differences. The view tolerates about one pixel of aspect-ratio rounding and skips mismatched shapes. It cannot compensate for crops or camera movement. Compression, color conversion and resizing can all light up the map.
+
 ## Video evidence
 
 The [sampler](../src/sample.ts) partitions a clip into up to six intervals, or twelve in the longer check. It looks at up to three moments per interval. Selection favors visual detail and changes from the preceding scene, before any classifier runs. A chosen frame has at most 1,280 pixels along its long side. Similar frames count once in the clip decision. Timestamps refer to requested playback times. Exact decoded frames can vary between browsers.
@@ -37,7 +43,7 @@ This replays decisions from every stored response and validates report digests, 
 To rerun inference, obtain the samples you are permitted to use from the URLs in [holdout.json](../evaluation/holdout.json) under the recorded names. Source-specific terms apply. Media for these 326 files is excluded from the release. Keep the files and fresh output outside the repository.
 
 ```sh
-node scripts/benchmark.mjs /path/to/media /path/to/fresh.jsonl evaluation/holdout.json
+WEB_RUNTIME=1 node scripts/benchmark.mjs /path/to/media /path/to/fresh.jsonl evaluation/holdout.json
 node scripts/results.mjs /path/to/fresh.jsonl
 ```
 

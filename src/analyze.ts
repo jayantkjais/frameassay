@@ -61,8 +61,9 @@ async function capture(file:File, format:VideoKind, { signal, mode, update, prev
   const thumbnails: string[] = [];
   try {
     update('Reading video duration',0);
+    const loaded = waitFor(video,'loadedmetadata',signal);
     video.src = url;
-    await waitFor(video,'loadedmetadata',signal);
+    await loaded;
     const {duration, videoWidth:width, videoHeight:height} = video;
     if (!width || !height || width*height > 16777216 || Math.max(width,height) > 8192) {
       throw new Error('Choose a video at up to 16 megapixels per frame. A 4K recording works.');
@@ -116,8 +117,10 @@ export async function analyze(source: File, options: Options): Promise<Result> {
   const clip = description.video ? await capture(source,description.format,options) : undefined;
   const start = clip ? 0.15 : 0;
   let cleanup = () => {};
-  const worker = new Worker(new URL('./inspect.js',import.meta.url),{type:'module'});
+  let owned: Worker | undefined;
   try {
+    signal.throwIfAborted();
+    const worker = owned = new Worker(new URL('./inspect.js',import.meta.url),{type:'module'});
     return await new Promise<Result>((resolve,reject) => {
       const cancel = () => reject(signal.reason);
       const timeout = () => reject(new Error('The analysis stopped responding. Try standard mode or a smaller file.'));
@@ -125,6 +128,7 @@ export async function analyze(source: File, options: Options): Promise<Result> {
       signal.addEventListener('abort',cancel,{once:true});
       worker.onmessage = ({data}:MessageEvent<WorkerMessage>) => {
         clearTimeout(timer);
+        if (signal.aborted) return;
         if (data.type === 'progress') {
           timer = window.setTimeout(timeout,90000);
           update(data.text,start+(1-start)*data.done/data.steps);
@@ -143,7 +147,7 @@ export async function analyze(source: File, options: Options): Promise<Result> {
     });
   } finally {
     cleanup();
-    worker.terminate();
+    owned?.terminate();
     clip?.frames.forEach(f => f.image.close());
   }
 }

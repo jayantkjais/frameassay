@@ -45,7 +45,7 @@ function readings(pixels:PixelReport, mode:Mode, heading:string) {
 
 // Deliberately self-contained. The file can be opened without the source
 // media, scripts, model binaries, an internet connection or a CDN.
-export function printable(result:Result, origin?:Origin) {
+export function printable(result:Result, origin?:Origin, recorded=false) {
   const decision=decide(result);
   const [state,statement]=credentialText(result.credential);
   const area=result.kind==='image'?result.region:undefined;
@@ -64,7 +64,7 @@ export function printable(result:Result, origin?:Origin) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrameAssay · ${label} inspection</title><style>${printStyle}</style></head><body>
 <header><b>FrameAssay</b><span>${label} · ${result.width} × ${result.height} px</span></header>
-<main><h1>${esc(decision.title)}</h1><p>${esc(decision.detail)}</p>
+<main>${recorded ? '<p><strong>Recorded example.</strong> These measurements come from the bundled walkthrough.</p>' : ''}<h1>${esc(decision.title)}</h1><p>${esc(decision.detail)}</p>
 <p><strong>This finding cannot establish authenticity.</strong> Check the original source before acting on it.</p>
 <h2>File record</h2><p>${source}</p><code>SHA-256 · ${esc(result.digest)}</code>
 <h2>How to read the scores</h2><p>Each model checks the pixels and a recompressed JPEG copy. Higher scores on the 0–100 scale indicate a stronger model response. They do not give the probability that a person used AI.</p>

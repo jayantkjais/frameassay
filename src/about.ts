@@ -1,4 +1,5 @@
 import { escapeText, icon, node } from './ui.ts';
+import { cacheName } from './weights.ts';
 import models from '../models.lock.json';
 import trust from '../public/trust.json';
 
@@ -6,7 +7,7 @@ const link = (url:string,label:string) => '<a href="'+url+'" target="_blank" rel
 const help = (name:string,label:string) => '<button data-info="'+name+'">'+label+' '+icon('right')+'</button>';
 const about: Record<string,[string,string]> = {
   method:['How it works',`
-    <p>Choose a file or try an example. You can inspect a result without creating an account. An original usually contains more evidence than a screenshot.</p>
+    <p>Choose a file or try an example. You can inspect a result without creating an account. Select <strong>Signed history only</strong> for a smaller check without pixel models. An original usually contains more evidence than a screenshot.</p>
     <h3>1. Read the signed history</h3>
     <p>Where available, a Content Credential can say who signed the file and whether they recorded AI creation, an AI edit or a camera capture.</p>
     <h3>2. Compare the pictures</h3>
@@ -41,7 +42,8 @@ const about: Record<string,[string,string]> = {
   privacy:['Files stay on this device',`
     <p>Your browser decodes and checks the file. The two standard models and optional third model load from this copy of FrameAssay. No media is uploaded to an analysis service.</p>
     <h3>What is saved?</h3>
-    <p>Only your theme preference persists in this app. Choosing another file or clearing the current one releases its preview. The checker keeps no upload history.</p>
+    <p>The app remembers your theme. The web version can also keep verified model files for faster repeat checks. A first full check needs up to 116 MB of downloads. The optional third model adds 181 MB. Your media and results are never added to this cache.</p>
+    <div id="storage" hidden><button class="text-action" id="clearModels">Remove cached models</button><p id="cacheStatus" role="status"></p></div>
     <p>A downloaded report contains technical readings, a file fingerprint and any verified issuer. It omits the original filename, pictures, audio and GPS location. Share it carefully. A fingerprint can identify a matching file.</p>
     <h3>Outside links</h3>
     <p>Opening another provider is optional. Your selection is never attached to that link.</p>`],
@@ -65,7 +67,7 @@ const about: Record<string,[string,string]> = {
     <p>FrameAssay pairs two image detectors with a C2PA verifier. You can also add Smaug to a photo check. Model weights are pinned by version and checked before use.</p>
     ${models.map(m=>'<h3>'+link('https://huggingface.co/'+m.source+'/tree/'+m.revision,m.name)+'</h3><p>'+m.source.split('/')[0]+' · '+ Math.round(m.bytes/1e6)+' MB · '+m.license+'</p>').join('')}
     <h3>Runtime</h3>
-    <p>ONNX Runtime Web and the Content Authenticity Initiative’s C2PA Web SDK. Public Sans by USWDS.</p>
+    <p>ONNX Runtime Web and the Content Authenticity Initiative’s C2PA Web SDK. Public Sans by USWDS and Instrument Serif by Instrument.</p>
     <h3>Examples</h3>
     <p>Red fox from Unsplash. Reading room and river eagle from ash12321’s Nano Banana Pro set. Snow leopard from Rapidata’s Veo 3.1 collection. Astronaut portrait from NASA via scikit-image.</p>
     <p><a href="./notices.txt" target="_blank" rel="noopener">Read the license notices</a></p>`],
@@ -100,6 +102,31 @@ export function setupDialogs() {
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     node('close').focus({preventScroll:true});
+    if (key==='privacy' && location.protocol==='https:' && 'caches' in window) {
+      const group=node('storage');
+      const status=node('cacheStatus');
+      const button=node<HTMLButtonElement>('clearModels');
+      try {
+        if (await caches.has(cacheName)) {
+          const cached=await caches.open(cacheName);
+          const keys=await cached.keys();
+          if (keys.length===0 || id!==serial) return;
+          group.hidden=false;
+          status.textContent=keys.length+' model '+(keys.length===1?'file':'files')+' stored in the app cache.';
+          button.onclick=async()=>{
+            button.disabled=true;
+            try {
+              await caches.delete(cacheName);
+              status.textContent='Model cache cleared. The next check may download these files again.';
+              button.hidden=true;
+            } catch {
+              button.disabled=false;
+              status.textContent='Your browser prevented access to storage.';
+            }
+          };
+        }
+      } catch { group.hidden=true; }
+    }
     if (key === 'results') {
       const html = await metrics().catch(()=>'<p>This copy does not contain an evaluation. Treat all readings as experimental.</p>');
       if (serial===id) article.innerHTML = html;

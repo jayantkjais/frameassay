@@ -1,5 +1,10 @@
 import { analyze } from './analyze.ts';
 import { setupDialogs } from './about.ts';
+import { compareDialog } from './comparison.ts';
+import { copyExample, readDemo } from './demos.ts';
+import { renderHistory, signedHistory } from './signed.ts';
+import type { HistoryCheck } from './signed.ts';
+import { setupGuide } from './guide.ts';
 import { validate } from './files.ts';
 import { firstFrame, frameMarkup, renderReport, timeline, exportData, scope } from './report.ts';
 import type { Origin } from './report.ts';
@@ -21,7 +26,7 @@ interface Selection {
 }
 interface Inspection extends Selection {
   result:Result;
-  elapsed:number;
+  elapsed:number|null;
   thumbnails:string[];
   selected:number;
   parent?:Inspection;
@@ -39,7 +44,18 @@ let index = 0;
 let blobURL = '';
 let controller: AbortController | undefined;
 let current: Inspection | undefined;
+let historyResult: {file:File;report:HistoryCheck}|undefined;
+const historyMode=node<HTMLInputElement>('onlySigned');
 let retry: (()=>void) | undefined;
+const second=node<HTMLInputElement>('second');
+const comparison=compareDialog(entry=>{
+  render({...entry,selected:0,thumbnails:[]},true);
+});
+const isWeb=location.protocol==='https:';
+
+function clearAddress() {
+  if (location.search || location.hash) history.replaceState(null,'',location.pathname);
+}
 
 function setTheme(dark:boolean) {
   document.documentElement.dataset.theme = dark?'dark':'light';
@@ -67,9 +83,15 @@ function revoke() {
 
 function begin() {
   controller?.abort();
+  const launch=node<HTMLButtonElement>('run');
+  if (launch.disabled) {
+    launch.disabled=false;
+    launch.innerHTML='Example report '+icon('arrow');
+  }
   const job = new AbortController();
   controller = job;
   status.hidden = true;
+  status.replaceChildren();
   retry = undefined;
   return job;
 }
@@ -77,12 +99,17 @@ function begin() {
 function reset(focus=false) {
   controller?.abort();
   controller=undefined;
+  node<HTMLButtonElement>('run').disabled=false;
+  node('run').innerHTML='Example report '+icon('arrow');
   current=undefined;
+  historyResult=undefined;
+  comparison.reset();
+  clearAddress();
   retry=undefined;
   revoke();
   work.classList.remove('reviewing');
   panel.hidden=info.hidden=timelineBox.hidden=areaBox.hidden=status.hidden=true;
-  node('intro').hidden=node('examples').hidden=false;
+  node('intro').hidden=node('examples').hidden=node('guide').hidden=false;
   for (const el of [panel,timelineBox,areaBox,info,status]) el.replaceChildren();
   input.value='';
   previewExample(index);
@@ -98,7 +125,7 @@ function problem(message:string,again?:()=>void) {
     (again ? '<button id="retry">Try again</button>':'')+'<button id="dismiss" aria-label="Dismiss">'+icon('close')+'</button>';
   status.hidden = false;
   if (again) node('retry').onclick = () => retry?.();
-  node('dismiss').onclick = () => {status.hidden=true;retry=undefined;};
+  node('dismiss').onclick = () => {status.hidden=true;retry=undefined;status.replaceChildren();};
   status.focus();
 }
 
@@ -106,7 +133,7 @@ function selectMedia(selection:Selection,format:string) {
   revoke();
   blobURL = URL.createObjectURL(selection.file.slice(0,selection.file.size,format));
   showMedia(blobURL,format.startsWith('video/'));
-  node('intro').hidden=node('examples').hidden=true;
+  node('intro').hidden=node('examples').hidden=node('guide').hidden=true;
   header(selection);
   info.hidden=panel.hidden=false;
   timelineBox.hidden=areaBox.hidden=true;
@@ -188,7 +215,7 @@ async function inspectCurrent(item: Inspection) {
 
 function exportReport(item:Inspection, html:boolean) {
   const {result,elapsed,origin}=item;
-  const payload=html ? printable(result,origin) : JSON.stringify(exportData(result,elapsed,origin),null,2)+'\n';
+  const payload=html ? printable(result,origin,elapsed===null) : JSON.stringify(exportData(result,elapsed,origin),null,2)+'\n';
   const contentType=html?'text/html;charset=utf-8':'application/json';
   const url=URL.createObjectURL(new Blob([payload],{type:contentType}));
   const link=document.createElement('a');
@@ -203,6 +230,7 @@ function exportReport(item:Inspection, html:boolean) {
 }
 
 function render(item: Inspection,restore=false) {
+  historyResult=undefined;
   current=item;
   const {result:r}=item;
   if (restore) selectMedia(item,r.format);
@@ -219,21 +247,98 @@ function render(item: Inspection,restore=false) {
   if (r.kind==='video') {
     timelineBox.hidden=false;
     timelineBox.innerHTML=timeline(r,item.thumbnails,item.selected);
-    const move = () => { if (current===item) jump(r.frames[item.selected]!.time); };
-    if (player.readyState>=1) move(); else player.addEventListener('loadedmetadata',move,{once:true});
+    const move = () => { if (current===item && !player.hidden) jump(r.frames[item.selected]!.time); };
+    if (player.readyState>=1) move();
+    else player.addEventListener('loadedmetadata',move,{once:true});
     for (const b of timelineBox.querySelectorAll<HTMLButtonElement>('[data-frame]')) {
       b.onclick = () => selectFrame(item,Number(b.dataset.frame));
     }
     node('still').onclick=()=>void inspectCurrent(item);
-    player.onplay=()=>highlight();
+    player.onplay=()=>{
+      highlight();
+      for(const button of panel.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed','false');
+    };
   } else if (!r.region && !item.origin) {
     regionEditor(r,region=>void run(item,'standard',region,item));
   }
   bindEvidence(item);
+  const rerun=document.getElementById('rerun');
+  if (rerun) rerun.onclick=()=>void run(item,r.mode,r.kind==='image'?r.region:undefined,item.parent);
+  const copyCheck=document.getElementById('copyCheck');
+  if (copyCheck) {
+    copyCheck.innerHTML='<button class="text-action" id="compare">'+icon('flip')+' Compare a copy</button>';
+    node('compare').onclick=()=>{second.value='';second.click();};
+    if (comparison.related(item)) {
+      copyCheck.insertAdjacentHTML('beforeend','<button class="text-action" id="pairAgain">View comparison '+icon('right')+'</button>');
+      node('pairAgain').onclick=()=>comparison.show();
+    } else if(item.elapsed===null && item.sample?.url==='eagle.png') {
+      copyCheck.insertAdjacentHTML('beforeend','<button class="text-action" id="pairDemo">Try JPEG copy '+icon('right')+'</button>');
+      node('pairDemo').onclick=()=>void comparison.compare(item,copyExample);
+    }
+  }
   const extend=document.getElementById('extend');
   if (extend) extend.onclick=()=>void run(item,'extended',r.kind==='image'?r.region:undefined,item.parent);
   node('outcome').focus({preventScroll:true});
   announce(node('outcome').textContent!);
+}
+
+function displayHistory(item:{file:File;report:HistoryCheck}) {
+  current=undefined;
+  historyResult=item;
+  comparison.reset();
+  selectMedia({file:item.file},item.report.format);
+  announce(renderHistory(item.report));
+  node('fullCheck').onclick=()=>{
+    historyMode.checked=false;
+    updateMode();
+    void run({file:item.file});
+  };
+}
+
+function restore(previous:Inspection|undefined,focus=false) {
+  if (previous) render(previous,true);
+  else if (historyResult) displayHistory(historyResult);
+  else reset(focus);
+}
+
+async function checkHistory(file:File) {
+  const job=begin();
+  let started=false;
+  const previous=current;
+  try {
+    const media=await validate(file);
+    job.signal.throwIfAborted();
+    if (media.format==='video/webm') {
+      throw Error('WebM supports frame checks only. Turn off “Signed history only” and try again.');
+    }
+    clearAddress();
+    selectMedia({file},media.format);
+    started=true;
+    panel.innerHTML='<div class="progress"><h1 id="pending" tabindex="-1">Checking the signature…</h1>'+
+      '<p>Reading embedded Content Credentials. Your file stays here.</p>'+
+      '<progress aria-label="Checking signed history"></progress>'+
+      '<button class="button secondary" id="cancel">Cancel</button></div>';
+    node('pending').focus({preventScroll:true});
+    node('cancel').onclick=()=>{
+      job.abort();
+      controller=undefined;
+      restore(previous,true);
+    };
+    const report=await signedHistory(file,job.signal);
+    job.signal.throwIfAborted();
+    displayHistory({file,report});
+  } catch(e) {
+    if (job.signal.aborted) return;
+    restore(previous);
+    problem(e instanceof Error?e.message:'Could not read signed history.',
+      started ? ()=>void checkHistory(file) : undefined);
+  } finally {
+    if(controller===job) controller=undefined;
+  }
+}
+
+function updateMode() {
+  node('loadSize').textContent=isWeb ? (historyMode.checked?'10 MB first check':'116 MB first check'):'offline models included';
 }
 
 async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?:Inspection) {
@@ -244,20 +349,21 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
   try {
     const media=await validate(file);
     job.signal.throwIfAborted();
+    clearAddress();
     selectMedia(selection,media.format);
     changed=true;
     panel.innerHTML=`<div class="progress">
       <h1 id="pending" tabindex="-1">Checking ${media.video?'video':region?'area':'photo'}…</h1>
       <p id="step" aria-live="polite">Opening file</p>
       <progress id="progress" aria-label="Analysis progress" max="1" value="0"></progress>
-      <p>${mode==='extended'&&!media.video?'Adding Smaug can take a minute, especially on a phone.':'The analysis runs on this device. You can cancel at any time.'}</p>
+      <p>${mode==='extended'&&!media.video?'The third model is 181 MB. This can take a minute or more.':isWeb?'A first check can download 116 MB. Your file stays here.':'The analysis runs on this device. You can cancel at any time.'}</p>
       <button id="cancel" class="button secondary">Cancel</button></div>`;
     node('pending').focus({preventScroll:true});
     if (region&&!media.video) highlight({x:region.x/media.width,y:region.y/media.height,width:region.width/media.width,height:region.height/media.height});
     node('cancel').onclick = () => {
       job.abort();
       controller=undefined;
-      if (previous) render(previous,true); else reset(true);
+      restore(previous,true);
     };
     const start=performance.now();
     let thumbnails:string[]=[];
@@ -267,32 +373,43 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
     });
     job.signal.throwIfAborted();
     const elapsed=performance.now()-start;
-    if (info.isConnected) render({file,sample,origin,result,elapsed,thumbnails,parent,selected:result.kind==='video'?firstFrame(result.frames):0});
+    if (!parent) comparison.reset();
+    render({file,sample,origin,result,elapsed,thumbnails,parent,selected:result.kind==='video'?firstFrame(result.frames):0});
   } catch (e) {
     if (job.signal.aborted) return;
-    if (previous) render(previous,true); else reset();
+    restore(previous);
     problem(e instanceof Error ? e.message:'The file could not be checked.',changed?()=>void run(selection,mode,region,parent):undefined);
   } finally {
     if (controller===job) controller=undefined;
   }
 }
 
-async function sampleRun() {
+async function sampleRun(sample:Example=examples[index]!) {
   const job=begin();
-  const sample=examples[index]!;
   const button=node<HTMLButtonElement>('run');
+  const label='Example report '+icon('arrow');
   button.disabled=true;
+  button.textContent='Opening…';
   try {
-    const response=await fetch('./examples/'+sample.url,{signal:job.signal});
-    if (!response.ok) throw new Error('This example is missing from the installation.');
-    const blob=await response.blob();
+    const {file,result,thumbnails}=await readDemo(sample,job.signal);
     job.signal.throwIfAborted();
-    void run({file:new File([blob],sample.url,{type:blob.type}),sample});
+    const media=await validate(file);
+    job.signal.throwIfAborted();
+    comparison.reset();
+    selectMedia({file,sample},media.format);
+    const item={file,sample,result,elapsed:null,thumbnails,selected:result.kind==='video'?firstFrame(result.frames):0};
+    render(item);
+    if (sample.url==='eagle.png' && new URLSearchParams(location.search).get('compare')==='jpeg') {
+      void comparison.compare(item,copyExample);
+    }
   } catch(e) {
-    if (!job.signal.aborted) problem(e instanceof Error?e.message:'Could not load the example.',sampleRun);
+    if (!job.signal.aborted) problem(e instanceof Error?e.message:'Could not load this example.',()=>void sampleRun(sample));
   } finally {
     if (controller===job) controller=undefined;
-    button.disabled=false;
+    if (!controller || controller===job) {
+      button.disabled=false;
+      button.innerHTML=label;
+    }
   }
 }
 
@@ -301,17 +418,24 @@ function files(items:File[]) {
     problem('Choose one photo or video at a time.');
     return;
   }
-  void run({file:items[0]});
+  if (historyMode.checked) void checkHistory(items[0]);
+  else void run({file:items[0]});
 }
 
 async function paste() {
+  const active=controller;
+  const visible=current;
+  const priorHistory=historyResult;
   if (!navigator.clipboard?.read) {problem('Paste an image directly with Ctrl+V or Command+V, or choose a file.');return;}
   try {
     const entries=await navigator.clipboard.read();
+    if (active!==controller || visible!==current || priorHistory!==historyResult) return;
     for (const entry of entries) {
       const format=entry.types.find(t=>['image/jpeg','image/png','image/webp'].includes(t));
       if (format) {
-        files([new File([await entry.getType(format)],'Pasted image',{type:format})]);
+        const content=await entry.getType(format);
+        if (active!==controller || visible!==current || priorHistory!==historyResult) return;
+        files([new File([content],'Pasted image',{type:format})]);
         return;
       }
     }
@@ -321,7 +445,12 @@ async function paste() {
 
 function events() {
   node('home').onclick=e=>{if (!e.metaKey&&!e.ctrlKey){e.preventDefault();index=0;reset(true);}};
-  node('run').onclick=sampleRun;
+  node('run').onclick=()=>void sampleRun();
+  second.onchange=()=>{
+    const file=second.files?.[0];
+    second.value='';
+    if(current && file && !controller) void comparison.compare(current,file);
+  };
   document.addEventListener('click',e=>{
     const el=e.target as Element;
     const save=el.closest<HTMLButtonElement>('[data-save]');
@@ -357,5 +486,16 @@ function events() {
 appearance();
 setupDialogs();
 prepareViewer(i=>{index=i;reset();});
+historyMode.onchange=updateMode;
+updateMode();
+setupGuide(example=>{
+  const i=examples.indexOf(example);
+  index=i===-1?examples.findIndex(e=>e.url==='eagle.png'):i;
+  void sampleRun(example);
+});
+const initial=new URLSearchParams(location.search).get('example');
+const direct=examples.findIndex(e=>e.url.split('.')[0]===initial);
+if (direct!==-1) index=direct;
 previewExample(index);
 events();
+if (direct!==-1) void sampleRun();

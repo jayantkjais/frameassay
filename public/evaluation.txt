@@ -32,8 +32,9 @@ The reference collections predate today's generative models. They can still
 contain retouching, compression and non-photographic content.
 
 Host used Chrome 159.0.8154.113 on macOS arm64.
-Images · 3.00 s median, 4.28 s at the 95th percentile
-Videos · 8.37 s median, 9.28 s at the 95th percentile
+Single-threaded WebAssembly, as on static hosting.
+Images · 5.56 s median, 8.68 s at the 95th percentile
+Videos · 11.82 s median, 14.49 s at the 95th percentile
 Timings include local processing after file selection. Other workloads ran
 on the same machine. Cold starts, devices and file sizes change the timing.
 
@@ -48,4 +49,4 @@ is implied. Extended mode, regions and individual frame checks are separate.
 
 The repository contains the URL and hash manifest, raw outcomes and the
 recalculation script. No benchmark media is embedded in the results.
-Pipeline SHA-256  72044bc6ffa995b60bdd49675bfc36524b3764ac9d9761deeb03d17a9619e2d9
+Pipeline SHA-256  8067ab3764f911257932f0dd3d06ebdb36e0088a2433fa367c751eef1c598553

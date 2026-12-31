@@ -4,12 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="author" content="Jayant Jaiswal">
+  <link rel="canonical" href="https://jayantkjais.github.io/frameassay/">
+  <meta property="og:title" content="FrameAssay · AI image and video detector">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jayantkjais.github.io/frameassay/">
+  <meta property="og:description" content="Inspect photos and video frames for signs of AI. Compare signed history with pixel evidence, privately in your browser.">
+  <meta property="og:image" content="https://jayantkjais.github.io/frameassay/preview.jpg">
+  <meta property="og:image:alt" content="FrameAssay inspecting the details in a red fox photograph.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>FrameAssay · AI image and video detector</title>
   <meta name="description" content="Inspect AI signals in photos and videos on your own device. Compare pixel models, check Content Credentials and explore sampled video frames.">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" href="./public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./instrument.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./inspection.css">
+  <link rel="stylesheet" href="./guide.css">
   <script src="./app.js" type="module"></script>
 </head>
 <body>
@@ -56,23 +71,26 @@
     <nav aria-label="About FrameAssay">
       <button class="navtext" data-info="method">How it works</button>
       <button class="navtext" data-info="results">Test results</button>
+      <a class="navtext offline-link" href="https://github.com/jayantkjais/frameassay/releases/latest">Offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a>
       <button class="icon theme" aria-label="Use dark theme" id="theme"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-moon"/></svg></button>
     </nav>
   </header>
   <main class="wrap" id="main" tabindex="-1">
     <noscript>FrameAssay runs on your device. Please enable JavaScript to inspect a file.</noscript>
     <input type="file" hidden id="choose" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.png,.jpg,.jpeg,.webp,.mp4,.mov,.webm">
+    <div id="error" role="alert" tabindex="-1" hidden></div>
     <section class="workbench" id="workbench" aria-label="Media inspection">
       <div class="introduction" id="intro">
-        <h1>Was this made <br>with AI?</h1>
-        <p class="lead">Check a photo or video for signs of AI generation. Compare the pixels, inspect its signed history and see where the evidence falls short.</p>
+        <h1>Was this made <br><em>with AI?</em></h1>
+        <p class="lead">Check photos and videos for signs of AI. See what the pixels suggest and what the file’s signed history can confirm.</p>
         <div class="pick">
           <button class="button primary ts-button" data-choose><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg> Choose a file</button>
-          <span class="drop-note">or drop it here</span>
+          <span class="drop-note">or drop a file here</span>
           <button class="button secondary paste" data-paste><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-paste"/></svg> Paste</button>
         </div>
-        <p class="support">JPG, PNG, WebP up to 20 MB<br>MP4, MOV, WebM up to 150 MB and 10 min</p>
-        <button class="privacy" data-info="privacy"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-lock"/></svg> <span>Files stay on this device</span> <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-info"/></svg></button>
+        <p class="support">JPG, PNG, WebP · 20 MB<br>MP4, MOV, WebM · 150 MB, up to 10 minutes</p>
+        <label class="quick-choice"><input id="onlySigned" type="checkbox" aria-describedby="loadSize"> Signed history only</label>
+        <button class="privacy" data-info="privacy"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-lock"/></svg> <span>Files stay here · <span id="loadSize">116 MB first check</span></span> <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-info"/></svg></button>
       </div>
       <div id="analysis" hidden class="analysis"></div>
       <div class="viewer" id="viewer">
@@ -81,6 +99,7 @@
             <img id="picture" alt="A red fox standing on a snowy slope" src="./examples/fox.jpg" fetchpriority="high" draggable="false">
             <video id="player" controls playsinline muted hidden preload="metadata"></video>
             <div id="focusArea" hidden></div>
+            <span id="lensLine" hidden aria-hidden="true"></span>
             <div id="lens" hidden aria-hidden="true"><canvas width="440" height="440"></canvas></div>
             <div id="cross" hidden aria-hidden="true"></div>
           </div>
@@ -96,25 +115,95 @@
         </div>
         <div class="example-controls" id="examples">
           <div id="strip" aria-label="Choose an example" role="group"></div>
-          <button class="button secondary run-sample" id="run">Check example <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
+          <button class="button secondary run-sample" id="run">Example report <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="file-info" id="fileInfo" hidden></div>
         <div id="timeline" hidden></div>
         <div id="inspectArea" hidden></div>
       </div>
     </section>
-    <div id="error" role="alert" tabindex="-1" hidden></div>
+    <input type="file" hidden id="second" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
     <section class="behind" aria-label="About the checks" id="behind">
       <button data-info="pixels"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-pixels"/></svg><span>Pixel analysis<small>Compare two versions of the same image.</small></span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></button>
       <button data-info="credentials"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-proof"/></svg><span>Content Credentials<small>Look for a signed record of how it was made.</small></span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></button>
       <button data-info="frames"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-film"/></svg><span>Video timeline<small>Jump to the frames behind a result.</small></span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></button>
     </section>
+    <div id="guide">
+      <section class="case spread" aria-labelledby="caseHeading">
+        <figure class="case-visual">
+          <img id="casePhoto" loading="lazy" src="./examples/eagle.png" alt="An eagle fishing in a mountain river" width="1024" height="1024">
+          <figcaption id="caseFile">Original PNG</figcaption>
+        </figure>
+        <div class="story">
+          <h2 id="caseHeading">What survives <br>a <em>resave?</em></h2>
+          <p class="prose">Compare one image with a JPEG copy. Switch files to see how the evidence changes.</p>
+          <div class="switch" id="exampleCompare" role="group" aria-label="Compare the river eagle files">
+            <button aria-pressed="true">Original</button><button aria-pressed="false">JPEG copy</button>
+          </div>
+          <div id="caseText" aria-live="polite" aria-atomic="true">
+            <dl class="case-facts">
+              <div><dt>Signed by</dt><dd id="caseRecord"></dd></div>
+              <div><dt>Pixels alone</dt><dd id="casePixels"></dd></div>
+            </dl>
+            <h3 id="caseOutcome"></h3>
+            <p id="caseExplain"></p>
+          </div>
+          <button class="text-action" id="openCase">View this report <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
+        </div>
+      </section>
+      <section class="bench spread" aria-labelledby="benchHeading">
+        <div class="story">
+          <h2 id="benchHeading">How often is <br>it <em>right?</em></h2>
+          <p class="prose">We tested 326 files with known source labels. Count tentative results to see the tradeoff between finding more generated media and flagging real photos.</p>
+          <button class="text-action" data-info="results">Read the test breakdown <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="chart">
+          <div class="chart-top">
+            <div class="switch" id="testGroups" role="group" aria-label="Test media">
+              <button aria-pressed="true">Images</button><button aria-pressed="false">Video</button>
+            </div>
+            <label><input type="checkbox" checked id="includePossible"> Include possible signals</label>
+          </div>
+          <p id="definition"></p>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="test-row">
+              <div class="row"><strong id="aiLabel"></strong><span id="aiTotal"></span></div>
+              <div class="track" aria-hidden="true"><div id="aiBand"></div></div>
+              <p id="aiRest"></p>
+            </div>
+            <div class="test-row">
+              <div class="row"><strong id="cameraLabel"></strong><span id="cameraTotal"></span></div>
+              <div class="track" aria-hidden="true"><div id="cameraBand"></div></div>
+              <p id="cameraRest"></p>
+            </div>
+            <p id="meaning"></p>
+          </div>
+        </div>
+      </section>
+      <section class="faq spread" aria-labelledby="faqHeading">
+        <div class="story">
+          <h2 id="faqHeading">Before you <br><em>decide.</em></h2>
+          <p class="prose">A score can help you choose what to check next. It can’t prove how someone made a file.</p>
+        </div>
+        <div>
+          <details><summary>What should I use as my original? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Use the file straight from the camera or image tool if you have it. Messaging apps often resize pictures or remove their signed history. After checking a photo, open <strong>Compare a copy</strong> to see what changed in another version.</p></details>
+          <details><summary>Can it identify a generator? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>A verified Content Credential may name the signer and describe AI creation or editing. A pixel score or visible logo cannot name a provider. This app doesn’t read Google’s invisible SynthID watermark.</p><button class="text-action" data-info="providers">Check with a provider <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button></details>
+          <details><summary>Can it find every video edit? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>No. Standard mode samples up to six still frames. You can check up to twelve or pause and inspect another moment. A short edit may fall between samples. Voices and motion aren’t tested.</p></details>
+          <details><summary>What leaves my device? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Your media stays in this browser. A signed history check downloads about 10 MB. A full check downloads about 116 MB including the signature reader. The optional third photo model adds 181 MB. Example reports load without those downloads.</p><button class="text-action" data-info="privacy">Storage and privacy <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button></details>
+          <details><summary>Can I work without internet access? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Yes. The offline package includes the models. Extract it on a computer with Python 3.9 or later, then open the included launcher. It starts a private local page.</p><a class="text-action" href="https://github.com/jayantkjais/frameassay/releases/latest">Download the offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a></details>
+        </div>
+      </section>
+    </div>
   </main>
-  <footer class="wrap foot"><span>FrameAssay by Jayant Jaiswal</span><button data-info="results">Test results</button><button data-info="limits">Limitations</button><button data-info="sources">Models &amp; licenses</button></footer>
+  <footer class="wrap foot"><span>FrameAssay by Jayant Jaiswal</span><a href="https://github.com/jayantkjais/frameassay">GitHub <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></a><a href="https://github.com/jayantkjais/frameassay/releases/latest">Offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a><button data-info="results">Test results</button><button data-info="privacy">Privacy</button><button data-info="limits">Limitations</button><button data-info="sources">Models &amp; licenses</button></footer>
   <div id="drop" hidden><div><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg>Drop a photo or video</div></div>
   <dialog id="more" aria-labelledby="modalTitle">
     <div class="dialog-head"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="Close"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button></div>
     <div id="article"></div>
+  </dialog>
+  <dialog id="pair" aria-labelledby="pairTitle">
+    <div class="dialog-head"><h2 id="pairTitle">Compare photos</h2><button class="icon" id="pairDismiss" aria-label="Close comparison"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button></div>
+    <div id="pairBody"></div>
   </dialog>
   <dialog id="full" aria-label="Expanded media preview"></dialog>
   <div role="status" class="sr" id="announce"></div>

@@ -1,6 +1,6 @@
 // A local, label-blind run of the same browser pipeline used by the interface.
 // Existing rows are resumed only if the test inputs and rules match.
-import { createHash } from 'node:crypto';
+import { hash, policy, pipeline } from './fingerprint.mjs';
 import { readFile, appendFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { platform, arch } from 'node:os';
@@ -10,11 +10,6 @@ const [folder, output, manifestPath='evaluation/files.json'] = process.argv.slic
 if (!folder || !output) throw Error('Usage: node scripts/benchmark.mjs FILE_DIRECTORY RESULTS.jsonl [MANIFEST.json]');
 const manifest = JSON.parse(await readFile(manifestPath,'utf8'));
 const mode = process.env.EXTENDED === '1' ? 'extended':'standard';
-const hash = data => createHash('sha256').update(data).digest('hex');
-const policy = hash(await readFile('src/policy.ts'));
-const versions = await Promise.all(['src/policy.ts','src/analyze.ts','src/inspect.ts','src/files.ts','src/cred.ts',
-  'src/sample.ts','src/visual.ts','public/trust.json','models.lock.json','package-lock.json'].map(async path=>[path,hash(await readFile(path))]));
-const pipeline = hash(JSON.stringify(versions));
 const existing = (await readFile(output,'utf8').catch(e => { if (e.code==='ENOENT') return ''; throw e; }))
   .trim().split('\n').filter(Boolean).map(JSON.parse);
 if (existing.some(r => r.pipeline !== pipeline || r.mode !== mode)) throw Error('Start a fresh results file after policy or mode changes.');
@@ -43,7 +38,9 @@ await browserTest(async ({browser,url}) => {
     input.hidden=true;
     document.body.appendChild(input);
   });
-  const environment = { browser:browser.version(), platform:platform(), arch:arch() };
+  const isolated=await page.evaluate(()=>crossOriginIsolated);
+  if (process.env.WEB_RUNTIME==='1' && isolated) throw Error('Expected the single-threaded hosting path.');
+  const environment = { browser:browser.version(), platform:platform(), arch:arch(), isolated };
   for (const {name,sha256} of manifest) {
     if (done.has(sha256)) continue;
     if (!/^[a-z0-9_-]+\.(png|jpg|webp|mp4|webm|mov)$/i.test(name)) throw Error('Unexpected name.');

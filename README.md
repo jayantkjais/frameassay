@@ -1,31 +1,57 @@
 # <img src="public/mark.svg" width="35" align="absmiddle" alt=""> FrameAssay
 
-Inspect a photo or video for signs of AI generation on your own computer. Check what a signed record says, see what the pixel models found and jump to the frames behind a result.
+Check a photo or video for signs of AI generation in your browser. Inspect the signed history, compare two versions of a picture or jump to the frame that triggered a result. **Your files stay on your device.**
 
-[Download the offline app](https://github.com/jayantkjais/frameassay/releases/latest) · [View the test results](public/evaluation.txt) · [How it works](docs/method.md) · [Phone preview](docs/mobile-report.jpg)
+**[Open FrameAssay](https://jayantkjais.github.io/frameassay/)** · [Compare an original and a copy](https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg) · [Download the offline app](https://github.com/jayantkjais/frameassay/releases/latest) · [Test results](#how-well-did-it-work)
 
-[![An AI-generated snow leopard clip. The selected frame gives a strong response, while the overall video has a more cautious result.](docs/video-review.jpg)](https://github.com/jayantkjais/frameassay/releases/latest)
+<a href="https://jayantkjais.github.io/frameassay/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/phone-preview.jpg">
+    <img src="docs/web-preview.jpg" width="100%" alt="FrameAssay with a movable lens over a fox photograph, a file picker and five example files.">
+  </picture>
+</a>
 
-## Try it in under a minute
+## Try the same picture twice
 
-Download **frameassay-0.1.0.zip** from Releases and extract the folder. This is the complete application, including all three models. The separate source archives require a build.
+[Open the river eagle comparison](https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg). The original PNG carries a verified Google record declaring AI generation. Save the picture as a JPEG and it looks almost identical. In this copy the signed history is gone. **The pixel models alone are inconclusive on both.**
 
-You need Python 3.9 or newer and a recent desktop browser with WebAssembly. The app was tested in Chrome on macOS. Open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. You can also run this command in the extracted folder.
+Drag the divider or use the arrow keys on the slider. **Show differences** brightens the changes left by compression. Open either report to inspect the scores. After checking your own photo, choose **Compare a copy** to try a second file.
 
-```sh
-python3 -I -B serve.py --open
-```
+[![Two eagle images and their independent results, with a draggable divider.](docs/comparison.jpg)](https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg)
 
-The terminal prints a local address. Leave it open while you work and press Ctrl+C to stop. No account or API key is required.
+## Inspect a moment in a video
 
-1. Select the **river eagle** and choose **Check example**. The Google record declares AI generation. The pixel models alone give an inconclusive result on this file.
-2. Select the **snow leopard**. Pick a thumbnail to jump to that moment. Choose **Inspect current video frame** to check a moment between samples.
-3. Drop in your own original file. Click a model name to see what part of the picture it inspected. Check a smaller area separately if a particular detail concerns you.
-4. **Save report** downloads a printable HTML file or structured JSON. Each includes a file fingerprint. Neither embeds the original media.
+[Try the snow leopard](https://jayantkjais.github.io/frameassay/?example=leopard). Select a frame to see its readings. One frame gives a strong signal, but the full sample only reaches “possible.” The last two frames are similar enough that they count once. Pause at another moment and choose **Inspect current video frame** to check it separately.
 
-## What the results mean
+[![Snow leopard clip with the six sampled moments and two model readings at the selected time.](docs/video-review.jpg)](https://jayantkjais.github.io/frameassay/?example=leopard)
 
-A signed record describes what its issuer declared. A high model score is a clue that can be wrong. **A low score or missing credential cannot prove a file is real.** Get the original file and check its source before making decisions about another person.
+<details>
+<summary><strong>Phone previews</strong> · File picker, signed photo and video timeline</summary>
+
+<p>
+  <a href="https://jayantkjais.github.io/frameassay/"><img src="docs/phone-preview.jpg" width="31%" alt="File chooser on a small screen"></a>
+  <a href="https://jayantkjais.github.io/frameassay/?example=eagle"><img src="docs/phone-credential.jpg" width="31%" alt="Reading a signed record on a phone"></a>
+  <a href="https://jayantkjais.github.io/frameassay/?example=leopard"><img src="docs/mobile-report.jpg" width="31%" alt="Reviewing video frames on a phone"></a>
+</p>
+
+These previews use a 390-pixel mobile viewport in Chrome with touch and dark mode enabled.
+
+</details>
+
+## Check your own file
+
+- **Signed history only** reads embedded Content Credentials using local C2PA trust lists. On the web, this needs about 10 MB on first use. An absent signature leaves the origin open.
+- **Full check** adds two image models. Each model sees the image and a temporary JPEG. Select a model name to see the area it examined. Standard mode downloads about 116 MB on first use, including the signature reader. An optional third photo model adds 181 MB.
+- **Video** samples up to six still frames, or twelve in the longer check. A short edit can fall between them. Audio, biometric identity and motion are outside the test.
+- **Save report** prepares a printable HTML file or JSON data without the source media or its filename. A file fingerprint can still identify a matching copy.
+
+Built-in examples start with **recorded results**. Choose **Run on this device** to repeat the check from the original bytes. Every file you select, drop or paste goes through a fresh check.
+
+Use a current browser with WebAssembly, workers and canvas support. Still JPEG, PNG and WebP files can be up to 20 MiB and 32 megapixels. MP4, MOV and WebM clips can be up to 150 MiB, 10 minutes and 16 megapixels per frame. Codec support varies by browser. The signature reader skips WebM.
+
+## How well did it work?
+
+A high response can be wrong. **A low reading cannot prove camera origin.** The scores measure model responses. They cannot tell you the probability that someone used AI. FrameAssay cannot reliably attribute an arbitrary file to a generator, verify an invisible watermark or establish what happened in a scene.
 
 | Standard check | Signed AI | Strong | Possible | Low | Inconclusive |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -38,12 +64,19 @@ Counting possible signals, FrameAssay flagged **95 of 125 generated images** and
 
 The 326 files have distinct hashes and use dataset labels. Model training overlap is unknown. The run measured standard mode on one Mac. See the [per-source results and timing](public/evaluation.txt), [raw responses](evaluation/standard.jsonl) and [reproduction guide](docs/method.md#repeat-the-measurement).
 
-## Files and privacy
+## Run offline
 
-- Still JPEG, PNG or WebP up to 20 MiB and 32 megapixels. Animated images are excluded.
-- Browser-decodable MP4, MOV or WebM up to 150 MiB, ten minutes and 16 megapixels per frame. Video checks sample still frames. Speech, identity and motion are outside their scope.
-- Inspection runs locally. The app stores the theme preference and keeps no media history. Reports include SHA-256 fingerprints that can identify matching files. Review the report before sharing it.
-- The corner check looks for a visible shape. It cannot decode proprietary invisible watermarks or identify a generator. Provider links require a separate, deliberate visit.
+[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.2.0.zip` for this release. GitHub’s automatic source archives omit the models.
+
+The launchers require Python 3.9 or later. You can also start it in the extracted directory on Linux, Windows or macOS.
+
+```sh
+python3 -I -B serve.py --open
+```
+
+Leave the terminal open while you work. Press Ctrl+C to stop. The server binds only to the local computer. No account, API key or third-party Python package is required.
+
+The web app remembers a theme preference and can cache verified model files. Open **Privacy** to remove that cache. It keeps no media library. See the [privacy notes](docs/privacy.md) and [model and media licenses](docs/NOTICE.md).
 
 ## Build from source
 
@@ -60,6 +93,8 @@ npm run build
 python3 -I -B serve.py --open
 ```
 
-With Chrome installed, run `npm run test:browser`. Set `CHROME_BIN` to an alternate executable or `EXTENDED=1` to include the larger model and additional video samples. Run `python3 -I -B scripts/package.py .artifacts` to build a portable ZIP.
+With Chrome installed, run `npm run test:browser` and `npm run test:web`. Set `CHROME_BIN` to an alternate executable or `EXTENDED=1` to include the larger model and additional video samples. Run `python3 -I -B scripts/package.py .artifacts` to build a portable ZIP.
 
 [MIT](LICENSE) for FrameAssay code and artwork. Models, examples, trust lists and dependencies retain their [respective licenses](docs/NOTICE.md).
+
+Read the [contribution guide](CONTRIBUTING.md) for reproducible bug reports and release checks.

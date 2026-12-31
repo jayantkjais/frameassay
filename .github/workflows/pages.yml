@@ -1,0 +1,65 @@
+name: Publish verified web app
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version without the leading v
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 from the verified portable build
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Verify the exact offline release and extract the static site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          DIGEST: ${{ inputs.sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          file="frameassay-${VERSION}.zip"
+          gh release download "v${VERSION}" -R "$GITHUB_REPOSITORY" --pattern "$file"
+          printf '%s  %s\n' "$DIGEST" "$file" | sha256sum --check -
+          unzip -q "$file" 'FrameAssay/dist/*'
+          cd FrameAssay/dist
+          for asset in index.html app.js inspect.js signed-worker.js examples/reports.json runtime/c2pa.wasm; do
+            test -s "$asset"
+          done
+          jq -r '.[] | "\(.sha256)  weights/\(.id).onnx"' models.lock.json | sha256sum --check -
+      - name: Upload the website only
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: FrameAssay/dist
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

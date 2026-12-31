@@ -66,6 +66,7 @@ await browserTest(async({browser,url})=>{
     await p.click('#theme');
     const dark = await p.locator('html').getAttribute('data-theme');
     assert.equal(dark,width<=620?'light':'dark');
+    if(await p.getAttribute('#zoom','aria-pressed')==='true') await p.click('#zoom');
     await p.click('#zoom');
     await p.keyboard.press('ArrowRight');
     assert.equal(await p.locator('#zoom').getAttribute('aria-pressed'),'true');
@@ -94,12 +95,17 @@ await browserTest(async({browser,url})=>{
   await p.waitForSelector('#error:not([hidden])');
   await p.click('#dismiss');
   await p.click('#run');
+  await ready(p);
+  await p.click('#rerun');
   await p.click('#cancel');
+  await p.waitForSelector('#rerun');
+  await p.click('[data-reset]');
   await p.waitForSelector('#intro:not([hidden])');
   const file=await readFile(examples+'study.png');
   await input.setInputFiles({name:'secret-file-name.png',mimeType:'image/png',buffer:file});
   await ready(p);
   const report=await saved(p,'json');
+  assert.equal(report.source,'on-device');
   assert.equal(report.report.measurements.length,2);
   assert.equal(report.report.views.length,2);
   assert.equal(report.report.failed.length,0);
@@ -139,7 +145,12 @@ await browserTest(async({browser,url})=>{
   await p.click('[data-example="2"]');
   await p.click('#run');
   await ready(p);
+  const recorded=await saved(p,'json');
+  assert.equal(recorded.source,'recorded-example');
+  await rerun(p,'#rerun');
   const clip=await saved(p,'json');
+  assert.equal(clip.source,'on-device');
+  assert.equal(recorded.report.digest,clip.report.digest);
   assert.equal(clip.kind,'video');
   assert(clip.report.frames.length>=3 && clip.report.frames.length<=6);
   assert.equal(clip.report.frames.length,await p.locator('[data-frame]').count());

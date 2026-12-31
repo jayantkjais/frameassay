@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { policy, pipeline } from './fingerprint.mjs';
 import { decide, pixelDecision, ruleVersion } from '../src/policy.ts';
 
 const manifest = JSON.parse(await readFile('evaluation/holdout.json','utf8'));
@@ -11,12 +11,6 @@ const raw = await readFile(external ? input : 'evaluation/standard.jsonl','utf8'
 const rows = raw.trimEnd().split('\n').map(line => JSON.parse(line));
 const dev = JSON.parse(await readFile('evaluation/files.json','utf8'));
 const devHashes = new Set(dev.map(r => r.sha256));
-const digest = v => createHash('sha256').update(v).digest('hex');
-const pipelineFiles = ['src/policy.ts','src/analyze.ts','src/inspect.ts','src/files.ts',
-  'src/cred.ts','src/sample.ts','src/visual.ts','public/trust.json','models.lock.json','package-lock.json'];
-const versions = await Promise.all(pipelineFiles.map(async file=>[file,digest(await readFile(file))]));
-const pipeline = digest(JSON.stringify(versions));
-
 assert.equal(manifest.length,326);
 assert.equal(rows.length,manifest.length);
 assert.equal(new Set(rows.map(r=>r.sha256)).size,manifest.length);
@@ -26,7 +20,7 @@ const samples = rows.map((row,i)=>{
   assert.equal(row.sha256,expected.sha256);
   assert(!devHashes.has(row.sha256),'Pilot overlap');
   assert.equal(row.pipeline,pipeline,'This release uses a different pipeline. Re-evaluate it.');
-  assert.equal(row.policy,versions[0][1]);
+  assert.equal(row.policy,policy);
   assert(Number.isFinite(row.elapsedMs) && row.elapsedMs>=0);
   assert.equal(row.mode,'standard');
   assert.equal(row.ruleVersion,ruleVersion);
@@ -103,6 +97,7 @@ The reference collections predate today's generative models. They can still
 contain retouching, compression and non-photographic content.
 
 Host used Chrome ${rows[0].environment.browser} on macOS arm64.
+${rows[0].environment.isolated ? 'Cross-origin isolated local app.' : 'Single-threaded WebAssembly, as on static hosting.'}
 Images · ${seconds('image')}
 Videos · ${seconds('video')}
 Timings include local processing after file selection. Other workloads ran
