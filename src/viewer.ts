@@ -1,0 +1,186 @@
+import { announce, examples, icon, node, unit } from './ui.ts';
+import type { Rect } from './types.ts';
+import type { Example } from './ui.ts';
+
+const stage = node('stage');
+const view = node('viewport');
+const lens = node('lens');
+const cross = node('cross');
+const area = node('focusArea');
+const picture = node<HTMLImageElement>('picture');
+export const player = node<HTMLVideoElement>('player');
+const zoom = node<HTMLButtonElement>('zoom');
+const expand = node<HTMLButtonElement>('expand');
+const full = node<HTMLDialogElement>('full');
+const hint = node('stageHint');
+const between = (v: number, a:number, b:number) => Math.min(b,Math.max(a,v));
+let rect: Rect | null = null;
+let point = {x:0.5,y:0.5};
+let example: Example | undefined;
+let frameRequest = 0;
+
+function position() {
+  const w = view.clientWidth, h = view.clientHeight;
+  const imageWidth = picture.hidden ? player.videoWidth : picture.naturalWidth;
+  const imageHeight = picture.hidden ? player.videoHeight : picture.naturalHeight;
+  const scale = Math.min(w/imageWidth,h/imageHeight);
+  const width = imageWidth*scale, height = imageHeight*scale;
+  return {x:(w-width)/2,y:(h-height)/2,width,height};
+}
+
+function draw() {
+  frameRequest = 0;
+  const box = position();
+  if (!Number.isFinite(box.width) || !box.width) return;
+  if (rect) {
+    area.style.left = box.x+rect.x*box.width+'px';
+    area.style.top = box.y+rect.y*box.height+'px';
+    area.style.width = rect.width*box.width+'px';
+    area.style.height = rect.height*box.height+'px';
+  }
+  if (lens.hidden || picture.hidden) return;
+  const radius = lens.offsetWidth/2 + 4;
+  const dx = view.clientWidth, dy = view.clientHeight;
+  const x = box.x + point.x * box.width;
+  const y = box.y + point.y * box.height;
+  lens.style.left = between(x,radius,dx-radius)+'px';
+  lens.style.top = between(y,radius,dy-radius)+'px';
+  cross.style.left = lens.style.left;
+  cross.style.top = lens.style.top;
+  const canvas = lens.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const scale = 2.8*box.width/picture.naturalWidth*canvas.width/lens.clientWidth;
+  ctx.fillStyle='#182728';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(picture, canvas.width/2-point.x*picture.naturalWidth*scale,
+    canvas.height/2-point.y*picture.naturalHeight*scale,picture.naturalWidth*scale,picture.naturalHeight*scale);
+}
+
+function schedule() {
+  if (!frameRequest) frameRequest = requestAnimationFrame(draw);
+}
+function setLoupe(on:boolean) {
+  lens.hidden = cross.hidden = !on;
+  zoom.setAttribute('aria-pressed',String(on));
+  view.classList.toggle('zooming',on);
+  view.tabIndex = on ? 0 : -1;
+  view.setAttribute('role',on ? 'group':'presentation');
+  if (on) {
+    view.setAttribute('aria-label','Magnified view. Drag or press arrow keys to move. Escape to stop.');
+    hint.textContent='Drag or use arrow keys to move the lens';
+    view.focus({preventScroll:true});
+  } else view.removeAttribute('aria-label');
+  hint.hidden = !on;
+  node('sampleTitle').hidden = on || !example || !player.hidden;
+  schedule();
+}
+
+export function highlight(region?: Rect) {
+  rect = region ?? null;
+  area.hidden = !rect;
+  if (region) {
+    setLoupe(false);
+    point = {x:region.x+region.width/2,y:region.y+region.height/2};
+  }
+  schedule();
+}
+
+export function showMedia(url:string, video:boolean, sample?:Example) {
+  player.pause();
+  example = sample;
+  highlight();
+  point = sample?.url==='fox.jpg' ? {x:.26,y:.3} : {x:.5,y:.5};
+  zoom.hidden = picture.hidden = video;
+  player.hidden = !video;
+  player.removeAttribute('src');
+  player.removeAttribute('poster');
+  stage.dataset.media = video ? 'video' : sample ? 'sample' : 'image';
+  if (video) {
+    picture.removeAttribute('src');
+    if (sample?.poster) player.poster = './examples/'+sample.poster;
+    player.setAttribute('aria-label',sample?.alt ?? 'Selected video');
+    player.src = url;
+  } else {
+    picture.alt = sample?.alt ?? 'Selected photo';
+    picture.src = url;
+  }
+  player.load();
+  setLoupe(false);
+}
+
+export function jump(time: number) {
+  player.pause();
+  player.currentTime = time;
+  schedule();
+}
+
+export function prepareViewer(select: (index: number) => void) {
+  node('strip').innerHTML = examples.map((sample,i) =>
+    '<button class="thumb" data-example="'+i+'" aria-label="Preview '+sample.label+'" aria-pressed="'+(i===0)+'">'+
+    '<img src="./examples/'+(sample.poster ?? sample.url)+'" alt="">'+(sample.poster ? icon('play'):'')+'</button>').join('');
+  node('strip').addEventListener('click',e=>{
+    const b=(e.target as Element).closest<HTMLButtonElement>('[data-example]');
+    if (b) select(Number(b.dataset.example));
+  });
+  zoom.onclick = () => setLoupe(lens.hidden);
+  expand.onclick = () => {
+    if (full.open) { full.close(); return; }
+    setLoupe(false);
+    full.append(stage);
+    expand.innerHTML = icon('close');
+    expand.setAttribute('aria-label','Close expanded preview');
+    expand.title = 'Close expanded preview';
+    expand.setAttribute('aria-pressed','true');
+    full.showModal();
+    expand.focus();
+  };
+  full.onclose = () => {
+    node('viewer').prepend(stage);
+    setLoupe(false);
+    expand.innerHTML = icon('expand');
+    expand.title = 'Expand preview';
+    expand.setAttribute('aria-label',expand.title);
+    expand.setAttribute('aria-pressed','false');
+    expand.focus({preventScroll:true});
+  };
+  full.onclick = e => { if (e.target === full) full.close(); };
+  const move = (e: PointerEvent) => {
+    if (lens.hidden || (e.type==='pointermove' && e.pointerType==='touch' && !e.buttons)) return;
+    const page = view.getBoundingClientRect(), box = position();
+    if (!(box.width > 0)) return;
+    point = {x:between((e.clientX-page.left-box.x)/box.width,0,1),y:between((e.clientY-page.top-box.y)/box.height,0,1)};
+    schedule();
+  };
+  view.onpointerdown = e => {
+    if (lens.hidden) return;
+    view.setPointerCapture(e.pointerId);
+    move(e);
+  };
+  view.onpointermove = move;
+  view.onkeydown = e => {
+    if (lens.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); setLoupe(false); zoom.focus(); return; }
+    const step = e.shiftKey ? .1 : .025;
+    const delta: Record<string,[number,number]> = {ArrowUp:[0,-step],ArrowDown:[0,step],ArrowLeft:[-step,0],ArrowRight:[step,0]};
+    const change=delta[e.key];
+    if (change) {
+      e.preventDefault();
+      point = {x:between(point.x+change[0],0,1),y:between(point.y+change[1],0,1)};
+      announce('Lens at '+Math.round(point.x*100)+'% across, '+Math.round(point.y*100)+'% down');
+      schedule();
+    }
+  };
+  new ResizeObserver(schedule).observe(view);
+  picture.onload = player.onloadedmetadata = schedule;
+}
+
+export function previewExample(index:number) {
+  const item = examples[index]!;
+  node('sampleName').textContent = item.label;
+  node('sampleIndex').textContent = unit(index+1)+' / '+unit(examples.length);
+  for (const button of node('strip').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',String(Number(button.dataset.example)===index));
+  }
+  showMedia('./examples/'+item.url,!!item.poster,item);
+  announce(item.label+' selected. Choose Check example to analyze it.');
+}

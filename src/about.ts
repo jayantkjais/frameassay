@@ -1,0 +1,115 @@
+import { escapeText, icon, node } from './ui.ts';
+import models from '../models.lock.json';
+import trust from '../public/trust.json';
+
+const link = (url:string,label:string) => '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+const help = (name:string,label:string) => '<button data-info="'+name+'">'+label+' '+icon('right')+'</button>';
+const about: Record<string,[string,string]> = {
+  method:['How it works',`
+    <p>Choose a file or try an example. You can inspect a result without creating an account. An original usually contains more evidence than a screenshot.</p>
+    <h3>1. Read the signed history</h3>
+    <p>Where available, a Content Credential can say who signed the file and whether they recorded AI creation, an AI edit or a camera capture.</p>
+    <h3>2. Compare the pictures</h3>
+    <p>Two models examine the image and a temporary JPEG. You can see both scores, which part they saw, and whether their readings change. On a video, select a frame to inspect its readings.</p>
+    <h3>3. Follow up on uncertainty</h3>
+    <p>Look for a source file, inspect a different crop or run a third model on a photo. A detector cannot settle a dispute by itself.</p>
+    ${help('pixels','Pixel checks')}${help('credentials','Signatures')}${help('frames','Video sampling')}`],
+  pixels:['Pixel analysis',`
+    <p>The models look for visual patterns learned from photographs and generated images. A score is a model response on a 0–100 scale. A reading of 90 does <strong>not</strong> mean a 90% chance the file is AI.</p>
+    <h3>Two views of the same file</h3>
+    <p>We test each model on the original pixels and on a temporary JPEG at quality 75. On large images we also reduce the JPEG to 2,048 pixels on its longer side. A large change can mean the model is reacting to processing.</p>
+    <h3>Look beyond the center</h3>
+    <p>For still pictures we also move the first model’s view to two sides. Large differences may point to an unreliable result. The outlined areas are inputs to a classifier. They do not locate edits.</p>
+    <h3>When to trust a signal</h3>
+    <p>“Strong” requires every selected model to stay high in both versions. A possible signal needs more evidence. A low result cannot guarantee a photograph came from a camera.</p>
+    ${help('results','Test results')}${help('limits','Limits')}`],
+  credentials:['Content Credentials',`
+    <p>A Content Credential is a signed statement about a file. FrameAssay uses the C2PA SDK to check the active record against the media and two local trust lists. It shows the issuer and the recorded action when supported.</p>
+    <h3>Missing or unverified</h3>
+    <p>Many cameras never add a credential. Apps can also discard one when sharing. A failure may mean an expired certificate, a changed file, or an issuer outside our list. None of these proves AI use.</p>
+    <h3>Who made this file?</h3>
+    <p>A trusted signer can record the use of generated media. Even then, the exact model or prompt may be unknown. Pixel scores and visible marks cannot reliably tell Gemini, Flow, Nano Banana or ChatGPT apart.</p>
+    <p>We use the ${link(trust.repository+'/tree/'+trust.revision+'/trust-list','C2PA issuer and timestamp lists')}. We do not fetch remote records or query live revocation services.</p>
+    ${help('providers','Provider verification')}`],
+  frames:['Video timeline',`
+    <p>We check the video’s signed history and sample pictures across its duration. We don’t analyze voices or sound.</p>
+    <h3>Which frames are checked?</h3>
+    <p>Standard mode splits a clip into up to six intervals. A wider scan uses up to twelve. Within each interval the app looks at up to three moments and prefers a detailed frame with a change in the scene.</p>
+    <p>Each chosen frame is reduced to at most 1,280 pixels on its long side and inspected with two image models. Similar frames count once. Select a thumbnail to see the exact requested time and scores.</p>
+    <h3>What could be missed?</h3>
+    <p>Short edits may fall between samples. A sequence of genuine photos can still have artificial motion or narration. These checks cannot authenticate a speaker or detect every face swap.</p>`],
+  privacy:['Files stay on this device',`
+    <p>Your browser decodes and checks the file. The two standard models and optional third model load from this copy of FrameAssay. No media is uploaded to an analysis service.</p>
+    <h3>What is saved?</h3>
+    <p>Only your theme preference persists in this app. Choosing another file or clearing the current one releases its preview. The checker keeps no upload history.</p>
+    <p>A downloaded report contains technical readings, a file fingerprint and any verified issuer. It omits the original filename, pictures, audio and GPS location. Share it carefully. A fingerprint can identify a matching file.</p>
+    <h3>Outside links</h3>
+    <p>Opening another provider is optional. Your selection is never attached to that link.</p>`],
+  providers:['Provider verification',`
+    <p>A visible sparkle is a clue anyone can add. Invisible marks such as Google SynthID require a compatible verifier. FrameAssay does not claim to decode those marks.</p>
+    <h3>Google images and clips</h3>
+    <p>${link('https://support.google.com/gemini/answer/16722517?hl=en','See Google’s verification instructions')} or ${link('https://gemini.google.com/','open Gemini')} for a separate check where available.</p>
+    <h3>OpenAI images</h3>
+    <p>${link('https://openai.com/verify/','Open OpenAI’s verifier')} for supported images. A missing result leaves the source unresolved.</p>
+    <p><strong>These are external sites.</strong> You would have to share your file with the provider yourself. FrameAssay sends nothing.</p>`],
+  limits:['What can go wrong?',`
+    <p>Use FrameAssay for leads. Always check the original context before making a consequential decision about someone.</p>
+    <h3>False alarms</h3>
+    <p>Noise removal, strong filters, screenshots, animation, low detail, text, digital art and unusual textures can resemble generated imagery. A model can also fail on ordinary photographs.</p>
+    <h3>Missed generations</h3>
+    <p>New generators, small edits, cropped images and re-encoded media can evade detection. The video check only considers selected frames. It cannot detect all manipulation, verify audio or prove an event occurred.</p>
+    <h3>Reading the report</h3>
+    <p>“Inconclusive” is a result. “No clear AI signal” does not establish authenticity. Trusted provenance describes an assertion by the signer. Even a real camera may photograph a generated picture.</p>
+    ${help('results','Test results')}${help('providers','Provider checks')}`],
+  sources:['Models & licenses',`
+    <p>FrameAssay pairs two image detectors with a C2PA verifier. You can also add Smaug to a photo check. Model weights are pinned by version and checked before use.</p>
+    ${models.map(m=>'<h3>'+link('https://huggingface.co/'+m.source+'/tree/'+m.revision,m.name)+'</h3><p>'+m.source.split('/')[0]+' · '+ Math.round(m.bytes/1e6)+' MB · '+m.license+'</p>').join('')}
+    <h3>Runtime</h3>
+    <p>ONNX Runtime Web and the Content Authenticity Initiative’s C2PA Web SDK. Public Sans by USWDS.</p>
+    <h3>Examples</h3>
+    <p>Red fox from Unsplash. Reading room and river eagle from ash12321’s Nano Banana Pro set. Snow leopard from Rapidata’s Veo 3.1 collection. Astronaut portrait from NASA via scikit-image.</p>
+    <p><a href="./notices.txt" target="_blank" rel="noopener">Read the license notices</a></p>`],
+  save:['Save report',`<p>The file includes the result, its limitations and a fingerprint of the media. It leaves out your filename, images, audio and location.</p>
+    <button class="save-choice" data-save="html"><span><strong>Readable report</strong>Open offline in a browser, print or save as PDF.</span>${icon('down')}</button>
+    <button class="save-choice" data-save="json"><span><strong>JSON data</strong>Inspect exact scores, model versions and the checks performed.</span>${icon('down')}</button>
+    <p>Anyone with the original can match its fingerprint. The report itself is unsigned.</p>`],
+  results:['Test results','<p>Reading the local evaluation…</p>']
+};
+
+async function metrics() {
+  const response = await fetch('./evaluation.json');
+  if (!response.ok) throw new Error('No measured results');
+  const d: {title:string; note:string; rows:{group:string;high:number;possible:number;low:number;uncertain:number;signed:number}[]} = await response.json();
+  return '<p>'+escapeText(d.title)+'</p><h3>Files by outcome</h3><table><thead><tr><th>Set</th><th>Signed<br>AI</th><th>Strong</th><th>Possible</th><th>Low</th><th>Open</th></tr></thead><tbody>'+
+    d.rows.map(r=>'<tr><th>'+escapeText(r.group)+'</th>'+[r.signed,r.high,r.possible,r.low,r.uncertain].map(v=>'<td>'+Number(v)+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table><h3>What counts as open?</h3><p>Open includes disagreements, sensitivity to JPEG, insufficient detail and errors. Low means no clear AI signal.</p><p>'+
+    escapeText(d.note)+'</p><p><a href="./evaluation.txt" target="_blank" rel="noopener">Read the full breakdown</a></p>'+help('limits','Limits');
+}
+
+export function setupDialogs() {
+  const dialog = node<HTMLDialogElement>('more');
+  const article = node('article');
+  let id = 0;
+  document.addEventListener('click',async event => {
+    const key = (event.target as Element).closest<HTMLElement>('[data-info]')?.dataset.info;
+    if (!key || !Object.hasOwn(about,key)) return;
+    const serial = ++id;
+    const [title,text] = about[key]!;
+    node('modalTitle').textContent = title;
+    article.innerHTML = text;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    node('close').focus({preventScroll:true});
+    if (key === 'results') {
+      const html = await metrics().catch(()=>'<p>This copy does not contain an evaluation. Treat all readings as experimental.</p>');
+      if (serial===id) article.innerHTML = html;
+    }
+  });
+  node('close').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target === dialog) {
+      const b = dialog.getBoundingClientRect();
+      if (event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom) dialog.close();
+    }
+  };
+}

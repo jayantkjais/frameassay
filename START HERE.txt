@@ -1,0 +1,35 @@
+FrameAssay   /   Inspect a photo or video
+===========================================
+
+Keep the whole folder together. The models are included. No account or API
+key is required. Use Python 3.9 or later and a current desktop browser.
+Chrome is the tested browser.
+
+On macOS, open "Open FrameAssay.command".
+On Windows, open "Open FrameAssay.cmd".
+On Linux, open a terminal in this folder and use python3 -I -B serve.py --open.
+
+If your system blocks a downloaded launcher, leave its protections enabled.
+You can inspect serve.py and run the Python command directly in this folder.
+On Windows use py -3 -I -B serve.py --open.
+
+Keep the terminal window open. Use the address it displays if your browser
+does not open automatically. Stop the app with Ctrl+C.
+
+Try the eagle to see a signed generation record. Try the leopard to inspect
+a sampled clip. Click a score label to see which area the model examined.
+For your own check, choose an original file from the device or drag it in.
+
+A high score can be wrong. A low score cannot prove that a photo is real.
+A video check samples individual frames and does not assess voices.
+Choose Test results to see the measured outcomes and false alarms.
+
+The report contains a file fingerprint and may include issuer information.
+It leaves out your original media. Anyone with a copy of the exact file
+can match the fingerprint. Check the report before sharing.
+
+Files stay on your device during inspection. Links to providers and model
+documentation open external websites only if you choose them.
+
+Source and issue tracker  https://github.com/jayantkjais/frameassay
+Licenses                   LICENSE, dist/notices.txt and docs/NOTICE.md

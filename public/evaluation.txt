@@ -1,0 +1,51 @@
+FrameAssay · standard mode · policy 1.1
+Sample run started December 31, 2026 UTC
+
+In a test of 326 files, we flagged 95 of 125 generated images and 28 of 36 generated clips, counting possible signals. We also flagged 2 of 125 reference photos and 0 of 40 recorded clips.
+
+Set                        Total Signed Strong  Poss.    Low   Open
+AI images                  125     16     36     43      0     30
+Photos                     125      0      1      1     83     40
+AI videos                   36      0     21      7      0      8
+Recordings                  40      0      0      0     22     18
+
+By source
+COCO 2017                   65      0      0      0     54     11
+DIV2K                       60      0      1      1     29     29
+MidJourney collection       25      0     16      5      0      4
+Nano Banana Pro             50     16      4     16      0     14
+GPT Image 2 collection      50      0     16     22      0     12
+Veo 3.1                     12      0      6      3      0      3
+Pika 2.2                    12      0     11      1      0      0
+Sora                        12      0      4      3      0      5
+Kinetics Mini               20      0      0      0      6     14
+DAVIS 2017                  20      0      0      0     16      4
+
+Signed means an active, trusted credential recorded AI use. Strong means
+consistent high scores under the decision rules. Possible means weaker or
+conflicting evidence. Low means no clear AI signal. Open includes conflicting
+readings, insufficient detail and sensitivity to image processing.
+
+90 mixed readings, 6 insufficient samples, 0 runtime errors.
+The two flagged reference photos were DIV2K 0894 (possible) and 0829 (strong).
+The reference collections predate today's generative models. They can still
+contain retouching, compression and non-photographic content.
+
+Host used Chrome 159.0.8154.113 on macOS arm64.
+Images · 3.00 s median, 4.28 s at the 95th percentile
+Videos · 8.37 s median, 9.28 s at the 95th percentile
+Timings include local processing after file selection. Other workloads ran
+on the same machine. Cold starts, devices and file sizes change the timing.
+
+This is a small, source-labeled test of standard mode. It cannot predict the accuracy on a new file. Reference labels may be imperfect. A low reading does not verify a camera capture.
+
+Each file counts once. A video sample may contain multiple related frames.
+The 108-file development set was excluded by SHA-256. The trial used distinct
+files, not necessarily unseen subjects, providers or generator families.
+Upstream model training overlap is unknown. No Instagram comparison was run.
+No audio, identity, speech, edit-localization or real-world prevalence test
+is implied. Extended mode, regions and individual frame checks are separate.
+
+The repository contains the URL and hash manifest, raw outcomes and the
+recalculation script. No benchmark media is embedded in the results.
+Pipeline SHA-256  72044bc6ffa995b60bdd49675bfc36524b3764ac9d9761deeb03d17a9619e2d9

@@ -1,0 +1,650 @@
+[
+  {
+    "name": "action-02.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/bowling/-W06q2S-RG0_000251_000261.mp4",
+    "sha256": "89c1f1a0e181a9474b4845a000eadaf8aa50e09f5440cfa78ee9f2056e45c0e2",
+    "label": "camera"
+  },
+  {
+    "name": "action-03.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/flying_kite/-dhv9SdiDMo_000023_000033.mp4",
+    "sha256": "4b47c8cb6d72e2ce624465aeabbac3aeb5cd4a43a797d7469bff523b776d4c2b",
+    "label": "camera"
+  },
+  {
+    "name": "action-04.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/high_jump/-jT3HvUWlGs_000008_000018.mp4",
+    "sha256": "cd088db0651f06822b83f999a33c6c2540eeabf5fc378360981fa1632f8f303a",
+    "label": "camera"
+  },
+  {
+    "name": "action-05.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/marching/-7sTTXQZB7o_000000_000010.mp4",
+    "sha256": "426c3faf483b6e41ea3221752f3e532df230267f05bb6199e5a41bb2bfd9db3f",
+    "label": "camera"
+  },
+  {
+    "name": "action-06.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/archery/2x1lIrgKxYo_000589_000599.mp4",
+    "sha256": "82a7c8a846126ced31e57be9b0d64ae44aedef4540e4880014cdf7e5472757f8",
+    "label": "camera"
+  },
+  {
+    "name": "action-07.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/bowling/1W7HNDBA4pA_000002_000012.mp4",
+    "sha256": "41d50eac96f52b4c4279577e88630750e3c8d7b15f09da787ec64425d9013536",
+    "label": "camera"
+  },
+  {
+    "name": "action-08.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/flying_kite/0huAN2gC6Pc_000143_000153.mp4",
+    "sha256": "878d1ec11f4e57463f78a817132f1f5bcb26d2ccedcc48dd2320f93d0bb5fc38",
+    "label": "camera"
+  },
+  {
+    "name": "action-09.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/high_jump/0oL36GHlSXw_000022_000032.mp4",
+    "sha256": "fa4ae4fe63f7187ff3fcf94eb01cdf92fa6aad69edaa60da07a7c2ef9adf0ad9",
+    "label": "camera"
+  },
+  {
+    "name": "davis-02.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/car-shadow_raw_24fps.mp4",
+    "sha256": "f471cbf3606b8aff19bda4cf54894c3f8341d331912ab333a2cc177311ed5266",
+    "label": "camera"
+  },
+  {
+    "name": "davis-03.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/dance-twirl_ov055_24fps.mp4",
+    "sha256": "0d6af4bdca77c14d879a04aa0cd2272a9a9ee8634e5e31db810a61c58a04cb4b",
+    "label": "camera"
+  },
+  {
+    "name": "davis-04.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/dogs-scale_raw_24fps.mp4",
+    "sha256": "201b99b3809f08f5da96ea84398d8fe885f76fac26f3e25bd41e7f48dabc43db",
+    "label": "camera"
+  },
+  {
+    "name": "davis-05.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/gold-fish_ov055_24fps.mp4",
+    "sha256": "e796a1426a58b7aa2e85a9a3e342cdc299bc3a6f4712c91c02883c3fca280d89",
+    "label": "camera"
+  },
+  {
+    "name": "davis-06.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/kid-football_raw_24fps.mp4",
+    "sha256": "43312657a5a10632d0e95e97912c7962f717f728c615a485a53224f0d1dcda3d",
+    "label": "camera"
+  },
+  {
+    "name": "davis-07.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/loading_ov055_24fps.mp4",
+    "sha256": "9bd53cd997f6f4f13fb34d4d2ac71663a571838592089b2ece4c1b28c84d3be0",
+    "label": "camera"
+  },
+  {
+    "name": "davis-08.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/motocross-bumps_raw_24fps.mp4",
+    "sha256": "4a38dd48cdc415d37ac2099e7f197138227a9751d0e25f86c7ee7246184ebee5",
+    "label": "camera"
+  },
+  {
+    "name": "davis-09.mp4",
+    "source": "https://huggingface.co/datasets/emirkisa/DAVIS-2017-480p-mp4/resolve/872ccd3c5d4d9c98016798e7af0342b33ec6ab4d/planes-water_ov055_24fps.mp4",
+    "sha256": "0a0b862714420dd1c2604c78089b766fb9f2d24226bc6ba0a2adcc6a2a2c9245",
+    "label": "camera"
+  },
+  {
+    "name": "gpt-00.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_12686_0.jpg",
+    "sha256": "aeb521fab6250dccdf1d9c8dbd417b9a6543222ca8f989acfe167891cd99fca3",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-01.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_18406_0.jpg",
+    "sha256": "6431404501e341cc87dbc7553328c3bd266ee2acee3d31ce4c90703181b47179",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-02.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_00816_1.jpg",
+    "sha256": "c20d4eacf6aad5e4be08f8f57d003d5d79c7fb0894e61bdfcaa278c6ed769789",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-03.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_01599_1.jpg",
+    "sha256": "57ce4cd85fdebd9e228791c2ee27ff982763d96b3fc4ce1bd14dcc83d8d60550",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-04.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_03530_0.jpg",
+    "sha256": "e95c690f934a73b3a1bd66c8592916493b3adb8980cc299b6072600e121424f3",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-05.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_14636_1.jpg",
+    "sha256": "9c4152b8fc5308aadb8ba63fd9bdff72bb0de39433a95533193edadcebe17bdb",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-06.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_00483_0.jpg",
+    "sha256": "1ffc33534f9cbe3ec6acbcf3c1406af98a60434f096a7f47a9526e5e4dedf1e9",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-07.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_17386_0.jpg",
+    "sha256": "5e78f2e10918e4269392940c8797b4a2b31726c58a95a36c2b8031e7bd074084",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-08.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_13022_0.jpg",
+    "sha256": "67e8a70aaef94796f325c86fcb794dcf2b16c23976be9935e3d3eb90782e15fc",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-09.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_16582_0.jpg",
+    "sha256": "c39d43c430b4c1f89b19cfec9e5c5b437e242c96c176e952f6383d4473cc3c15",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-10.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_08205_0.jpg",
+    "sha256": "da81f179a28979c6b0e3a345b3c43270ae9a2dac23bc9575ca9e2591e32c5e6a",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-11.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_13482_1.jpg",
+    "sha256": "6dff5c837901987407c6e69f12fd91db1a98c05487891a1a13fbc5a201400eff",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-12.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_16120_0.jpg",
+    "sha256": "97b30913c4d5303bf2f55da364f12fc557205f1f89bc4f8ca1067b159bdc75ef",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-13.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_10000_0.jpg",
+    "sha256": "f4a4072da522e306a6e37252d5504dfd19a0486b8b436d850a7353619d650a41",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-14.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_12756_0.jpg",
+    "sha256": "24afe246c7a5407d71560d1c4befde09ebf68ab763ef05d2589256a198c82594",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-15.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_07944_0.jpg",
+    "sha256": "a43a7b870de1b99a0230be71863224b663e5f80f2bd36e88d0311d5f5751c500",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-16.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/4/GI2_21799_0.jpg",
+    "sha256": "7a9da5108a9f1b74b2747883446c0b643218b96a0e3dd19b69b4c93684bedc5b",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-17.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_01541_0.jpg",
+    "sha256": "11490239c4b0bfd6c2c449ce00a3a2cd12309e7c73f94dc9bd84c4048eaa7c3a",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-18.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_19726_0.jpg",
+    "sha256": "0e93ad1dafe269058ef3d28beb519b1ff6514b520f63daca176f912a1be63055",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-19.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_01825_0.jpg",
+    "sha256": "02f8461542d46adfb6cb124eb36f1675a065a7aa681eec073a2cffd168bd5012",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-20.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_14231_0.jpg",
+    "sha256": "300afe76ba1f51a3988102e4da65683024b8ca7e0010ed9afdd04b7b4298694c",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-21.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_04692_3.jpg",
+    "sha256": "c9f4b07d8fad043155036a59583669fd0efe6419837fdfaef02897b1c3c3151d",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-22.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_10534_0.jpg",
+    "sha256": "5f534228bb33933cc5b1459755446fbdf9a94b5033be3bdb0b223c443fffc749",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-23.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_00998_0.jpg",
+    "sha256": "61eb2bc3762040c0c40c372159819d70c3a641d18bcecf3433f94411c4f63015",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-24.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_02126_3.jpg",
+    "sha256": "99c01213aa7c0ed5e0ef0cb0fb4170ab9fa2771523eb49b8a83b52b0fd27d9d4",
+    "label": "synthetic"
+  },
+  {
+    "name": "gpt-25.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_01328_0.jpg",
+    "sha256": "9749186ff44ff8c0ce4a237877525895e46f1673fb3cff9cdb23f8a588eca266",
+    "label": "synthetic"
+  },
+  {
+    "name": "kodak-01.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim01.png",
+    "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-02.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim02.png",
+    "sha256": "4f4b74a79237e311d72cad958237b5f7088d8bce1c82305ebefe1a70e3022dfd",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-03.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim03.png",
+    "sha256": "e25ca1ff2f0c0cb5fdfd5f9b0a0bb21ac4c3de3c84a67f35b09a85d3306249db",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-04.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim04.png",
+    "sha256": "e3b946107c5d3441c022f678d0c3caf1e224d81b1604ba840a4f88e562de61aa",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-05.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim05.png",
+    "sha256": "10349e963c5c813d327852f82c1795fa4148d69fedffc4c589bee458e3ac3d53",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-06.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim06.png",
+    "sha256": "363510303b715d4cbc384e1ce227e466b613a09e1b71ae985882bf8e7fbd9b18",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-07.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim07.png",
+    "sha256": "b77d3f006f42414bb242222e0482e750c0fb9e5ee8d4bed2f6f11c5605fe54a4",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-08.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim08.png",
+    "sha256": "ba23983c76b4832ee0e8af0592664756841a16779acd69f792e268fb6d13d6e7",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-09.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim09.png",
+    "sha256": "6a4361c2fc194feb4edaa9f9a4a0620fb9943e460ac7fdf037fb0f6dd6607a7d",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-10.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim10.png",
+    "sha256": "9dfb70f5867c29ff9ed6313683f19b3d867849e40fbc0c4c54a4a89df341cf23",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-11.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim11.png",
+    "sha256": "7936814b58b5387fce2e4e2488b4ec830dadd95fa9520f358ddb30990b50f2b6",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-12.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim12.png",
+    "sha256": "d78c37c2f04f23761ed2367dd77e2db584ddd4c3950833fecf89f199a8126980",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-13.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim13.png",
+    "sha256": "bc34a3ce58dea09dce1704c997171602de90cb34d0c8503a988b77f473d39b08",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-14.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim14.png",
+    "sha256": "55a94550ff18f3246c4074fd32b77b0c74447c26b6ad274d564d999c0450ba6e",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-15.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim15.png",
+    "sha256": "7538cbb80cb9103606c48b806eae57d56c885c7f90b9b3be70a41160f9cbb683",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-16.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim16.png",
+    "sha256": "a89c7268ccd4718ba424a99fc4643c572cf692ca6eae887185ceb4e9f11d2e54",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-17.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim17.png",
+    "sha256": "37afcc89fbdcb76d9518e04b2fc011027e2f4cd14b3b2f83cefd721641a47c5b",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-18.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim18.png",
+    "sha256": "1a9258c365988961d87a0598725b609139c303ad48a5aad6c503c3b1a87849aa",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-19.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim19.png",
+    "sha256": "b7450b264b1b0a411390d8931b112c27905a992520fc90569dc4b920aa32bbdc",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-20.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim20.png",
+    "sha256": "3b46c71e3b92a563820ba32936be8330c586c41f938efd94be938386aae4328a",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-21.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim21.png",
+    "sha256": "ac958597c82073f6bb65129c68f72b651db5b9efd82e11547d07350214bc268b",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-22.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim22.png",
+    "sha256": "1cee58eb1f2d9c7ebb254d208a03c783ce6cf2c4d8c2cf45e235dd23b4ce1b29",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-23.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim23.png",
+    "sha256": "e3111a2fd4da24af15d6459ef9eacfe54106b38e27b4a21821b75c3f5d2d5baf",
+    "label": "camera"
+  },
+  {
+    "name": "kodak-24.png",
+    "source": "https://r0k.us/graphics/kodak/kodak/kodim24.png",
+    "sha256": "1071c68372cc5a01435c2c225a5cf7d4bb803846ec08bb6b3d6721b156d7cb96",
+    "label": "camera"
+  },
+  {
+    "name": "nb-00.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0110.png",
+    "sha256": "0a91fa2d5a0067394b3c91d907b72c7c7b0e7517c49d546ba180c0e1aab746a5",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-01.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0103.png",
+    "sha256": "96c26ad4a3b156c6b9e6d4cdc06b3c358a14af0e0e319906f85bb0b9fe23a820",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-02.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0016.png",
+    "sha256": "f48a8e03e8747a4ffa4ef51d872745fd139e4583488812ecb6bcad8ee4ecd730",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-03.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0010.png",
+    "sha256": "e16c2a518c3deb68b170ecee7e6f7ef4d5bb8131ac8b71ca6487b44fd23966f5",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-04.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0051.png",
+    "sha256": "74fe37f528c38baaac696f76f94a63fc7111c5510b532fcc0c020c935752f110",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-05.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0195.png",
+    "sha256": "9d1666e4af74e670e4a0e09873be2d69fa450765eb1c945c1b359f2be781cf43",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-06.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0078.png",
+    "sha256": "0d4c55867333b6521662dc679164e57bcd8d80628a5f0ef7951f8f4ae005a6cc",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-07.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0136.png",
+    "sha256": "b85cea66815a8eef92d2befd31f349b302fa3acb485619ae33fca708d3f8c00e",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-08.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0120.png",
+    "sha256": "fa7a535b69e1994a31213fd2d0a015e45c49a35ac9e5c21b11237f9ca5c2c064",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-09.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0139.png",
+    "sha256": "e22854b4073cafe758f70f2670dffca27a1d0d27b13d6894e62183fc40c896e0",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-10.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0176.png",
+    "sha256": "443dac16f3514514075866b9d92dd7774b2082fcfe1f62782a3c79df41281daa",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-11.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0081.png",
+    "sha256": "90a4753ee705785733e49006de0f195ac01f7b1ce2662cd362d029d109e9f0ba",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-12.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0090.png",
+    "sha256": "428bceadeb7c90244c5c790a4a731b9789bcf4d97d82935d37c3bfa52a533183",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-13.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0157.png",
+    "sha256": "8907a76030b22cec22151bb730b36fd6b13e84043439bc59605fb3a929803c8a",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-14.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0169.png",
+    "sha256": "19e4863eb1e66b2a283884cd3403b185828c478537d45ce0fa37e93b769f2579",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-15.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0099.png",
+    "sha256": "ccdf292d24ed74afa34f8f96e1a584fd0b6a4e4a13c37b0e65e7a3d8cbf34911",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-16.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0069.png",
+    "sha256": "0004a5d5bb3b954a63b440219d4a605abd0bb261211e7ae02b7f29226d201c5e",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-17.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0197.png",
+    "sha256": "8e3c3abbef9b63cb7742e3cef42e07abe1ad1d92d6ebce72cf3b801d310d30b2",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-18.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0101.png",
+    "sha256": "9429d931a6fae7f96feca704bfc3e4788b744ae801900671f19834f59c0fbc6d",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-19.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0126.png",
+    "sha256": "5264f4081db0e48a00452bbdb65d7e1e9aa48f744a7ae4fbc6348c8ab9b6b26a",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-20.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0143.png",
+    "sha256": "39c5bf0f542b6345591b6178b6b16f09314c49b1398c7729e65b0724733ad8fb",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-21.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0055.png",
+    "sha256": "cab4cb69d8c6e6c16e70501132bac3facc45f220b2e1187ad56975b5880a19a5",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-22.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0059.png",
+    "sha256": "b44c21d6cbcbc49436bc48ee6c52f9178e73689740777c1a8f491173e71a79a4",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-23.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0200.png",
+    "sha256": "95cef94b9befc77300c9108db6422c3f3bae010c6953089a2c3ac90743a245f3",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-24.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0153.png",
+    "sha256": "78c12fa311b2e8600fb253fdfc3d0bc66f20e3f160536830ead7ab7c6494f432",
+    "label": "synthetic"
+  },
+  {
+    "name": "nb-25.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0075.png",
+    "sha256": "37899f980d7085271363b17c11b75cceac1aefc47a697fa40d751ae6ce752127",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-02.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0000_ray2_2.mp4",
+    "sha256": "f7af96fb98867ee58d96ea14ce81b53b0ce1a1df7768c28f90b940a3bf52257f",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-03.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0000_veo3_0.mp4",
+    "sha256": "53e9969b1b8322583096bb617852543086d3788c7b929a5c8abdadf2468c0993",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-04.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0001_hunyuan_421.mp4",
+    "sha256": "65cdbce7e294ac0c7bdc532bc5e533acb3e750c298f0b3d9141d03453b5ef73a",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-05.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0001_pika_975130592.mp4",
+    "sha256": "e439e70597f13d6ce7936d92c3805467ce3b4d261616ea701cb7465ab7c3b0f6",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-06.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0001_sora_1.mp4",
+    "sha256": "92da978deb2546dc4da5dd072a1633408692aadf24b807310334eb31a21d284c",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-07.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0002_alpha_3590243511.mp4",
+    "sha256": "f5c1477bda7e8f8c3826408dc7f0e11d433e65fd659d38db51fd6cf7afe91ecb",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-08.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0002_pika2.2_1.mp4",
+    "sha256": "97054c6ef2c83efdddfe4d0c25540e65da532660f5bd41ca06e739a9285c0547",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo3-09.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0002_ray2_2.mp4",
+    "sha256": "c9751465e5cd6f4683d4a0406eceda1e56d1bf8c80ecfd21a8499599e2410b58",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-02.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_08_0.mp4",
+    "sha256": "ccabae7d1d7aa7bddc36493aa81f221b196b7dda15bf2080a3507ff837629702",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-03.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_12_0.mp4",
+    "sha256": "484121187c1ba579e7dc24e8cfba107c71bc89fc34c70d6814b917e4ac569e32",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-04.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_16_0.mp4",
+    "sha256": "92fb4dce4b36af7ce0aa9edbe89442ce5834ea4d7f5e810e399f76446b66f285",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-05.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_20_0.mp4",
+    "sha256": "eef825048c7fa72ea2c8912651bf7bf0fefb1d9b4d0af9df784c91c3d7ee843b",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-06.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_24_0.mp4",
+    "sha256": "57788d699bd163ac06693b85cef7d834a5abdfda47097be695e36999a2998a53",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-07.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_28_0.mp4",
+    "sha256": "3cfe61c074983e13cbfd25428788db3741dc3dfbf9ae3087a412d910a8864768",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-08.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_32_0.mp4",
+    "sha256": "7f9427bf87efffa0d28e15e3f8983ba8c20a3ce80fc7a772eb1c36b8bfc2d4a0",
+    "label": "synthetic"
+  },
+  {
+    "name": "veo31-09.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_36_0.mp4",
+    "sha256": "dae1b250d615bfaabe5cc6926caea73f32f8d7a0f50e43bd2c13fc697f32a152",
+    "label": "synthetic"
+  }
+]

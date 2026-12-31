@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { band, decide, interpretCredential, pixelDecision, videoDecision } from '../src/policy.ts';
+
+const measurement = (id,primary,resaved=primary) => ({id,primary,resaved});
+const pixels = (first,second,props={}) => ({
+  measurements:[measurement('frontier',first),measurement('pe_small',second)],
+  limitations:[],failed:[],views:[],sparkle:null,...props
+});
+const still = (first,second,props={})=>({...pixels(first,second),mode:'standard',kind:'image',
+  credential:{status:'missing',action:'unspecified'},...props});
+const check = (first,second,props)=>pixelDecision(pixels(first,second,props),'standard').kind;
+const ai = pixels(.99,.92);
+const low = pixels(.05,.1);
+const clip = frames=>videoDecision({mode:'standard',frames}).kind;
+const action = (type,event='c2pa.created')=>({
+  action:event,digitalSourceType:'http://cv.iptc.org/newscodes/digitalsourcetype/'+type
+});
+function record(actions,validation_state='Trusted',label='c2pa.actions.v2') {
+  return {active_manifest:'one',validation_state,validation_results:{activeManifest:{failure:[]}},
+    manifests:{one:{signature_info:{issuer:'Example issuer'},assertions:[{label,data:{actions}}]}}};
+}
+
+test('model thresholds have defined endpoints',()=>{
+  assert.equal(band(.85,'frontier'),'high');
+  assert.equal(band(.8,'frontier'),'middle');
+  assert.equal(band(.8,'pe_small'),'high');
+  assert.equal(band(.2,'pe_small'),'low');
+  assert.equal(check(.85,.8),'strong');
+  assert.equal(check(.2,.49),'weak');
+  assert.equal(check(.2,.5),'mixed');
+  assert.equal(check(.9,.72),'possible');
+  assert.equal(check(.99,.05),'mixed');
+});
+test('a large JPEG shift vetoes positive evidence',()=>{
+  const p = pixels(.98,.96);
+  p.measurements[0].resaved=.09;
+  assert.equal(pixelDecision(p,'standard').kind,'mixed');
+});
+test('a partial inference cannot supply a verdict',()=>{
+  assert.equal(pixelDecision(ai,'extended').kind,'unknown');
+  assert.equal(check(.9,.99,{failed:['pe_small']}),'unknown');
+  assert.equal(check(.9,.99,{limitations:['flat']}),'unknown');
+  for(const bad of [NaN,Infinity,-1,1.1]) assert.equal(check(.9,bad),'unknown');
+  assert.equal(check(.94,.92,{measurements:[ai.measurements[0],ai.measurements[0]]}),'unknown');
+  assert.equal(pixelDecision({...ai,measurements:[...ai.measurements,measurement('smaug',.99)]},'extended').kind,'strong');
+});
+test('multiple crops of one model cannot count as multiple classifiers',()=>{
+  const sides = v=>[measurement('frontier',v),measurement('frontier',v)];
+  assert.equal(check(.98,.09,{views:sides(.99)}),'possible');
+  assert.equal(check(.98,.99,{views:sides(.05)}),'mixed');
+  assert.equal(check(.05,.11,{views:sides(.99)}),'mixed');
+  assert.equal(check(.05,.11,{sparkle:{x:.6}}),'weak');
+});
+test('only a valid trusted active creation action can authenticate AI creation',()=>{
+  const doc=record([action('trainedAlgorithmicMedia')]);
+  const credential=interpretCredential(doc);
+  assert.equal(credential.action,'generated');
+  assert.equal(decide(still(.05,.05,{credential})).kind,'signed-ai');
+  assert.equal(decide(still(.05,.05,{credential,region:{x:1}})).kind,'weak');
+  delete doc.manifests.one.signature_info;
+  assert.equal(interpretCredential(doc).action,'unspecified');
+});
+test('trusted edits and captures are materially different from full generation',()=>{
+  for(const a of [action('compositeWithTrainedAlgorithmicMedia'),action('trainedAlgorithmicMedia','c2pa.edited')]){
+    const credential=interpretCredential(record([action('digitalCapture'),a]));
+    assert.equal(decide(still(.03,.06,{credential})).kind,'signed-edit');
+  }
+  const credential=interpretCredential(record([action('digitalCapture')]));
+  assert.equal(decide(still(.98,.99,{credential})).kind,'signed-camera');
+});
+test('invalid and untrusted issuers are kept out of the conclusion',()=>{
+  for(const state of ['Invalid','Valid','Unknown',null]){
+    const cred=interpretCredential(record([action('trainedAlgorithmicMedia')],state));
+    assert.equal(cred.action,'unspecified');
+    assert.equal(cred.signer,undefined);
+    assert.equal(decide(still(.09,.04,{credential:cred})).kind,'weak');
+  }
+  const doc=record([action('trainedAlgorithmicMedia')]);
+  doc.validation_results.activeManifest.failure.push({code:'assertion.mismatch'});
+  assert.equal(interpretCredential(doc).action,'unspecified');
+});
+test('inactive manifests, related strings and unsupported namespaces never count',()=>{
+  const active = record([]);
+  active.manifests.old=record([action('trainedAlgorithmicMedia')]).manifests.one;
+  assert.equal(interpretCredential(active).action,'unspecified');
+  const injection=action('trainedAlgorithmicMedia');
+  injection.digitalSourceType='https://example.invalid/'+injection.digitalSourceType;
+  assert.equal(interpretCredential(record([injection])).action,'unspecified');
+  assert.equal(interpretCredential(record([action('trainedAlgorithmicMedia')],'Trusted','unverified')).action,'unspecified');
+  assert.equal(interpretCredential(null).status,'missing');
+  assert.equal(interpretCredential({active_manifest:'__proto__',manifests:{}}).status,'unavailable');
+});
+test('a repeated frame cannot dominate a clip and mixed timelines remain open',()=>{
+  const repeat={...ai,repeatOf:0};
+  assert.equal(clip([ai,repeat,repeat]),'unknown');
+  assert.equal(clip([ai,ai,low]),'mixed');
+  assert.equal(clip([ai,ai,ai,repeat]),'strong');
+  assert.equal(clip([low,low,low,low,low]),'weak');
+  assert.equal(clip([pixels(.92,.7),ai,ai,pixels(.5,.3)]),'possible');
+  assert.equal(clip([ai,ai,ai,pixels(.2,.2,{limitations:['size']}),low]),'mixed');
+  assert.equal(clip([ai,ai,...Array(4).fill(pixels(0,0,{limitations:['flat']}))]),'unknown');
+});

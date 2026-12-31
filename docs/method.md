@@ -1,0 +1,50 @@
+# What FrameAssay measures
+
+A screenshot of a generated picture can have no embedded history. An original with a valid signature can still look ordinary to a detector. FrameAssay keeps these two kinds of evidence separate so that readers can inspect both.
+
+## Signed origin
+
+The [reader](../src/cred.ts) uses Content Credentials (C2PA) to validate an embedded record against pinned [issuer and timestamp lists](../public/trust.json). Remote manifest downloads and live revocation requests are disabled. Trust can change after this snapshot. WebM credentials are skipped.
+
+Only a trusted active manifest can supply a signed result. A declared creation using trained algorithmic media, a declared AI composite or edit, and a camera capture are distinct outcomes. Labels come from recognized IPTC source types in C2PA actions. A free-text tag, thumbnail or inactive ingredient cannot label the entire file. An unreadable, untrusted or absent record does not determine origin. Regions and manually extracted stills receive no inherited signature.
+
+## Image evidence
+
+1. The app checks file signatures and dimensions. Limited resolution, near-uniform texture, transparency, flat colors and extreme panoramas can make the pixel check inconclusive.
+2. The two standard models evaluate the image and a JPEG copy at quality 0.75 with a 2,048-pixel long-edge limit. The UI shows which area each model received. Community Forensics also checks two shifted views of stills. Correlated observations do not count as extra independent votes.
+3. The [rule set](../src/policy.ts) checks score stability. A change greater than 0.35 on a central model after compression is enough to withhold a strong result. Community Forensics needs at least 0.85 on both central passes for its high band. PE-Core Small and the optional Smaug model need 0.80. A strong reading needs agreement across the required models and can be downgraded for contradictory crops. A possible result can include weaker support or disagreement. The interface explains the reason.
+4. A separate [shape check](../src/visual.ts) looks for a bright, concave four-point mark in the lower-right corner. It checks light tips and darker diagonal shoulders. Shapes are easy to add, crop or imitate. A match changes no result.
+5. The cross-check mode includes Smaug. A third model can still share biases with the first two. Its performance has not been measured in the 326-file run.
+
+A score of 90 is a model output on a 0–100 scale. There is no basis for interpreting it as a 90% probability of AI authorship.
+
+## Video evidence
+
+The [sampler](../src/sample.ts) partitions a clip into up to six intervals, or twelve in the longer check. It looks at up to three moments per interval. Selection favors visual detail and changes from the preceding scene, before any classifier runs. A chosen frame has at most 1,280 pixels along its long side. Similar frames count once in the clip decision. Timestamps refer to requested playback times. Exact decoded frames can vary between browsers.
+
+The decision needs at least two usable distinct samples and usable results for at least two thirds of the distinct set. A repeated strong signal requires strong responses on at least 60% of those distinct samples, at least two strong samples and no low reading. A single unusual frame cannot label an entire scene. Brief inserts and edits outside sampled areas may be missed. The app performs no audio or temporal deepfake analysis.
+
+## Repeat the measurement
+
+Use the [source build](../README.md#build-from-source) with Chrome installed. Run the following from the repository root.
+
+```sh
+node scripts/results.mjs
+```
+
+This replays decisions from every stored response and validates report digests, rule version, the measurement pipeline fingerprint and absence of exact duplicate files across the development and evaluation sets. It also checks the text and JSON summaries. This step does not run inference.
+
+To rerun inference, obtain the samples you are permitted to use from the URLs in [holdout.json](../evaluation/holdout.json) under the recorded names. Source-specific terms apply. Media for these 326 files is excluded from the release. Keep the files and fresh output outside the repository.
+
+```sh
+node scripts/benchmark.mjs /path/to/media /path/to/fresh.jsonl evaluation/holdout.json
+node scripts/results.mjs /path/to/fresh.jsonl
+```
+
+The browser receives anonymous bytes. The runner checks the listed SHA-256 hash before each file and the returned fingerprint afterward. All rows for a run must use the same pipeline and mode. To retry with different settings, choose a new output path. The run can be resumed from complete rows if interrupted. The pilot manifest is [files.json](../evaluation/files.json).
+
+The [full results](../public/evaluation.txt) show which source collections were used. Each source label describes an example as supplied. It is possible for labels to be wrong or scenes to recur. This was a controlled test on downloaded material with a fixed policy. It cannot estimate a particular viewer’s odds, reliably attribute an unknown generator, or rank the tool against another platform.
+
+## Responsible use
+
+If two checks conflict, ask for the original and verify the context. Seek independent evidence for any consequential decision. Reports are unsigned summaries. A report can be edited. A digest matches file bytes, and cannot authenticate a story or a report.

@@ -1,0 +1,42 @@
+{
+  "title": "In a test of 326 files, we flagged 95 of 125 generated images and 28 of 36 generated clips, counting possible signals. We also flagged 2 of 125 reference photos and 0 of 40 recorded clips.",
+  "note": "This is a small, source-labeled test of standard mode. It cannot predict the accuracy on a new file. Reference labels may be imperfect. A low reading does not verify a camera capture.",
+  "rows": [
+    {
+      "group": "AI images",
+      "n": 125,
+      "signed": 16,
+      "high": 36,
+      "possible": 43,
+      "low": 0,
+      "uncertain": 30
+    },
+    {
+      "group": "Photos",
+      "n": 125,
+      "signed": 0,
+      "high": 1,
+      "possible": 1,
+      "low": 83,
+      "uncertain": 40
+    },
+    {
+      "group": "AI videos",
+      "n": 36,
+      "signed": 0,
+      "high": 21,
+      "possible": 7,
+      "low": 0,
+      "uncertain": 8
+    },
+    {
+      "group": "Recordings",
+      "n": 40,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 22,
+      "uncertain": 18
+    }
+  ]
+}

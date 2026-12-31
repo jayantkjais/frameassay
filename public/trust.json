@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/c2pa-org/conformance-public",
+  "revision": "66084773fac2fd236ca3aac125b7a69cb04f80f2",
+  "lists": [
+    {
+      "file": "C2PA-TRUST-LIST.pem",
+      "sha256": "95df1be27ad4a45f498855baadd2050de1e3e0aa04ed2a23fc3ff79c60fa4ca3"
+    },
+    {
+      "file": "C2PA-TSA-TRUST-LIST.pem",
+      "sha256": "619fc492f0784279d4b13894fadba0ff3c37b734e3d80e28e84774acd332b938"
+    }
+  ]
+}

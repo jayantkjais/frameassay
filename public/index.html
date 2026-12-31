@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>FrameAssay · AI image and video detector</title>
+  <meta name="description" content="Inspect AI signals in photos and videos on your own device. Compare pixel models, check Content Credentials and explore sampled video frames.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./inspection.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.3 14.4A8.9 8.9 0 0 1 9.6 3.7 8.7 8.7 0 1 0 20.3 14.4Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5M16.2 12a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 1 1 8.4 0Z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V3M6.5 8.5 12 3l5.5 5.5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13M6.5 10.5 12 16l5.5-5.5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="i-diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><path d="M16.8 16.8 21 21M18.5 10.8a7.7 7.7 0 1 1-15.4 0 7.7 7.7 0 1 1 15.4 0ZM7.8 10.8h6m-3-3v6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-proof" viewBox="0 0 24 24"><path d="M6 3h9l4 4v5M6 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h5M14 3v5h5M8 11h4M8 15h2M21 17a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM15.5 17l1 1 2-2"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 5v14M17 5v14M3 10h4M3 14h4M17 10h4m-4 4h4"/></symbol>
+<symbol id="i-pixels" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h2v2h-2Zm5 0h2v2h-2Zm0 5h2v2h-2Zm-5 0h2v2h-2Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6.4M4 5v6h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 3v13q0 2 2 2h13M3 6h13q2 0 2 2v13M9 15 21 3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.5"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.45l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.45l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+</defs></svg>
+  <a href="#main" class="skip">Skip to inspection</a>
+  <header class="wrap top">
+    <a class="wordmark" href="./" id="home" aria-label="FrameAssay home">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+  <g>
+    <path transform="rotate(0 24 24)" d="M19.7 15.6h21.95A22 22 0 0 0 27.4 2.26Z"/>
+    <path transform="rotate(60 24 24)" d="M19.7 15.6h21.95A22 22 0 0 0 27.4 2.26Z"/>
+    <path transform="rotate(120 24 24)" d="M19.7 15.6h21.95A22 22 0 0 0 27.4 2.26Z"/>
+    <path transform="rotate(180 24 24)" d="M19.7 15.6h21.95A22 22 0 0 0 27.4 2.26Z"/>
+    <path transform="rotate(240 24 24)" d="M19.7 15.6h21.95A22 22 0 0 0 27.4 2.26Z"/>
+    <path transform="rotate(300 24 24)" d="M19.7 15.6h21.95A22 22 0 0 0 27.4 2.26Z"/>
+  </g>
+  <circle cx="24" cy="24" r="5.7" fill="var(--accent)"/>
+</svg><span>FrameAssay</span>
+    </a>
+    <nav aria-label="About FrameAssay">
+      <button class="navtext" data-info="method">How it works</button>
+      <button class="navtext" data-info="results">Test results</button>
+      <button class="icon theme" aria-label="Use dark theme" id="theme"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-moon"/></svg></button>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript>FrameAssay runs on your device. Please enable JavaScript to inspect a file.</noscript>
+    <input type="file" hidden id="choose" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.png,.jpg,.jpeg,.webp,.mp4,.mov,.webm">
+    <section class="workbench" id="workbench" aria-label="Media inspection">
+      <div class="introduction" id="intro">
+        <h1>Was this made <br>with AI?</h1>
+        <p class="lead">Check a photo or video for signs of AI generation. Compare the pixels, inspect its signed history and see where the evidence falls short.</p>
+        <div class="pick">
+          <button class="button primary ts-button" data-choose><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg> Choose a file</button>
+          <span class="drop-note">or drop it here</span>
+          <button class="button secondary paste" data-paste><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-paste"/></svg> Paste</button>
+        </div>
+        <p class="support">JPG, PNG, WebP up to 20 MB<br>MP4, MOV, WebM up to 150 MB and 10 min</p>
+        <button class="privacy" data-info="privacy"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-lock"/></svg> <span>Files stay on this device</span> <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-info"/></svg></button>
+      </div>
+      <div id="analysis" hidden class="analysis"></div>
+      <div class="viewer" id="viewer">
+        <div class="stage" id="stage" data-media="sample">
+          <div class="viewport" id="viewport">
+            <img id="picture" alt="A red fox standing on a snowy slope" src="./examples/fox.jpg" fetchpriority="high" draggable="false">
+            <video id="player" controls playsinline muted hidden preload="metadata"></video>
+            <div id="focusArea" hidden></div>
+            <div id="lens" hidden aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+            <div id="cross" hidden aria-hidden="true"></div>
+          </div>
+          <div class="tools">
+            <button class="icon glass" id="zoom" title="Magnify details" aria-label="Magnify details" aria-pressed="false"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-zoom"/></svg></button>
+            <button class="icon glass" id="expand" title="Expand preview" aria-label="Expand preview" aria-pressed="false"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-expand"/></svg></button>
+          </div>
+          <div id="stageHint" hidden></div>
+          <div id="sampleTitle">
+            <span id="sampleName">Red fox</span>
+            <span id="sampleIndex">01 / 05</span>
+          </div>
+        </div>
+        <div class="example-controls" id="examples">
+          <div id="strip" aria-label="Choose an example" role="group"></div>
+          <button class="button secondary run-sample" id="run">Check example <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="file-info" id="fileInfo" hidden></div>
+        <div id="timeline" hidden></div>
+        <div id="inspectArea" hidden></div>
+      </div>
+    </section>
+    <div id="error" role="alert" tabindex="-1" hidden></div>
+    <section class="behind" aria-label="About the checks" id="behind">
+      <button data-info="pixels"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-pixels"/></svg><span>Pixel analysis<small>Compare two versions of the same image.</small></span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></button>
+      <button data-info="credentials"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-proof"/></svg><span>Content Credentials<small>Look for a signed record of how it was made.</small></span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></button>
+      <button data-info="frames"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-film"/></svg><span>Video timeline<small>Jump to the frames behind a result.</small></span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></button>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>FrameAssay by Jayant Jaiswal</span><button data-info="results">Test results</button><button data-info="limits">Limitations</button><button data-info="sources">Models &amp; licenses</button></footer>
+  <div id="drop" hidden><div><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg>Drop a photo or video</div></div>
+  <dialog id="more" aria-labelledby="modalTitle">
+    <div class="dialog-head"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="Close"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button></div>
+    <div id="article"></div>
+  </dialog>
+  <dialog id="full" aria-label="Expanded media preview"></dialog>
+  <div role="status" class="sr" id="announce"></div>
+</body>
+</html>

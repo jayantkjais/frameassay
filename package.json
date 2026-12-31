@@ -1,0 +1,27 @@
+{
+  "name": "frameassay",
+  "version": "0.1.0",
+  "description": "Private, in-browser image inspection with pixel models and signed Content Credentials.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "models": "node scripts/models.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "start": "python3 serve.py"
+  },
+  "dependencies": {
+    "@contentauth/c2pa-web": "0.17.5",
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.28.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

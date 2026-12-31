@@ -1,0 +1,15 @@
+._*
+.DS_Store
+node_modules/
+dist/
+weights/
+.taste-skill/
+.unslop-anything/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env*
+*.log
+private-samples/
+*.zip
+.artifacts/
