@@ -1,8 +1,8 @@
-# <img src="public/mark.svg" width="35" align="absmiddle" alt=""> FrameAssay
+# <a href="https://jayantkjais.github.io/frameassay/"><img src="public/mark.svg" width="35" align="absmiddle" alt=""></a> FrameAssay
 
 Check a photo or video for signs of AI generation **without uploading it**. FrameAssay reads signed Content Credentials (C2PA), checks pixels with local models and shows which video frames triggered a result.
 
-**[Open FrameAssay](https://jayantkjais.github.io/frameassay/)** · [Compare an original and a copy](https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg) · [Download the offline app](https://github.com/jayantkjais/frameassay/releases/latest) · [Test results](#how-well-did-it-work)
+**[Check a file](https://jayantkjais.github.io/frameassay/)** · [Try a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download the offline app](https://github.com/jayantkjais/frameassay/releases/latest) · [Test results](#how-well-did-it-work)
 
 <a href="https://jayantkjais.github.io/frameassay/">
   <picture>
@@ -10,6 +10,8 @@ Check a photo or video for signs of AI generation **without uploading it**. Fram
     <img src="docs/web-preview.jpg" width="100%" alt="FrameAssay with a movable lens over a fox photograph, a file picker and five example files.">
   </picture>
 </a>
+
+**Start with a sample.** Select a thumbnail or use the left and right arrow keys. In a photo, turn on the magnifier and drag it or move it with the arrow keys. Choose **Example report** to see recorded results without downloading the models. Choose **Run on this device** to repeat the check yourself.
 
 ## Try the same picture twice
 
@@ -84,7 +86,7 @@ The 902 checks cover **326 distinct source files** on one Mac. Labels come from 
 
 ## Run offline
 
-[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.3.0.zip` for this release. GitHub’s automatic source archives omit the models.
+[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.4.0.zip` for this release. GitHub’s automatic source archives omit the models.
 
 The launchers require Python 3.9 or later. You can also start it in the extracted directory on Linux, Windows or macOS.
 

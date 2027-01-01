@@ -9,14 +9,19 @@ const output=process.argv[2]??'docs';
 const base='https://frameassay.test/frameassay/';
 await browserTest(async ({url,browser})=>{
   const errors=[];
-  const shoot=async(page,name,fullPage=false)=>{
+  const shoot=async(page,name)=>{
     await page.mouse.move(0,0);
     await page.evaluate(async()=>{
       await document.fonts.ready;
       await Promise.all([...document.querySelectorAll('#picture:not([hidden]),#strip img,#timeline img')].map(img=>img.decode()));
       await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
     });
-    const jpg=await page.screenshot({type:'jpeg',fullPage,quality:93,animations:'disabled'});
+    // The browser reserves space for its scrollbar but the captured page
+    // excludes it. Keep the artwork inside the actual content viewport.
+    const clip = await page.evaluate(() => ({
+      x: 0, y: 0, width: document.documentElement.clientWidth, height: innerHeight
+    }));
+    const jpg=await page.screenshot({type:'jpeg',clip,quality:93,animations:'disabled'});
     await writeFile(resolve(output,name+'.jpg'),jpg);
     console.log(name,jpg.byteLength,createHash('sha256').update(jpg).digest('hex').slice(0,12));
   };
@@ -41,13 +46,21 @@ await browserTest(async ({url,browser})=>{
       const v=document.querySelector('video');
       if(v.getVideoPlaybackQuality().totalVideoFrames>0) resolve(); else v.requestVideoFrameCallback(resolve);
     }));
-    if(!phone) await p.setViewportSize({width,height:1100});
+    // Chromium keeps the native progress indicator briefly after a seek
+    // even when the paused frame has already reached the compositor.
+    await p.waitForFunction(()=>document.querySelector('video').readyState >= 3);
+    await p.waitForTimeout(1100);
+    const end = await p.locator(phone ? '#timeline' : '#analysis').evaluate(el =>
+      Math.ceil(el.getBoundingClientRect().bottom));
+    await p.setViewportSize({width, height: end + (phone ? 18 : 44)});
     await shoot(p,phone?'mobile-report':'video-review');
+    if (phone) await p.setViewportSize({width, height:856});
     await p.goto(base+'?example=eagle&compare=jpeg');
     await p.waitForSelector('#delta');
     if(!phone){
       await p.setViewportSize({width:1276,height:834});
       await p.locator('#split').press('ArrowLeft');
+      await p.locator('#split').blur();
       await shoot(p,'comparison');
     } else {
       await p.tap('#pairDismiss');

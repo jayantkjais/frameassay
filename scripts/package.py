@@ -7,11 +7,11 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-STATIC = """index.html inspection.css style.css guide.css mark.svg public-sans.woff2
-instrument.woff2 instrument-OFL.txt preview.jpg examples/eagle-copy.jpg
+STATIC = """index.html inspection.css style.css guide.css workspace.css mark.svg
+plex-sans.woff2 plex-mono.woff2 plex-sans-OFL.txt plex-mono-OFL.txt preview.jpg examples/eagle-copy.jpg
 examples/astronaut.png.thumb.jpg examples/eagle.png.thumb.jpg examples/fox.jpg.thumb.jpg
 examples/leopard.mp4.thumb.jpg examples/study.png.thumb.jpg examples/reports.json
-OFL.txt notices.txt trust.json C2PA-TRUST-LIST.pem C2PA-TSA-TRUST-LIST.pem
+notices.txt trust.json C2PA-TRUST-LIST.pem C2PA-TSA-TRUST-LIST.pem
 evaluation.txt evaluation.json trials.txt trials.json examples/fox.jpg examples/study.png
 examples/leopard.mp4 examples/leopard.jpg examples/astronaut.png examples/eagle.png""".split()
 GENERATED = """app.js inspect.js signed-worker.js models.lock.json runtime/c2pa.wasm

@@ -75,7 +75,23 @@ await browserTest(async({browser,url})=>{
     await p.locator('#expand').press('Enter');
     await p.waitForSelector('#full[open]');
     await p.keyboard.press('Escape');
-    await p.waitForSelector('#viewer #stage');
+    await p.waitForSelector('#viewer .gallery-head + #stage + #examples');
+    assert.equal(await p.evaluate(()=>document.activeElement?.id),'expand');
+    await p.locator('[data-example="0"]').press('ArrowLeft');
+    await p.waitForFunction(()=>document.querySelector('#sample-kind').textContent.includes('×'));
+    assert.equal(await p.innerText('#sampleName'),'River eagle');
+    assert.match(await p.innerText('#sample-kind'),/1024 × 1024\s+·\s+PNG/);
+    await p.keyboard.press('Home');
+    assert.equal(await p.innerText('#sampleName'),'Red fox');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.innerText('#sampleName'),'Reading room');
+    await p.keyboard.press('ArrowRight');
+    await p.waitForFunction(()=>document.querySelector('#player').videoWidth > 0);
+    assert.match(await p.innerText('#sample-kind'),/\d+ × \d+\s+·\s+MP4/);
+    await p.keyboard.press('End');
+    assert.equal(await p.evaluate(()=>document.activeElement?.dataset.example),'4');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.innerText('#sampleName'),'Red fox');
     if (width===320) {
       await p.tap('[data-example="4"]');
       await p.tap('#run');

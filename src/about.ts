@@ -70,7 +70,7 @@ const about: Record<string,[string,string]> = {
     <p>FrameAssay pairs two image detectors with a C2PA verifier. You can also add Smaug to a photo check. Model weights are pinned by version and checked before use.</p>
     ${models.map(m=>'<h3>'+link('https://huggingface.co/'+m.source+'/tree/'+m.revision,m.name)+'</h3><p>'+m.source.split('/')[0]+' · '+ Math.round(m.bytes/1e6)+' MB · '+m.license+'</p>').join('')}
     <h3>Runtime</h3>
-    <p>ONNX Runtime Web and the Content Authenticity Initiative’s C2PA Web SDK. Public Sans by USWDS and Instrument Serif by Instrument.</p>
+    <p>ONNX Runtime Web and the Content Authenticity Initiative’s C2PA Web SDK. IBM Plex Sans and IBM Plex Mono by IBM.</p>
     <h3>Examples</h3>
     <p>Red fox from Unsplash. Reading room and river eagle from ash12321’s Nano Banana Pro set. Snow leopard from Rapidata’s Veo 3.1 collection. Astronaut portrait from NASA via scikit-image.</p>
     <p><a href="./notices.txt" target="_blank" rel="noopener">Read the license notices</a></p>`],

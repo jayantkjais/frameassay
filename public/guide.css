@@ -1,13 +1,3 @@
-@font-face{font-family:Instrument;src:url(./instrument.woff2) format("woff2");font-style:italic;font-display:swap}
-:root{--serif:Instrument,"Iowan Old Style",Georgia,serif}
-.introduction h1 em,.story h2 em{font:italic 400 1.25em/.88 var(--serif);letter-spacing:-.036em;color:var(--accent)}
-.introduction h1{letter-spacing:-.065em}
-.introduction .lead{max-width:39ch}
-.offline-link,.foot a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:inherit}
-.offline-link:hover,.foot a:hover{color:var(--accent)}
-.offline-link .ic,.foot a .ic{width:16px}
-.foot a{min-height:44px}
-.foot{flex-wrap:wrap;column-gap:22px;row-gap:0}
 #error{margin-block:18px 0}
 #stage[data-media=sample] #stageHint{justify-content:flex-start;font-size:.88rem;letter-spacing:0}
 #lens{width:clamp(108px,13vw,176px);border:2px solid white;box-shadow:0 0 0 1px #0004,0 5px 28px #0712174a}
@@ -24,7 +14,7 @@
 #copyCheck button{min-height:44px}
 #guide{overflow-wrap:anywhere}
 .spread{display:grid;align-items:center;gap:clamp(44px,8vw,128px);padding-block:clamp(64px,7.2vw,112px);border-bottom:1px solid var(--line);grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
-.story h2{font-size:clamp(2.45rem,4.16vw,4rem);letter-spacing:-.057em;line-height:1.015}
+.story h2{font-size:clamp(2rem,3.4vw,3.45rem);letter-spacing:-.04em;line-height:1.065;font-weight:590;text-wrap:balance}
 .story .prose{margin-top:22px;max-width:41ch;color:var(--muted);font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.56;letter-spacing:-.017em;text-wrap:pretty}
 .story .text-action,.faq .text-action{margin-top:12px;gap:10px;font-size:.98rem;text-decoration:none}
 .story .text-action:hover,.faq .text-action:hover{text-decoration:underline}
@@ -79,8 +69,6 @@
 #matchPrints dt{font-size:.84rem;font-weight:590;margin-block:8px 4px;color:var(--ink)}
 #matchPrints dd{font: .8rem/1.48 var(--mono)}
 .match-body .caution{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
-@media(max-width:850px){nav [data-match]{display:none}}
-@media(min-width:851px){.foot [data-match]{display:none}}
 #pair{width:min(1000px,100% - 32px);overscroll-behavior:contain}
 #pairBody{padding:clamp(18px,3vw,28px);overflow-wrap:anywhere}
 #pairBody .progress{margin-top:0}
@@ -94,6 +82,7 @@
 .divider::after{content:'↔';display:grid;place-items:center;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);width:38px;height:38px;background:#fff;color:#112320;font-size:22px;border-radius:50%;box-shadow:0 2px 10px #07131255}
 #labels{display:flex;justify-content:space-between;gap:6px;margin-top:12px;font-size:.86rem;color:var(--muted)}
 #split{display:block;width:100%;margin:0;height:38px;cursor:ew-resize}
+#split:focus-visible{outline-offset:-2px;border-radius:4px}
 #split:disabled{display:none}
 #diffInfo{font-size:.88rem;color:var(--muted);min-height:3em}
 .show-difference+#labels[hidden]~#diffInfo{margin-top:12px}
@@ -120,7 +109,6 @@
   .case-visual{aspect-ratio:4/5}
 }
 @media(max-width:850px){
-  .offline-link{display:none}
   .spread{padding-block:48px;grid-template-columns:minmax(0,1fr);gap:32px}
   .story h2 br{display:none}
   .story h2 br::after{content:' '}
@@ -131,13 +119,8 @@
   .pair-grid{grid-template-columns:minmax(0,1fr)}
   #curtain{height:clamp(190px,68vw,336px)}
   #pair{max-width:540px}
-  .foot{column-gap:16px}
 }
 @media(max-width:620px){
-  .introduction h1{max-width:none;font-size:clamp(2.42rem,11.2vw,3.65rem)}
-  .introduction .lead{font-size:.985rem}
-  .foot{gap:0 18px}
-  .foot span{margin:8px 0 6px}
   .spread{gap:24px;padding-block:40px}
   .case-visual{aspect-ratio:1.3}
   .case-visual img{object-position:50% 44%}
@@ -153,80 +136,36 @@
   .pair-stats p,.pair-stats small,.pair-stats dt{font-size:.79rem}
   #error{flex-wrap:wrap;gap:6px}
   #error span{min-width:65%}
-  .thumb{min-height:40px}
   .tools button,.theme{width:42px;height:42px}
 }
 @media(max-width:370px){
-  .thumb{min-height:39px}
-  .privacy{font-size:.77rem;gap:5px}
-  .privacy .ic:last-child{width:14px}
   .story h2{font-size:2.18rem}
-  .theme{width:36px;height:36px}
-  .foot{gap:0 13px}
 }
 @media(forced-colors:active){.track>div{background:Highlight}.switch button[aria-pressed=true]{color:Highlight}}
 
-.quick-choice{display:flex;gap:9px;align-items:center;width:fit-content;min-height:40px;cursor:pointer;font-size:.92rem;font-weight:560;letter-spacing:-.015em}
-.quick-choice input{margin:0;flex:none;width:17px;height:17px}
-.introduction .support{margin-bottom:10px}
-#workbench .privacy{min-height:39px}
-.privacy span{line-height:1.4}
-.privacy #loadSize{color:var(--muted);font-weight:450}
 #pair .pair-stats{grid-template-rows:repeat(6,auto);row-gap:6px}
 .pair-stats section{display:grid;grid-row:span 6;grid-template-rows:subgrid;min-width:0}
 .pair-stats p{margin:0 0 10px}
 .pair-stats strong{margin:0}
 .pair-stats dl{display:grid;grid-template-rows:repeat(2,auto 1fr)}
-@media(min-width:851px) and (max-width:1000px){
-  .pick .primary{padding-inline:17px}
-  .pick .drop-note{font-size:.84rem}
-  #strip{gap:7px}
-  #strip .thumb{width:clamp(43px,5.1vw,51px)}
-  .run-sample{padding-inline:11px}
-}
-@media(min-width:621px) and (max-width:850px){
-  .introduction{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
-  .introduction .support{grid-row:4;grid-column:1/-1;margin-bottom:0}
-  .introduction .privacy{grid-row:5;grid-column:1/-1}
-  .quick-choice{grid-column:2;grid-row:3;padding-top:8px}
-}
+
 @media(max-width:620px){
-  .introduction .support{margin-bottom:2px}
-  .quick-choice{min-height:40px;font-size:.87rem}
-  #workbench .privacy{min-height:32px}
-  .workbench:not(.reviewing){gap:16px;padding-top:29px}
-  .lead{margin-block:12px 17px}
   #stageHint{line-height:1.3}
 }
 @media(hover:hover){.frames button[aria-pressed=false]:hover img{outline:1px solid var(--sub);outline-offset:2px}}
 
 /* Wrap controls by available label width, including large browser type. */
-.top{flex-wrap:wrap;row-gap:3px}
-nav{margin-left:auto}
-.navtext{text-align:center}
 #main,.viewer,.analysis,.introduction,.outcome,.actions,.actions button,.chart,.test-row,
 #timeline,.frames,.pair-grid>*,.example-controls>*{min-width:0}
 .workbench .button,.pair-grid .button,.file-info summary,.stage button{white-space:normal;overflow-wrap:anywhere}
-.introduction .pick{flex-wrap:wrap}
-.pick .button{min-width:fit-content}
-.pick .primary{flex-basis:max-content;flex-shrink:1}
 .analysis h1{overflow-wrap:anywhere;text-wrap:balance}
 .actions button{padding-block:10px}
 .file-info div,.file-info details,.analysis,#timeline,#inspectArea{overflow-wrap:anywhere}
 .faq summary{min-height:48px}
-.run-sample{flex-shrink:1;padding-block:10px}
-.privacy,.quick-choice{max-width:100%}
 .pair-stats h3 bdi{display:-webkit-inline-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;vertical-align:top;max-width:100%}
 @media(max-width:620px){
-  .top{padding-block:10px}
-  .pick .paste{flex-grow:1}
-  .pick .primary{flex-grow:4}
-  .support{font-size:.8rem}
-  .pick .button{padding-block:10px}
-  .introduction h1{font-size:clamp(2.4rem,11.2vw,3.65rem)}
   .dialog-head{overflow-wrap:anywhere}
 }
-@media(max-width:365px){.pick .primary{padding-inline:12px}.pick .paste{padding-inline:10px}}
 @media(max-width:480px){.frames button{overflow-wrap:anywhere}.intro h1{overflow-wrap:anywhere}}
 @media(min-width:851px){.introduction .lead{max-width:38ch}}
 
