@@ -1,4 +1,5 @@
 import evaluation from '../public/evaluation.json';
+import trials from '../public/trials.json';
 import { copyExample, lookup } from './demos.ts';
 import { decide, pixelDecision } from './policy.ts';
 import { examples, node } from './ui.ts';
@@ -36,33 +37,83 @@ function examplesCase(view:(example:Example)=>void) {
   select(0);
 }
 
+interface Movement { raised:number; cleared:number }
+type Paired = Row & { inclusive:Movement; strict:Movement };
+
+interface Run {
+  images:string;
+  video?:string;
+  rows:(Row | Paired)[];
+}
+
+export function benchmark(method:string):Run {
+  if (method==='extended') return {
+    images:'We added a third model, Smaug, to the image check.',
+    video:'We sampled up to twelve frames per clip with the same two models.',
+    rows:trials.extended
+  };
+  if (method==='jpeg75') return {
+    images:'We ran the standard check on JPEG copies at quality 75. None had a readable credential.',
+    rows:trials.jpeg75
+  };
+  return {
+    images:'We checked the originals with two image models and looked for signed history.',
+    video:'We checked signed history and sampled up to six frames per clip with two models.',
+    rows:evaluation.rows
+  };
+}
+
+function mark(row:Row | Paired,prefix:string,label:string,include:boolean) {
+  const {flags,ratio}=outcomeGroups(row,include);
+  node(prefix+'Label').textContent=label;
+  node(prefix+'Total').textContent=flags+' of '+row.n;
+  node(prefix+'Band').style.setProperty('--amount',String(ratio));
+  node(prefix+'Rest').textContent=row.uncertain+'\u00a0inconclusive · '+row.low+'\u00a0low\u00a0signal'+
+    (!include?' · '+row.possible+'\u00a0possible':'');
+  const change=node(prefix+'Change');
+  const baseline=node(prefix+'Base');
+  change.hidden=baseline.hidden=!('strict' in row);
+  if ('strict' in row) {
+    const {raised,cleared}=include?row.inclusive:row.strict;
+    // Count crossings in both directions. Equal totals can hide different files.
+    const before=flags-raised+cleared;
+    baseline.style.setProperty('--amount',String(before/row.n));
+    change.textContent='Standard\u00a0'+before+' · '+raised+'\u00a0added · '+cleared+'\u00a0cleared';
+  } else {
+    change.textContent='';
+  }
+}
+
 function evaluationChart() {
   const buttons=Array.from(node('testGroups').querySelectorAll('button'));
   const filter=node<HTMLInputElement>('includePossible');
-  let selected=0;
+  const method=node<HTMLSelectElement>('testMethod');
+  let video=false;
   function draw() {
-    const [positive,negative]=evaluation.rows.slice(2*selected,2*selected+2);
+    for (const [i,button] of buttons.entries()) button.setAttribute('aria-pressed',String(i===Number(video)));
+    for (const option of method.options) {
+      const run=benchmark(option.value);
+      option.disabled=video && (!run.video || run.rows.length<4);
+    }
+    if (method.selectedOptions[0]?.disabled) method.value='standard';
+    const run=benchmark(method.value);
+    const [positive,negative]=run.rows.slice(video?2:0);
     if (!positive || !negative) return;
     const include=filter.checked;
-    for (const [i,button] of buttons.entries()) button.setAttribute('aria-pressed',String(i===selected));
-    const mark=(row:Row,prefix:string,label:string) => {
-      const {flags,ratio}=outcomeGroups(row,include);
-      node(prefix+'Label').textContent=label;
-      node(prefix+'Total').textContent=flags+' of '+row.n;
-      node(prefix+'Band').style.setProperty('--amount',String(ratio));
-      node(prefix+'Rest').textContent=row.uncertain+' inconclusive · '+row.low+' low signal'+
-        (!include?' · '+row.possible+' possible':'');
-    };
-    mark(positive,'ai',selected?'AI clips flagged':'AI images flagged');
-    mark(negative,'camera',selected?'Recorded clips flagged':'Reference photos flagged');
+    node('testConditions').textContent=video?run.video!:run.images;
+    node('definition').textContent=include?'Flags include signed AI, strong and possible signals.':'Only signed AI and strong signals count as flags.';
+    mark(positive,'ai',video?'AI clips flagged':'AI images flagged',include);
+    mark(negative,'camera',video?'Recorded clips flagged':'Reference photos flagged',include);
+    const missed=outcomeGroups(positive,include).other;
     const count=outcomeGroups(negative,include).flags;
-    node('meaning').textContent=(count===0?'No false alarms':count===1?'One false alarm':count+' false alarms')+
-      ' in this sample. '+(selected===1?'With only 40 recorded clips, the estimate is especially uncertain.':
-        'A flag calls for a closer look at the original file.');
-    node('definition').textContent=include?'Signed AI, strong and possible signals count as flags.':'Only signed AI and strong signals count as flags.';
+    const type=video?'clip':'image';
+    const noun=missed===1?type:type+'s';
+    node('meaning').textContent=missed+' generated '+noun+' went unflagged. '+
+      (count===0?'No false alarms':count===1?'One false alarm':count+' false alarms')+
+      ' in this sample.'+(video?' Only '+negative.n+' recorded clips were tested.':'');
   }
-  filter.onchange=draw;
-  buttons.forEach((b,i)=>b.onclick=()=>{selected=i; draw();});
+  method.onchange=filter.onchange=draw;
+  buttons.forEach((button,i)=>button.onclick=()=>{video=i===1; draw();});
   draw();
 }
 

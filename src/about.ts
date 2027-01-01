@@ -1,4 +1,5 @@
 import { escapeText, icon, node } from './ui.ts';
+import { benchmark } from './guide.ts';
 import { cacheName } from './weights.ts';
 import models from '../models.lock.json';
 import trust from '../public/trust.json';
@@ -14,7 +15,9 @@ const about: Record<string,[string,string]> = {
     <p>Two models examine the image and a temporary JPEG. You can see both scores, which part they saw, and whether their readings change. On a video, select a frame to inspect its readings.</p>
     <h3>3. Follow up on uncertainty</h3>
     <p>Look for a source file, inspect a different crop or run a third model on a photo. A detector cannot settle a dispute by itself.</p>
-    ${help('pixels','Pixel checks')}${help('credentials','Signatures')}${help('frames','Video sampling')}`],
+    ${help('pixels','Pixel checks')}${help('credentials','Signatures')}${help('frames','Video sampling')}
+    <h3>Received a JSON report?</h3>
+    <p>You can check whether a saved report refers to your copy of a file. In the main window, choose Match a report or drop the JSON and media together.</p>`],
   pixels:['Pixel analysis',`
     <p>The models look for visual patterns learned from photographs and generated images. A score is a model response on a 0–100 scale. A reading of 90 does <strong>not</strong> mean a 90% chance the file is AI.</p>
     <h3>Two views of the same file</h3>
@@ -75,17 +78,45 @@ const about: Record<string,[string,string]> = {
     <button class="save-choice" data-save="html"><span><strong>Readable report</strong>Open offline in a browser, print or save as PDF.</span>${icon('down')}</button>
     <button class="save-choice" data-save="json"><span><strong>JSON data</strong>Inspect exact scores, model versions and the checks performed.</span>${icon('down')}</button>
     <p>Anyone with the original can match its fingerprint. The report itself is unsigned.</p>`],
-  results:['Test results','<p>Reading the local evaluation…</p>']
+  savePair:['Save comparison',`<p>Keep both findings together. The report includes file fingerprints, dimensions and the difference between the previews where available.</p>
+    <button class="save-choice" data-pair-save="html"><span><strong>Readable report</strong>See the results side by side, print or save as PDF.</span>${icon('down')}</button>
+    <button class="save-choice" data-pair-save="json"><span><strong>JSON data</strong>Get both sets of scores and the exact comparison measurement.</span>${icon('down')}</button>
+    <p>The report leaves out images and filenames. Anyone who has a copy of a file can match its fingerprint. The report itself is unsigned.</p>`],
+  results:['Test results',`
+    <label class="run-choice">Test
+      <select id="breakdownMethod">
+        <option value="standard">Standard</option>
+        <option value="extended">Extended</option>
+        <option value="jpeg75">JPEG save</option>
+      </select>
+    </label>
+    <div id="breakdown" aria-live="polite"></div>
+    <h3>Which results count as flags?</h3>
+    <p>Signed AI means a verified record declared AI generation or editing. We count signed AI and strong signals. The chart lets you include possible signals too.</p>
+    <p>Inconclusive covers disagreement, sensitivity to processing and too little detail. A low signal cannot verify a camera capture.</p>
+    <h3>What the sample can tell us</h3>
+    <p>These runs share the same 326 source files. Only the 250 still images were saved as JPEGs. Source labels can be wrong and the collections are small. The counts cannot predict the chance of AI use in a new file.</p>
+    <p>${link('./trials.txt','Compare all test runs')} · ${link('./evaluation.txt','Standard results by source')}</p>
+    ${help('limits','Limits')}`]
 };
 
-async function metrics() {
-  const response = await fetch('./evaluation.json');
-  if (!response.ok) throw new Error('No measured results');
-  const d: {title:string; note:string; rows:{group:string;high:number;possible:number;low:number;uncertain:number;signed:number}[]} = await response.json();
-  return '<p>'+escapeText(d.title)+'</p><h3>Files by outcome</h3><table><thead><tr><th>Set</th><th>Signed<br>AI</th><th>Strong</th><th>Possible</th><th>Low</th><th>Open</th></tr></thead><tbody>'+
-    d.rows.map(r=>'<tr><th>'+escapeText(r.group)+'</th>'+[r.signed,r.high,r.possible,r.low,r.uncertain].map(v=>'<td>'+Number(v)+'</td>').join('')+'</tr>').join('')+
-    '</tbody></table><h3>What counts as open?</h3><p>Open includes disagreements, sensitivity to JPEG, insufficient detail and errors. Low means no clear AI signal.</p><p>'+
-    escapeText(d.note)+'</p><p><a href="./evaluation.txt" target="_blank" rel="noopener">Read the full breakdown</a></p>'+help('limits','Limits');
+function metrics(method:string) {
+  const run=benchmark(method);
+  const labels=[
+    ['signed','Signed AI'],['high','Strong'],['possible','Possible'],
+    ['low','Low signal'],['uncertain','Inconclusive'],['n','Total']
+  ] as const;
+  function table(offset:number,caption:string,description:string) {
+    const a=run.rows[offset],b=run.rows[offset+1];
+    if (!a || !b) return '';
+    return '<h3>'+caption+'</h3><p>'+escapeText(description)+'</p>'+
+      '<table class="test-table" aria-label="'+caption+' by outcome"><thead><tr><th scope="col">Outcome</th>'+
+      '<th scope="col" aria-label="'+escapeText(a.group)+'">AI</th>'+
+      '<th scope="col" aria-label="'+escapeText(b.group)+'">Camera</th></tr></thead><tbody>'+
+      labels.map(([key,label])=>'<tr><th scope="row">'+label+'</th><td>'+a[key]+'</td><td>'+b[key]+'</td></tr>').join('')+
+      '</tbody></table>';
+  }
+  return table(0,'Images',run.images)+(run.video?table(2,'Video',run.video):'');
 }
 
 export function setupDialogs() {
@@ -128,8 +159,11 @@ export function setupDialogs() {
       } catch { group.hidden=true; }
     }
     if (key === 'results') {
-      const html = await metrics().catch(()=>'<p>This copy does not contain an evaluation. Treat all readings as experimental.</p>');
-      if (serial===id) article.innerHTML = html;
+      const method=node<HTMLSelectElement>('breakdownMethod');
+      method.value=node<HTMLSelectElement>('testMethod').value;
+      const refresh=()=>{node('breakdown').innerHTML=metrics(method.value);};
+      method.onchange=refresh;
+      refresh();
     }
   });
   node('close').onclick = () => dialog.close();

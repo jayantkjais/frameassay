@@ -1,5 +1,5 @@
 import { credentialText } from './report.ts';
-import { icon, node, escapeText } from './ui.ts';
+import { download, icon, node, escapeText } from './ui.ts';
 import type { Credential, Format } from './types.ts';
 import trust from '../public/trust.json';
 
@@ -65,11 +65,7 @@ export function renderHistory(result:HistoryCheck) {
   node('saveHistory').onclick=()=>{
     const text=JSON.stringify({schema:'frameassay/signed-history/v1',...result,trustLists:trust,
       remoteLookups:false,pixelModelsRun:false},null,2)+'\n';
-    const link=document.createElement('a');
-    link.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
-    link.download='frameassay-'+result.digest.slice(0,12)+'-history.json';
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+    download(result.digest.slice(0,12)+'-history',text,'json');
   };
   node('outcome').focus({preventScroll:true});
   return heading;

@@ -1,6 +1,6 @@
 # <img src="public/mark.svg" width="35" align="absmiddle" alt=""> FrameAssay
 
-Check a photo or video for signs of AI generation in your browser. Inspect the signed history, compare two versions of a picture or jump to the frame that triggered a result. **Your files stay on your device.**
+Check a photo or video for signs of AI generation **without uploading it**. FrameAssay reads signed Content Credentials (C2PA), checks pixels with local models and shows which video frames triggered a result.
 
 **[Open FrameAssay](https://jayantkjais.github.io/frameassay/)** · [Compare an original and a copy](https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg) · [Download the offline app](https://github.com/jayantkjais/frameassay/releases/latest) · [Test results](#how-well-did-it-work)
 
@@ -15,7 +15,9 @@ Check a photo or video for signs of AI generation in your browser. Inspect the s
 
 [Open the river eagle comparison](https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg). The original PNG carries a verified Google record declaring AI generation. Save the picture as a JPEG and it looks almost identical. In this copy the signed history is gone. **The pixel models alone are inconclusive on both.**
 
-Drag the divider or use the arrow keys on the slider. **Show differences** brightens the changes left by compression. Open either report to inspect the scores. After checking your own photo, choose **Compare a copy** to try a second file.
+Drag the divider or use the arrow keys on the slider. **Show differences** brightens the changes left by compression. Open either report to inspect the scores. Choose **Test JPEG export**. FrameAssay tries to reproduce the copy, byte for byte. On Chrome 159 for macOS, setting 75 reproduced all 172,183 bytes of this example. Another encoder can give different bytes.
+
+**With your own picture**, choose **Compare a copy** to check a second file, or **Simulate a JPEG save** after a fresh full-image check to see what survives compression. **Save comparison** keeps both results in one report. An exact match shows one possible way to make the copy. It cannot prove the order of events or transfer the signature.
 
 [![Two eagle images and their independent results, with a draggable divider.](docs/comparison.jpg)](https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg)
 
@@ -49,6 +51,10 @@ Built-in examples start with **recorded results**. Choose **Run on this device**
 
 Use a current browser with WebAssembly, workers and canvas support. Still JPEG, PNG and WebP files can be up to 20 MiB and 32 megapixels. MP4, MOV and WebM clips can be up to 150 MiB, 10 minutes and 16 megapixels per frame. Codec support varies by browser. The signature reader skips WebM.
 
+## Does this report belong to this file?
+
+[Match a report](https://jayantkjais.github.io/frameassay/?match=report) with a local file. Drop a FrameAssay JSON report and the file together. The browser computes the file’s SHA-256 and tells you which listed fingerprint matches, including either side of a comparison. This works without loading the models. A report is editable, so rerun the check if you need to verify its conclusions.
+
 ## How well did it work?
 
 A high response can be wrong. **A low reading cannot prove camera origin.** The scores measure model responses. They cannot tell you the probability that someone used AI. FrameAssay cannot reliably attribute an arbitrary file to a generator, verify an invisible watermark or establish what happened in a scene.
@@ -62,11 +68,23 @@ A high response can be wrong. **A low reading cannot prove camera origin.** The 
 
 Counting possible signals, FrameAssay flagged **95 of 125 generated images** and **28 of 36 generated clips**. Two reference photos triggered false alarms, including one strong signal. The result was inconclusive on 96 files. None of the 40 recorded clips triggered a positive, a sample too small to establish a zero false-alarm rate.
 
-The 326 files have distinct hashes and use dataset labels. Model training overlap is unknown. The run measured standard mode on one Mac. See the [per-source results and timing](public/evaluation.txt), [raw responses](evaluation/standard.jsonl) and [reproduction guide](docs/method.md#repeat-the-measurement).
+### What happens after a JPEG save?
+
+We saved the same 250 stills as JPEGs in Chrome and ran fresh checks. All 16 signed results lost their readable credentials. One additional reference photo triggered a false alarm.
+
+| Check on the same stills | Generated images flagged | Reference photos flagged |
+| --- | ---: | ---: |
+| Standard | 95 / 125 | 2 / 125 |
+| Add a third model | 71 / 125 | 0 / 125 |
+| Standard after a JPEG save | 89 / 125 | 3 / 125 |
+
+The third model removed both false alarms here, but missed 24 more generated images. Sampling up to twelve video frames flagged 27 of 36 generated clips, one fewer than the standard six-frame check. These counts include possible signals.
+
+The 902 checks cover **326 distinct source files** on one Mac. Labels come from the datasets. Model training overlap is unknown. [Compare both modes and JPEG copies](public/trials.txt) · [Standard results and timing](public/evaluation.txt) · [Repeat the tests](docs/method.md#repeat-the-measurement)
 
 ## Run offline
 
-[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.2.0.zip` for this release. GitHub’s automatic source archives omit the models.
+[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.3.0.zip` for this release. GitHub’s automatic source archives omit the models.
 
 The launchers require Python 3.9 or later. You can also start it in the extracted directory on Linux, Windows or macOS.
 
@@ -88,7 +106,7 @@ npm run models
 npm run check
 npm test
 python3 -B -m unittest discover -s tests
-node scripts/results.mjs
+npm run test:results
 npm run build
 python3 -I -B serve.py --open
 ```

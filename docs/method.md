@@ -14,7 +14,7 @@ Only a trusted active manifest can supply a signed result. A declared creation u
 2. The two standard models evaluate the image and a JPEG copy at quality 0.75 with a 2,048-pixel long-edge limit. The UI shows which area each model received. Community Forensics also checks two shifted views of stills. Correlated observations do not count as extra independent votes.
 3. The [rule set](../src/policy.ts) checks score stability. A change greater than 0.35 on a central model after compression is enough to withhold a strong result. Community Forensics needs at least 0.85 on both central passes for its high band. PE-Core Small and the optional Smaug model need 0.80. A strong reading needs agreement across the required models and can be downgraded for contradictory crops. A possible result can include weaker support or disagreement. The interface explains the reason.
 4. A separate [shape check](../src/visual.ts) looks for a bright, concave four-point mark in the lower-right corner. It checks light tips and darker diagonal shoulders. Shapes are easy to add, crop or imitate. A match changes no result.
-5. The cross-check mode includes Smaug. A third model can still share biases with the first two. Its performance has not been measured in the 326-file run.
+5. The cross-check mode includes Smaug. A third model can still share biases with the first two. On the same 250 stills, it reduced the number of flagged generated images from 95 to 71 and the number of flagged reference photos from two to zero. Flags include signed results, strong signals and possible signals. See the [paired runs](../public/trials.txt).
 
 A score of 90 is a model output on a 0–100 scale. There is no basis for interpreting it as a 90% probability of AI authorship.
 
@@ -23,6 +23,16 @@ A score of 90 is a model output on a 0–100 scale. There is no basis for interp
 Both files get independent checks. The same SHA-256 means the bytes match. Different fingerprints alone do not say which file came first. Re-encoding can remove a signed record while leaving a picture visibly unchanged.
 
 For images of matching proportions, the [difference view](../src/differences.ts) compares opaque previews with a 512-pixel long edge. It averages the absolute differences between corresponding red, green and blue channels on a 0–255 scale. The displayed map multiplies each difference by six and clips at 255. The reported mean uses the original differences. The view tolerates about one pixel of aspect-ratio rounding and skips mismatched shapes. It cannot compensate for crops or camera movement. Compression, color conversion and resizing can all light up the map.
+
+### Can one JPEG export reproduce the other file?
+
+[The export test](../src/jpeg.ts) requires matching proportions and different fingerprints. For each direction the target must be a JPEG no larger than the source in either dimension and at most 12.6 megapixels. The browser rechecks both inputs, draws the source on white at the target dimensions, and asks its JPEG encoder for qualities 75, 80, 85, 90, 92 and 95. A match requires the entire byte sequence to agree. Testing stops on the first match. Metadata, drawing, scaling and the browser encoder can all affect the result.
+
+The separate **Simulate a JPEG save** action inspects a newly encoded, in-memory copy at quality 75. Above 12.6 megapixels, this action reduces the long edge to 2,048 pixels. The tested copy has its own fingerprint and receives a fresh inspection. The signature on a source file does not carry forward.
+
+### Check a report against a file
+
+[Report matching](../src/match.ts) extracts fingerprints from supported JSON reports up to 1 MiB and hashes one selected file up to 150 MiB locally. A comparison lists both picture fingerprints. An extracted frame or temporary JPEG also identifies its parent media. A region report identifies the full source file. No report is signed by FrameAssay. Anyone can change a value in the JSON.
 
 ## Video evidence
 
@@ -35,7 +45,7 @@ The decision needs at least two usable distinct samples and usable results for a
 Use the [source build](../README.md#build-from-source) with Chrome installed. Run the following from the repository root.
 
 ```sh
-node scripts/results.mjs
+npm run test:results
 ```
 
 This replays decisions from every stored response and validates report digests, rule version, the measurement pipeline fingerprint and absence of exact duplicate files across the development and evaluation sets. It also checks the text and JSON summaries. This step does not run inference.
@@ -44,8 +54,15 @@ To rerun inference, obtain the samples you are permitted to use from the URLs in
 
 ```sh
 WEB_RUNTIME=1 node scripts/benchmark.mjs /path/to/media /path/to/fresh.jsonl evaluation/holdout.json
+WEB_RUNTIME=1 EXTENDED=1 node scripts/benchmark.mjs /path/to/media /path/to/extended.jsonl evaluation/holdout.json
+WEB_RUNTIME=1 RESAVE_75=1 node scripts/benchmark.mjs /path/to/media /path/to/jpeg75.jsonl evaluation/holdout.json
 node scripts/results.mjs /path/to/fresh.jsonl
+node scripts/compare-modes.mjs /path/to/fresh.jsonl /path/to/extended.jsonl /path/to/jpeg75.jsonl
 ```
+
+The [standard](../evaluation/standard.jsonl) and [extended](../evaluation/extended.jsonl) runs each use 326 sources. The [JPEG run](../evaluation/jpeg75.jsonl) checks only the 250 stills. Chrome drew each on white at its original oriented dimensions and encoded a new JPEG at quality 75. The paired analysis checks the source digests, dimensions, run settings and environment before comparing. The copies are related observations. Treating them as independent examples would overstate the sample size.
+
+The model pipeline used [this dependency lock](../evaluation/measured-lock.json). The fingerprint code allows only a changed root release version when comparing that lock to the installed release. Model, dependency or inference changes require fresh measurements.
 
 The browser receives anonymous bytes. The runner checks the listed SHA-256 hash before each file and the returned fingerprint afterward. All rows for a run must use the same pipeline and mode. To retry with different settings, choose a new output path. The run can be resumed from complete rows if interrupted. The pilot manifest is [files.json](../evaluation/files.json).
 

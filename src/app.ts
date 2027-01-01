@@ -1,5 +1,7 @@
 import { analyze } from './analyze.ts';
 import { setupDialogs } from './about.ts';
+import { setupMatcher } from './matcher.ts';
+import type { Simulation } from './jpeg.ts';
 import { compareDialog } from './comparison.ts';
 import { copyExample, readDemo } from './demos.ts';
 import { renderHistory, signedHistory } from './signed.ts';
@@ -10,7 +12,7 @@ import { firstFrame, frameMarkup, renderReport, timeline, exportData, scope } fr
 import type { Origin } from './report.ts';
 import { printable } from './paper.ts';
 import { regionEditor } from './region.ts';
-import { announce, bytes, duration, escapeText, examples, icon, node } from './ui.ts';
+import { announce, bytes, download, duration, escapeText, examples, icon, node } from './ui.ts';
 import type { Example } from './ui.ts';
 import { highlight, jump, player, prepareViewer, previewExample, showMedia } from './viewer.ts';
 import type { Mode, Rect, Result } from './types.ts';
@@ -23,6 +25,7 @@ interface Selection {
   file:File;
   sample?:Example;
   origin?:Origin;
+  simulation?:Simulation;
 }
 interface Inspection extends Selection {
   result:Result;
@@ -214,17 +217,11 @@ async function inspectCurrent(item: Inspection) {
 }
 
 function exportReport(item:Inspection, html:boolean) {
-  const {result,elapsed,origin}=item;
-  const payload=html ? printable(result,origin,elapsed===null) : JSON.stringify(exportData(result,elapsed,origin),null,2)+'\n';
-  const contentType=html?'text/html;charset=utf-8':'application/json';
-  const url=URL.createObjectURL(new Blob([payload],{type:contentType}));
-  const link=document.createElement('a');
+  const {result,elapsed,origin,simulation}=item;
+  const payload=html ? printable(result,origin,elapsed===null,simulation) : JSON.stringify(exportData(result,elapsed,origin,simulation),null,2)+'\n';
   const area=result.kind==='image' ? result.region : undefined;
-  const part=area ? '-'+[area.x,area.y,area.width].join('-') : '';
-  link.href=url;
-  link.download='frameassay-'+result.digest.slice(0,12)+part+(html?'.html':'.json');
-  link.click();
-  setTimeout(()=>URL.revokeObjectURL(url),15000);
+  const part=(simulation?'-simulation':'')+(area ? '-'+[area.x,area.y,area.width,area.height].join('-') : '');
+  download(result.digest.slice(0,12)+part,payload,html?'html':'json');
   node<HTMLDialogElement>('more').close();
   announce('Report prepared for download.');
 }
@@ -235,7 +232,7 @@ function render(item: Inspection,restore=false) {
   const {result:r}=item;
   if (restore) selectMedia(item,r.format);
   header(item,r);
-  panel.innerHTML=renderReport(r,item.selected,item.elapsed,!!item.origin);
+  panel.innerHTML=renderReport(r,item.selected,item.elapsed,!!item.origin,!!item.simulation);
   if (item.parent) {
     const back = document.createElement('button');
     back.className='text-action';
@@ -268,6 +265,10 @@ function render(item: Inspection,restore=false) {
   if (copyCheck) {
     copyCheck.innerHTML='<button class="text-action" id="compare">'+icon('flip')+' Compare a copy</button>';
     node('compare').onclick=()=>{second.value='';second.click();};
+    if (!item.simulation && item.elapsed!==null) {
+      copyCheck.insertAdjacentHTML('beforeend','<button class="text-action" id="simulateSave">Simulate a JPEG save '+icon('right')+'</button>');
+      node('simulateSave').onclick=()=>void comparison.compare(item,'simulate');
+    }
     if (comparison.related(item)) {
       copyCheck.insertAdjacentHTML('beforeend','<button class="text-action" id="pairAgain">View comparison '+icon('right')+'</button>');
       node('pairAgain').onclick=()=>comparison.show();
@@ -343,7 +344,7 @@ function updateMode() {
 
 async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?:Inspection) {
   const job=begin();
-  const {file,sample,origin}=selection;
+  const {file,sample,origin,simulation}=selection;
   const previous = current;
   let changed=false;
   try {
@@ -374,7 +375,7 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
     job.signal.throwIfAborted();
     const elapsed=performance.now()-start;
     if (!parent) comparison.reset();
-    render({file,sample,origin,result,elapsed,thumbnails,parent,selected:result.kind==='video'?firstFrame(result.frames):0});
+    render({file,sample,origin,simulation,result,elapsed,thumbnails,parent,selected:result.kind==='video'?firstFrame(result.frames):0});
   } catch (e) {
     if (job.signal.aborted) return;
     restore(previous);
@@ -414,6 +415,11 @@ async function sampleRun(sample:Example=examples[index]!) {
 }
 
 function files(items:File[]) {
+  const json=items.filter(f=>/\.json$/i.test(f.name) || f.type==='application/json');
+  if (json[0] && json.length===1 && items.length<=2) {
+    matchFiles(json[0],items.find(f=>f!==json[0]));
+    return;
+  }
   if (items.length!==1 || !items[0]) {
     problem('Choose one photo or video at a time.');
     return;
@@ -484,6 +490,7 @@ function events() {
   });
 }
 appearance();
+const matchFiles=setupMatcher();
 setupDialogs();
 prepareViewer(i=>{index=i;reset();});
 historyMode.onchange=updateMode;
@@ -499,3 +506,7 @@ if (direct!==-1) index=direct;
 previewExample(index);
 events();
 if (direct!==-1) void sampleRun();
+else if (new URLSearchParams(location.search).get('match')==='report') {
+  document.querySelector<HTMLButtonElement>('[data-match]')?.click();
+  clearAddress();
+}

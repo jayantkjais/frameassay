@@ -15,6 +15,10 @@ The app keeps the current file and report in memory for as long as you need them
 
 On HTTPS the app can save verified model weights in Cache Storage under `frameassay.models.v1`. Each cached model is checked against its expected size and SHA-256 before use. Use **Privacy** in the app to remove that cache. A saved theme preference and the browser’s ordinary HTTP cache are separate. Blocking storage can cause repeat downloads.
 
+## Comparing photos and matching reports
+
+JPEG export tests use temporary copies in memory. FrameAssay never writes over a source file. The report matcher reads the fingerprints in a FrameAssay JSON file and computes a digest of the file you select. It does not contact an issuer, download a model or verify the statements in the report.
+
 ## Before you share a report
 
-Saved reports omit source media and its filename. They can contain dimensions, times, issuer information and a file fingerprint that can identify a matching copy. Review exports before sending them to anyone. A model reading can be wrong. Ask for the original file and supporting context before taking action.
+Saved reports omit source media and its filename. They can contain dimensions, times, issuer information and a file fingerprint that can identify a matching copy. A comparison contains two fingerprints. Frame and simulated JPEG reports can also identify the source file. Review exports before sending them to anyone. A model reading can be wrong. Ask for the original file and supporting context before taking action.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { dimensions, differences } from '../src/differences.ts';
+import { dimensions, differences, describePreview } from '../src/differences.ts';
 import { hash, pipeline } from '../scripts/fingerprint.mjs';
 import { decide, ruleVersion } from '../src/policy.ts';
 import { readModel } from '../src/weights.ts';
@@ -35,6 +35,19 @@ test('difference metric excludes alpha and applies display gain only to output',
   assert.throws(()=>differences(a,b.subarray(0,4)));
   assert.throws(()=>differences(a.subarray(0,1),b.subarray(0,1)));
 });
+test('do not invent a zero difference when a measurement is unavailable',()=>{
+  const given=meanAbsoluteRGB=>describePreview({status:'measured',width:512,height:324,meanAbsoluteRGB});
+  assert.match(given(0),/0\.00 out of 255/);
+  assert.match(given(.00002),/under 0\.01/);
+  assert.match(given(1.714),/1\.71/);
+  assert.match(describePreview({status:'identical'}),/Same file/);
+  assert.match(describePreview({status:'different-shape'}),/aspect ratios/);
+  assert.match(describePreview({status:'unavailable'}),/could not/);
+  for (const status of ['different-shape','identical','unavailable']) {
+    assert.doesNotMatch(describePreview({status}),/out of 255/);
+  }
+});
+
 test('only compare aligned aspect ratios and bound preview memory',()=>{
   assert.deepEqual(dimensions(2048,1024,1024,512),{width:512,height:256,aligned:true});
   assert.equal(dimensions(400,600,100,100).aligned,false);

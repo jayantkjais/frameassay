@@ -1,0 +1,108 @@
+{
+  "extended": [
+    {
+      "group": "AI images",
+      "n": 125,
+      "signed": 16,
+      "high": 30,
+      "possible": 25,
+      "low": 0,
+      "uncertain": 54,
+      "inclusive": {
+        "raised": 0,
+        "cleared": 24
+      },
+      "strict": {
+        "raised": 0,
+        "cleared": 6
+      }
+    },
+    {
+      "group": "Photos",
+      "n": 125,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 83,
+      "uncertain": 42,
+      "inclusive": {
+        "raised": 0,
+        "cleared": 2
+      },
+      "strict": {
+        "raised": 0,
+        "cleared": 1
+      }
+    },
+    {
+      "group": "AI videos",
+      "n": 36,
+      "signed": 0,
+      "high": 22,
+      "possible": 5,
+      "low": 0,
+      "uncertain": 9,
+      "inclusive": {
+        "raised": 0,
+        "cleared": 1
+      },
+      "strict": {
+        "raised": 2,
+        "cleared": 1
+      }
+    },
+    {
+      "group": "Recordings",
+      "n": 40,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 19,
+      "uncertain": 21,
+      "inclusive": {
+        "raised": 0,
+        "cleared": 0
+      },
+      "strict": {
+        "raised": 0,
+        "cleared": 0
+      }
+    }
+  ],
+  "jpeg75": [
+    {
+      "group": "AI images",
+      "n": 125,
+      "signed": 0,
+      "high": 37,
+      "possible": 52,
+      "low": 2,
+      "uncertain": 34,
+      "inclusive": {
+        "raised": 0,
+        "cleared": 6
+      },
+      "strict": {
+        "raised": 0,
+        "cleared": 15
+      }
+    },
+    {
+      "group": "Photos",
+      "n": 125,
+      "signed": 0,
+      "high": 1,
+      "possible": 2,
+      "low": 97,
+      "uncertain": 25,
+      "inclusive": {
+        "raised": 1,
+        "cleared": 0
+      },
+      "strict": {
+        "raised": 0,
+        "cleared": 0
+      }
+    }
+  ]
+}

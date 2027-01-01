@@ -71,6 +71,7 @@
     <nav aria-label="About FrameAssay">
       <button class="navtext" data-info="method">How it works</button>
       <button class="navtext" data-info="results">Test results</button>
+      <button class="navtext" data-match>Match a report</button>
       <a class="navtext offline-link" href="https://github.com/jayantkjais/frameassay/releases/latest">Offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a>
       <button class="icon theme" aria-label="Use dark theme" id="theme"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-moon"/></svg></button>
     </nav>
@@ -153,8 +154,8 @@
       </section>
       <section class="bench spread" aria-labelledby="benchHeading">
         <div class="story">
-          <h2 id="benchHeading">How often is <br>it <em>right?</em></h2>
-          <p class="prose">We tested 326 files with known source labels. Count tentative results to see the tradeoff between finding more generated media and flagging real photos.</p>
+          <h2 id="benchHeading">What gets <br><em>flagged?</em></h2>
+          <p class="prose">We tested 250 images and 76 videos with source labels. Compare a wider scan or a JPEG save with the standard check. See how many files gained or lost a flag.</p>
           <button class="text-action" data-info="results">Read the test breakdown <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="chart">
@@ -162,18 +163,30 @@
             <div class="switch" id="testGroups" role="group" aria-label="Test media">
               <button aria-pressed="true">Images</button><button aria-pressed="false">Video</button>
             </div>
-            <label><input type="checkbox" checked id="includePossible"> Include possible signals</label>
+            <label class="run-choice">Test
+              <select id="testMethod" aria-describedby="testConditions">
+                <option value="standard">Standard</option>
+                <option value="extended">Extended</option>
+                <option value="jpeg75">JPEG save</option>
+              </select>
+            </label>
           </div>
-          <p id="definition"></p>
+          <p id="testConditions"></p>
+          <label class="threshold"><input type="checkbox" checked id="includePossible" aria-describedby="definition"> Include possible signals</label>
+          <p id="definition" class="sr"></p>
           <div aria-live="polite" aria-atomic="true">
             <div class="test-row">
               <div class="row"><strong id="aiLabel"></strong><span id="aiTotal"></span></div>
               <div class="track" aria-hidden="true"><div id="aiBand"></div></div>
+              <div class="baseline" id="aiBase" aria-hidden="true" hidden></div>
+              <p class="change" id="aiChange" hidden></p>
               <p id="aiRest"></p>
             </div>
             <div class="test-row">
               <div class="row"><strong id="cameraLabel"></strong><span id="cameraTotal"></span></div>
               <div class="track" aria-hidden="true"><div id="cameraBand"></div></div>
+              <div class="baseline" id="cameraBase" aria-hidden="true" hidden></div>
+              <p class="change" id="cameraChange" hidden></p>
               <p id="cameraRest"></p>
             </div>
             <p id="meaning"></p>
@@ -195,7 +208,7 @@
       </section>
     </div>
   </main>
-  <footer class="wrap foot"><span>FrameAssay by Jayant Jaiswal</span><a href="https://github.com/jayantkjais/frameassay">GitHub <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></a><a href="https://github.com/jayantkjais/frameassay/releases/latest">Offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a><button data-info="results">Test results</button><button data-info="privacy">Privacy</button><button data-info="limits">Limitations</button><button data-info="sources">Models &amp; licenses</button></footer>
+  <footer class="wrap foot"><span>FrameAssay by Jayant Jaiswal</span><a href="https://github.com/jayantkjais/frameassay">GitHub <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></a><a href="https://github.com/jayantkjais/frameassay/releases/latest">Offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a><button data-info="results">Test results</button><button data-match>Match a report</button><button data-info="privacy">Privacy</button><button data-info="limits">Limitations</button><button data-info="sources">Models &amp; licenses</button></footer>
   <div id="drop" hidden><div><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg>Drop a photo or video</div></div>
   <dialog id="more" aria-labelledby="modalTitle">
     <div class="dialog-head"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="Close"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button></div>
@@ -204,6 +217,30 @@
   <dialog id="pair" aria-labelledby="pairTitle">
     <div class="dialog-head"><h2 id="pairTitle">Compare photos</h2><button class="icon" id="pairDismiss" aria-label="Close comparison"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button></div>
     <div id="pairBody"></div>
+  </dialog>
+  <dialog id="match" aria-labelledby="matchTitle">
+    <div class="dialog-head">
+      <h2 id="matchTitle">Match a report</h2>
+      <button class="icon" id="matchDismiss" aria-label="Close file matching"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="match-body">
+      <p>Did someone send you a report? Check whether it refers to the file you received.</p>
+      <input type="file" hidden id="pick-report" accept=".json,application/json">
+      <input type="file" hidden id="pick-media" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.png,.jpg,.jpeg,.webp,.mp4,.mov,.webm">
+      <button class="match-choose" id="choose-report" aria-describedby="file-report">
+        <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-proof"/></svg>
+        <span>Choose JSON report</span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg>
+      </button>
+      <p role="status" id="file-report">FrameAssay report or comparison · JSON</p>
+      <button class="match-choose" id="choose-media" aria-describedby="file-media">
+        <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-pixels"/></svg>
+        <span>Choose photo or video</span><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg>
+      </button>
+      <p role="status" id="file-media">The exact file you want to check · up to 150 MB</p>
+      <p id="matchResult" role="status" aria-atomic="true"></p>
+      <details hidden id="matchDetails"><summary>SHA-256 fingerprints</summary><dl id="matchPrints"></dl></details>
+      <p class="caution">Only the file fingerprints are compared. The report is unsigned. This check runs locally without loading any models.</p>
+    </div>
   </dialog>
   <dialog id="full" aria-label="Expanded media preview"></dialog>
   <div role="status" class="sr" id="announce"></div>

@@ -20,6 +20,11 @@ Try the eagle to see a signed generation record. Try the leopard to inspect
 a sampled clip. Click a score label to see which area the model examined.
 For your own check, choose an original file from the device or drag it in.
 
+Open the eagle comparison and choose Test JPEG export to try reproducing
+the second file. Save comparison exports both results. To check a report
+against a file, choose Match a report and select the JSON and the file.
+A matching fingerprint cannot confirm the conclusions in an edited report.
+
 A high score can be wrong. A low score cannot prove that a photo is real.
 A video check samples individual frames and does not assess voices.
 Choose Test results to see the measured outcomes and false alarms.

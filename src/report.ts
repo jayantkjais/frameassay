@@ -1,3 +1,4 @@
+import type { Simulation } from './jpeg.ts';
 import models from '../models.lock.json';
 import trust from '../public/trust.json';
 import { band, decide, modelIDs, pixelDecision, ruleVersion } from './policy.ts';
@@ -111,11 +112,11 @@ export function timeline(clip:Clip,thumbs:string[],selected:number) {
     <button class="text-action" id="still">Inspect current video frame ${icon('crop')}</button>`;
 }
 
-export function renderReport(result: Result, selected:number, elapsed:number|null, derived=false) {
+export function renderReport(result: Result, selected:number, elapsed:number|null, derived=false, simulated=false) {
   const d = decide(result);
   const [state,body]=credentialText(result.credential);
   const signed = d.kind.startsWith('signed-');
-  const media = result.kind==='video' ? 'Video' : result.region ? 'Region' : derived ? 'Extracted frame' : 'Photo';
+  const media = result.kind==='video' ? 'Video' : result.region ? 'Region' : derived ? 'Extracted frame' : simulated ? 'Simulated JPEG' : 'Photo';
   const credential = derived || (result.kind==='image' && result.region) ? '' :
     details('Content Credentials',state,'<p>'+body+'</p>'+
       (result.credential.codes?.length ? '<code>'+result.credential.codes.map(escapeText).join('<br>')+'</code>':'')+
@@ -147,11 +148,13 @@ export function firstFrame(frames:Frame[]) {
 }
 
 export type Origin = {videoSha256:string; time:number};
-export function exportData(result:Result, elapsed:number|null, origin?:Origin) {
+export function exportData(result:Result, elapsed:number|null, origin?:Origin, simulation?:Simulation) {
   const frameMode = result.kind === 'video' ? 'standard' : result.mode;
   const {kind,...report} = result;
   return {
-    schema:'frameassay/v1', policy:ruleVersion, kind, source:elapsed===null?'recorded-example':'on-device', elapsedMs:elapsed===null?null:Math.round(elapsed), extractedFrom:origin,
+    schema:'frameassay/v1', policy:ruleVersion, kind,
+    source:simulation?'simulated-jpeg':elapsed===null?'recorded-example':'on-device', simulation,
+    elapsedMs:elapsed===null?null:Math.round(elapsed), extractedFrom:origin,
     decision:decide(result),
     modelVersions:models.filter(m=>modelIDs(frameMode).includes(m.id as Measurement['id'])),
     trustLists:trust, remoteLookups:false,

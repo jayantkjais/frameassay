@@ -7,7 +7,7 @@ Use a built-in example or a synthetic fixture you have permission to share. Keep
 ## Test a change
 
 1. Follow the [build steps](README.md#build-from-source). The test suite uses the locked model versions.
-2. Run `npm run test:browser` and `npm run test:web` after building. Run `WEB_RUNTIME=1 node tests/web.mjs` to simulate a host without cross-origin isolation. The resilience tests use a local server.
+2. Run `npm run test:results`, `npm run test:browser` and `npm run test:web` after building. Run `WEB_RUNTIME=1 node tests/web.mjs` to simulate a host without cross-origin isolation. The resilience tests use a local server.
 3. Check a narrow touch viewport, keyboard navigation, dark mode and reduced motion. For visual changes, include screenshots using the built-in examples. Keep text selectable and the page usable with enlarged fonts.
 4. Test cancellation and file replacement. A failed check must leave no stale result in view. Keep the local processing boundary intact.
 5. Describe the behavior change and test coverage in the pull request.

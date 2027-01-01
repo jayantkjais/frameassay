@@ -1,64 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { policy, pipeline } from './fingerprint.mjs';
-import { decide, pixelDecision, ruleVersion } from '../src/policy.ts';
+import { pipeline } from './fingerprint.mjs';
+import { ruleVersion } from '../src/policy.ts';
+import { measurements, summarize, lines } from './measurements.mjs';
 
-const manifest = JSON.parse(await readFile('evaluation/holdout.json','utf8'));
 const input = process.argv[2];
 const external = input && input !== '--write';
 if (external && process.argv.length!==3) throw Error('Pass one JSONL path to summarize a fresh run.');
-const raw = await readFile(external ? input : 'evaluation/standard.jsonl','utf8');
-const rows = raw.trimEnd().split('\n').map(line => JSON.parse(line));
-const dev = JSON.parse(await readFile('evaluation/files.json','utf8'));
-const devHashes = new Set(dev.map(r => r.sha256));
-assert.equal(manifest.length,326);
-assert.equal(rows.length,manifest.length);
-assert.equal(new Set(rows.map(r=>r.sha256)).size,manifest.length);
-const samples = rows.map((row,i)=>{
-  const expected = manifest[i];
-  assert.equal(row.name,expected.name);
-  assert.equal(row.sha256,expected.sha256);
-  assert(!devHashes.has(row.sha256),'Pilot overlap');
-  assert.equal(row.pipeline,pipeline,'This release uses a different pipeline. Re-evaluate it.');
-  assert.equal(row.policy,policy);
-  assert(Number.isFinite(row.elapsedMs) && row.elapsedMs>=0);
-  assert.equal(row.mode,'standard');
-  assert.equal(row.ruleVersion,ruleVersion);
-  assert.equal(row.report.digest,row.sha256);
-  assert.equal(row.report.mode,'standard');
-  assert.equal(row.report.kind,row.name.endsWith('.mp4')?'video':'image');
-  assert.equal(row.decision,decide(row.report).kind);
-  const frames = row.report.kind === 'image' ? [row.report] : row.report.frames;
-  assert.deepEqual(frames.map(f=>pixelDecision(f,'standard').kind),row.frameLabels);
-  assert(frames.every(f=>!f.failed.length));
-  return {...row,label:expected.label,family:row.name.split('-')[0]};
-});
-
-const groups = [
-  ['AI images','image','synthetic'], ['Photos','image','camera'],
-  ['AI videos','video','synthetic'], ['Recordings','video','camera']
-];
-const familyNames = {
-  coco:'COCO 2017',div:'DIV2K',genm:'MidJourney collection',genp:'Nano Banana Pro',
-  genq:'GPT Image 2 collection', motiong:'Veo 3.1',motionp:'Pika 2.2',motions:'Sora',
-  sport:'Kinetics Mini',wild:'DAVIS 2017'
-};
-function stats(group,selected) {
-  const count = key => selected.filter(x=>x.decision===key).length;
-  const res = {group,n:selected.length,signed:count('signed-ai')+count('signed-edit'),
-    high:count('strong'),possible:count('possible'),low:count('weak'),uncertain:count('mixed')+count('unknown')};
-  assert.equal(res.signed+res.high+res.possible+res.low+res.uncertain,res.n);
-  return res;
-}
-const totals=groups.map(([group,kind,label])=>stats(group,samples.filter(s=>s.report.kind===kind && s.label===label)));
-const families=Object.entries(familyNames).map(([key,group])=>stats(group,samples.filter(s=>s.family===key)));
+const samples=await measurements('standard',external?input:undefined);
+const {totals,families}=summarize(samples);
 const seconds = kind => {
   const times = samples.filter(s=>s.report.kind===kind).map(r=>r.elapsedMs).sort((a,b)=>a-b);
   const half = times.length/2;
   const med=(times[half-1]+times[half])/2;
   return (med/1000).toFixed(2)+' s median, '+(times[Math.ceil(.95*times.length)-1]/1000).toFixed(2)+' s at the 95th percentile';
 };
-const lines = stats=>stats.map(t=>[t.group.padEnd(23), ...[t.n,t.signed,t.high,t.possible,t.low,t.uncertain].map(x=>String(x).padStart(6))].join(' ')).join('\n');
 const countWords = stats => stats.map(t=>t.signed+t.high+t.possible);
 const [ai,fp,movie,fpMovie] = countWords(totals);
 const intro = 'In a test of 326 files, we flagged '+ai+' of 125 generated images and '+movie+' of 36 generated clips, counting possible signals. We also flagged '+fp+' of 125 reference photos and '+fpMovie+' of 40 recorded clips.';
@@ -74,7 +30,7 @@ if (external) {
   process.exitCode=0;
 } else {
 assert.deepEqual(falseAlarms.map(f=>[f.name,f.decision]),[['div-46.png','possible'],['div-49.png','strong']]);
-assert(rows.every(r=>r.environment.platform==='darwin' && r.environment.arch==='arm64' && r.environment.browser===rows[0].environment.browser));
+assert(samples.every(r=>r.environment.platform==='darwin' && r.environment.arch==='arm64' && r.environment.browser===samples[0].environment.browser));
 const text = `FrameAssay · standard mode · policy ${ruleVersion}
 Sample run started December 31, 2026 UTC
 
@@ -96,8 +52,8 @@ The two flagged reference photos were DIV2K 0894 (possible) and 0829 (strong).
 The reference collections predate today's generative models. They can still
 contain retouching, compression and non-photographic content.
 
-Host used Chrome ${rows[0].environment.browser} on macOS arm64.
-${rows[0].environment.isolated ? 'Cross-origin isolated local app.' : 'Single-threaded WebAssembly, as on static hosting.'}
+Host used Chrome ${samples[0].environment.browser} on macOS arm64.
+${samples[0].environment.isolated ? 'Cross-origin isolated local app.' : 'Single-threaded WebAssembly, as on static hosting.'}
 Images · ${seconds('image')}
 Videos · ${seconds('video')}
 Timings include local processing after file selection. Other workloads ran

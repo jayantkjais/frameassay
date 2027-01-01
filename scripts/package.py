@@ -12,7 +12,7 @@ instrument.woff2 instrument-OFL.txt preview.jpg examples/eagle-copy.jpg
 examples/astronaut.png.thumb.jpg examples/eagle.png.thumb.jpg examples/fox.jpg.thumb.jpg
 examples/leopard.mp4.thumb.jpg examples/study.png.thumb.jpg examples/reports.json
 OFL.txt notices.txt trust.json C2PA-TRUST-LIST.pem C2PA-TSA-TRUST-LIST.pem
-evaluation.txt evaluation.json examples/fox.jpg examples/study.png
+evaluation.txt evaluation.json trials.txt trials.json examples/fox.jpg examples/study.png
 examples/leopard.mp4 examples/leopard.jpg examples/astronaut.png examples/eagle.png""".split()
 GENERATED = """app.js inspect.js signed-worker.js models.lock.json runtime/c2pa.wasm
 runtime/ort.wasm.min.mjs runtime/ort-wasm-simd-threaded.mjs
@@ -47,6 +47,8 @@ def members():
         raise ValueError('Build inputs or outputs changed. Run npm run build again.')
     for name, digest in {**build['source'], **build['output']}.items():
         check(ROOT / name, digest)
+    if {'public/' + name for name in STATIC} != {s for s in sources if s.startswith('public/')}:
+        raise ValueError('Public files and portable package contents disagree.')
     for name in STATIC:
         check(dist / name, file_hash(ROOT / 'public' / name))
     check(dist / 'models.lock.json', file_hash(ROOT / 'models.lock.json'))

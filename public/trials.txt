@@ -1,0 +1,86 @@
+FrameAssay · paired tests · rule set 1.1
+Chrome 159.0.8154.113 · darwin arm64
+Pipeline SHA-256  8067ab3764f911257932f0dd3d06ebdb36e0088a2433fa367c751eef1c598553
+
+We checked the same files under different conditions. There are 326
+distinct source files. The 250 temporary JPEGs are copies of the stills,
+so they are not 250 more independent examples.
+
+1. Standard · original inputs
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  125     16     36     43      0     30
+Photos                     125      0      1      1     83     40
+AI videos                   36      0     21      7      0      8
+Recordings                  40      0      0      0     22     18
+
+Flagged reference files · div-46.png (possible), div-49.png (strong)
+
+2. Extended · same original inputs
+For photos we added a third model, Smaug. For video we kept the same two
+models but sampled up to twelve frames instead of six. Across 76 clips the
+two runs sampled 456 and 901 frames respectively. Similar frames count once.
+
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  125     16     30     25      0     54
+Photos                     125      0      0      0     83     42
+AI videos                   36      0     22      5      0      9
+Recordings                  40      0      0      0     19     21
+
+COCO 2017                   65      0      0      0     54     11
+DIV2K                       60      0      0      0     29     31
+MidJourney collection       25      0     14      4      0      7
+Nano Banana Pro             50     16      2      7      0     25
+GPT Image 2 collection      50      0     14     14      0     22
+Veo 3.1                     12      0      6      2      0      4
+Pika 2.2                    12      0     12      0      0      0
+Sora                        12      0      4      3      0      5
+Kinetics Mini               20      0      0      0      6     14
+DAVIS 2017                  20      0      0      0     13      7
+
+Change from standard    With possible   Strict only
+Set                       Added  Removed   Added  Removed
+AI images                     0       24        0        6
+Photos                        0        2        0        1
+AI videos                     0        1        2        1
+Recordings                    0        0        0        0
+
+Flagged reference files · None
+
+3. After one JPEG save · standard mode on a new copy
+We drew each decoded still on white, at its original oriented dimensions.
+Chrome encoded a JPEG at a requested quality of 75. Only that file reached
+the checker. 250 of 250 files changed bytes. 16 signed findings were
+present in the originals. None of the JPEG copies carried a readable
+credential. Individual apps and devices encode differently.
+
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  125      0     37     52      2     34
+Photos                     125      0      1      2     97     25
+
+COCO 2017                   65      0      0      1     57      7
+DIV2K                       60      0      1      1     40     18
+MidJourney collection       25      0     16      5      0      4
+Nano Banana Pro             50      0      5     25      2     18
+GPT Image 2 collection      50      0     16     22      0     12
+
+Change from standard    With possible   Strict only
+Set                       Added  Removed   Added  Removed
+AI images                     0        6        0       15
+Photos                        1        0        0        0
+
+Flagged reference files · coco-12.jpg (possible), div-46.png (possible), div-49.png (strong)
+
+Signed means a verified record declared AI generation or editing. Strong
+and possible describe model responses. Open includes mixed evidence or
+too little usable detail. A low signal cannot verify a camera capture.
+Added and removed count individual files crossing the flag threshold
+relative to standard mode on the original. Strict counts only signed AI
+and strong signals. With possible also includes tentative flags.
+
+Limitations
+The dataset labels are reference points and can be wrong. The models may
+have seen related examples during training. The source families are small
+and uneven. No threshold was fitted to these comparisons. The results
+cannot predict the probability of AI use in a particular file. Concurrent
+runs shared the host, so elapsed times should not be compared across modes.
+The video test concerns sampled pictures, without sound or motion analysis.

@@ -19,6 +19,16 @@ export const bytes = (size: number) => size < 1024*1024 ? Math.max(1,Math.round(
   (size/1048576).toFixed(1)+' MB';
 export function announce(text: string) { node('announce').textContent = text; }
 
+// A delayed release lets browsers finish resolving the blob for the download.
+export function download(name:string,content:string,format:'html'|'json') {
+  const type=format==='html'?'text/html;charset=utf-8':'application/json';
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='frameassay-'+name+'.'+format;
+  try { link.click(); } finally { setTimeout(()=>URL.revokeObjectURL(url),15000); }
+}
+
 export const examples = [
   {url:'fox.jpg',label:'Red fox',alt:'A red fox on a snowy slope',description:'Wildlife photograph published on Unsplash. The original camera file is unavailable.'},
   {url:'study.png',label:'Reading room',alt:'A reading chair in a sunlit library',description:'Labeled as a Nano Banana Pro generation by the dataset author.'},

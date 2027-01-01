@@ -23,3 +23,23 @@ export function dimensions(w:number,h:number,w2:number,h2:number) {
   const height=ratio>=1?Math.max(1,Math.round(512/ratio)):512;
   return {width,height,aligned};
 }
+
+export type PreviewCheck =
+  | {status:'identical'|'different-shape'|'unavailable'}
+  | {status:'measured'; width:number; height:number; meanAbsoluteRGB:number};
+
+export function describePreview(check:PreviewCheck) {
+  switch (check.status) {
+    case 'identical':
+      return 'Same file. The byte fingerprints match, even if the names differ.';
+    case 'different-shape':
+      return 'The aspect ratios differ. Each preview keeps its shape, so the pixel difference view is unavailable.';
+    case 'unavailable':
+      return 'Different files. The difference preview could not be drawn.';
+    case 'measured': {
+      const mean=check.meanAbsoluteRGB;
+      const metric=mean>0 && mean<.01 ? 'under 0.01' : mean.toFixed(2);
+      return 'Different files. Average channel difference on '+check.width+' × '+check.height+' previews is '+metric+' out of 255.';
+    }
+  }
+}
