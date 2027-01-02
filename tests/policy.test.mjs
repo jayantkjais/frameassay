@@ -101,3 +101,22 @@ test('a repeated frame cannot dominate a clip and mixed timelines remain open',(
   assert.equal(clip([ai,ai,ai,pixels(.2,.2,{limitations:['size']}),low]),'mixed');
   assert.equal(clip([ai,ai,...Array(4).fill(pixels(0,0,{limitations:['flat']}))]),'unknown');
 });
+
+test('an isolated high centre cannot override consistently low side views',()=>{
+  const views=[measurement('frontier',.1),measurement('frontier',.2)];
+  assert.equal(check(.93,.6,{views}),'mixed');
+  assert.equal(check(.93,.6,{views:[]}),'possible');
+  assert.equal(check(.93,.6,{measurements:[...ai.measurements,measurement('frontier',NaN)]}),'unknown');
+});
+
+test('a tentative two-of-three signal needs both views and a non-low third response',()=>{
+  const votes=[measurement('frontier',.96),measurement('pe_small',.33),measurement('smaug',.97)];
+  const views=[measurement('frontier',.95),measurement('frontier',.9)];
+  const result=(measurements,views)=>pixelDecision({...ai,measurements,views},'extended').kind;
+  assert.equal(result(votes,views),'possible');
+  assert.equal(result(votes,views.slice(0,1)),'mixed');
+  assert.equal(result(votes,[views[0],measurement('frontier',.93,.62)]),'mixed');
+  assert.equal(result([votes[0],measurement('pe_small',.4,.2),votes[2]],views),'mixed');
+  assert.equal(result([votes[0],measurement('pe_small',.89,.32),votes[2]],views),'mixed');
+  assert.equal(result([votes[0],measurement('pe_small',.9),votes[2]],views),'strong');
+});

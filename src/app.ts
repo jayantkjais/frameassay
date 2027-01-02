@@ -49,6 +49,8 @@ let controller: AbortController | undefined;
 let current: Inspection | undefined;
 let historyResult: {file:File;report:HistoryCheck}|undefined;
 const historyMode=node<HTMLInputElement>('onlySigned');
+const extendedMode=node<HTMLInputElement>('extended');
+const standardMode=node<HTMLInputElement>('standard');
 let retry: (()=>void) | undefined;
 const second=node<HTMLInputElement>('second');
 const comparison=compareDialog(entry=>{
@@ -89,7 +91,7 @@ function begin() {
   const launch=node<HTMLButtonElement>('run');
   if (launch.disabled) {
     launch.disabled=false;
-    launch.innerHTML='Example report '+icon('arrow');
+    launch.innerHTML='View report '+icon('arrow');
   }
   const job = new AbortController();
   controller = job;
@@ -103,7 +105,7 @@ function reset(focus=false) {
   controller?.abort();
   controller=undefined;
   node<HTMLButtonElement>('run').disabled=false;
-  node('run').innerHTML='Example report '+icon('arrow');
+  node('run').innerHTML='View report '+icon('arrow');
   current=undefined;
   historyResult=undefined;
   comparison.reset();
@@ -250,6 +252,14 @@ function render(item: Inspection,restore=false) {
     for (const b of timelineBox.querySelectorAll<HTMLButtonElement>('[data-frame]')) {
       b.onclick = () => selectFrame(item,Number(b.dataset.frame));
     }
+    const nextSignal=document.getElementById('nextSignal');
+    if (nextSignal) nextSignal.onclick=()=>{
+      const hits = [...timelineBox.querySelectorAll<HTMLButtonElement>('[data-hit]')];
+      const next = hits.find(b => Number(b.dataset.frame)>item.selected) ?? hits[0]!;
+      next.click();
+      next.focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest',inline:'nearest'});
+    };
     node('still').onclick=()=>void inspectCurrent(item);
     player.onplay=()=>{
       highlight();
@@ -290,7 +300,7 @@ function displayHistory(item:{file:File;report:HistoryCheck}) {
   selectMedia({file:item.file},item.report.format);
   announce(renderHistory(item.report));
   node('fullCheck').onclick=()=>{
-    historyMode.checked=false;
+    standardMode.checked=true;
     updateMode();
     void run({file:item.file});
   };
@@ -310,7 +320,7 @@ async function checkHistory(file:File) {
     const media=await validate(file);
     job.signal.throwIfAborted();
     if (media.format==='video/webm') {
-      throw Error('WebM supports frame checks only. Turn off “Signed history only” and try again.');
+      throw Error('WebM supports frame checks only. Select Standard or Extended and try again.');
     }
     clearAddress();
     selectMedia({file},media.format);
@@ -339,7 +349,13 @@ async function checkHistory(file:File) {
 }
 
 function updateMode() {
-  node('loadSize').textContent=isWeb ? (historyMode.checked?'10 MB first check':'116 MB first check'):'offline models included';
+  node('modeHint').textContent = historyMode.checked
+    ? 'Look for a signed record. Skips pixel analysis. WebM requires a frame check.'
+    : extendedMode.checked
+      ? 'Three models for photos. Two models check up to 12 video frames.'
+      : 'Two models check a photo or up to six video frames.';
+  const size = historyMode.checked ? '10 MB' : extendedMode.checked ? '297 MB photo · 116 MB video' : '116 MB';
+  node('loadSize').textContent = isWeb ? 'First download · ' + size : 'Works offline';
 }
 
 async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?:Inspection) {
@@ -357,7 +373,7 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
       <h1 id="pending" tabindex="-1">Checking ${media.video?'video':region?'area':'photo'}…</h1>
       <p id="step" aria-live="polite">Opening file</p>
       <progress id="progress" aria-label="Analysis progress" max="1" value="0"></progress>
-      <p>${mode==='extended'&&!media.video?'The third model is 181 MB. This can take a minute or more.':isWeb?'A first check can download 116 MB. Your file stays here.':'The analysis runs on this device. You can cancel at any time.'}</p>
+      <p>${isWeb&&mode==='extended'&&!media.video?'Up to 297 MB on first use, including the 181 MB third model. Your photo stays here.':isWeb?'A first check can download 116 MB. Your file stays here.':'The analysis runs on this device. You can cancel at any time.'}</p>
       <button id="cancel" class="button secondary">Cancel</button></div>`;
     node('pending').focus({preventScroll:true});
     if (region&&!media.video) highlight({x:region.x/media.width,y:region.y/media.height,width:region.width/media.width,height:region.height/media.height});
@@ -388,7 +404,7 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
 async function sampleRun(sample:Example=examples[index]!) {
   const job=begin();
   const button=node<HTMLButtonElement>('run');
-  const label='Example report '+icon('arrow');
+  const label='View report '+icon('arrow');
   button.disabled=true;
   button.textContent='Opening…';
   try {
@@ -425,7 +441,7 @@ function files(items:File[]) {
     return;
   }
   if (historyMode.checked) void checkHistory(items[0]);
-  else void run({file:items[0]});
+  else void run({file:items[0]},extendedMode.checked ? 'extended' : 'standard');
 }
 
 async function paste() {
@@ -493,7 +509,7 @@ appearance();
 const matchFiles=setupMatcher();
 setupDialogs();
 prepareViewer(i=>{index=i;reset();});
-historyMode.onchange=updateMode;
+for (const mode of [standardMode,extendedMode,historyMode]) mode.onchange=updateMode;
 updateMode();
 setupGuide(example=>{
   const i=examples.indexOf(example);

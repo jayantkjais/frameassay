@@ -14,7 +14,7 @@ Only a trusted active manifest can supply a signed result. A declared creation u
 2. The two standard models evaluate the image and a JPEG copy at quality 0.75 with a 2,048-pixel long-edge limit. The UI shows which area each model received. Community Forensics also checks two shifted views of stills. Correlated observations do not count as extra independent votes.
 3. The [rule set](../src/policy.ts) checks score stability. A change greater than 0.35 on a central model after compression is enough to withhold a strong result. Community Forensics needs at least 0.85 on both central passes for its high band. PE-Core Small and the optional Smaug model need 0.80. A strong reading needs agreement across the required models and can be downgraded for contradictory crops. A possible result can include weaker support or disagreement. The interface explains the reason.
 4. A separate [shape check](../src/visual.ts) looks for a bright, concave four-point mark in the lower-right corner. It checks light tips and darker diagonal shoulders. Shapes are easy to add, crop or imitate. A match changes no result.
-5. The cross-check mode includes Smaug. A third model can still share biases with the first two. On the same 250 stills, it reduced the number of flagged generated images from 95 to 71 and the number of flagged reference photos from two to zero. Flags include signed results, strong signals and possible signals. See the [paired runs](../public/trials.txt).
+5. Extended mode includes Smaug. A third model can still share biases with the first two. On the same 250 stills, it reduced the number of flagged generated images from 95 to 76 and the number of flagged reference photos from two to zero. Flags include signed results, strong signals and possible signals. See the [paired runs](../public/trials.txt).
 
 A score of 90 is a model output on a 0–100 scale. There is no basis for interpreting it as a 90% probability of AI authorship.
 
@@ -39,6 +39,34 @@ The separate **Simulate a JPEG save** action inspects a newly encoded, in-memory
 The [sampler](../src/sample.ts) partitions a clip into up to six intervals, or twelve in the longer check. It looks at up to three moments per interval. Selection favors visual detail and changes from the preceding scene, before any classifier runs. A chosen frame has at most 1,280 pixels along its long side. Similar frames count once in the clip decision. Timestamps refer to requested playback times. Exact decoded frames can vary between browsers.
 
 The decision needs at least two usable distinct samples and usable results for at least two thirds of the distinct set. A repeated strong signal requires strong responses on at least 60% of those distinct samples, at least two strong samples and no low reading. A single unusual frame cannot label an entire scene. Brief inserts and edits outside sampled areas may be missed. The app performs no audio or temporal deepfake analysis.
+
+## How we checked rule 1.2
+
+Two details of the decision changed. These changes affect still images, including JPEG copies. The video sampling rule and the model weights are unchanged.
+
+- A high central reading from Community Forensics now becomes inconclusive if both side views score at most 0.20 on both passes. The previous rule applied this safeguard only to strong results. This removed a false alarm on a JPEG copy and also lost a correct flag.
+- In Extended mode, two stable high readings can support a **possible** result when one comes from Community Forensics. The other model must stay above 0.20 on both passes, both side views must reach 0.80 on both passes, and the usual compression stability checks still apply. This path cannot give a strong result.
+
+The original 902 checks stay in the repository with their original decisions. The replay checks all three raw file digests and reconstructs the previous pipeline fingerprint before applying the new rule. Changing a model, decoder, dependency or trust list invalidates that comparison. We used these examples during development, so the old holdout is now a regression set.
+
+Seven outcomes changed. We ran the browser again from the original media for all seven, including re-encoding the two JPEGs. All seven produced the same measurements as before. The five additional possible flags were genp-15, genp-21, genp-41, genq-42 and genq-49. The withheld JPEG flags were coco-12 and genp-05.
+
+The [seven fresh checks](../evaluation/check-05/) are in the two files beginning with `changed-`. Run `npm test` to compare their source fingerprints, analyzed bytes, model responses and decisions with the replay.
+
+## Follow-up on new files
+
+Standard flagged four of six new generated images. Extended flagged two and left four inconclusive. Neither mode flagged any of the six new reference photos. This small check uses familiar datasets and cannot predict performance on other sources.
+
+We fixed rule 1.2 before sampling six COCO 2017 reference photos and six Nano Banana Pro generated images. We excluded URLs seen in the pilot and regression sets and checked the file hashes for overlap. We drew from sorted paths at the recorded dataset revisions using Python's `random.Random(5027)`, COCO first. Neither near-duplicates nor model training overlap can be ruled out. The test covers stills only.
+
+[Sources and labels](../evaluation/check-05/sources.json) · [Standard readings](../evaluation/check-05/standard.jsonl) · [Extended readings](../evaluation/check-05/extended.jsonl)
+
+To rerun, save the twelve sources under the names in the manifest and run both checks from a source build. Use fresh output paths.
+
+```sh
+WEB_RUNTIME=1 node scripts/benchmark.mjs /path/to/media /path/to/new-standard.jsonl evaluation/check-05/sources.json
+WEB_RUNTIME=1 EXTENDED=1 node scripts/benchmark.mjs /path/to/media /path/to/new-extended.jsonl evaluation/check-05/sources.json
+```
 
 ## Repeat the measurement
 
@@ -66,7 +94,7 @@ The model pipeline used [this dependency lock](../evaluation/measured-lock.json)
 
 The browser receives anonymous bytes. The runner checks the listed SHA-256 hash before each file and the returned fingerprint afterward. All rows for a run must use the same pipeline and mode. To retry with different settings, choose a new output path. The run can be resumed from complete rows if interrupted. The pilot manifest is [files.json](../evaluation/files.json).
 
-The [full results](../public/evaluation.txt) show which source collections were used. Each source label describes an example as supplied. It is possible for labels to be wrong or scenes to recur. This was a controlled test on downloaded material with a fixed policy. It cannot estimate a particular viewer’s odds, reliably attribute an unknown generator, or rank the tool against another platform.
+The [full results](../public/evaluation.txt) show which source collections were used. Each source label describes an example as supplied. It is possible for labels to be wrong or scenes to recur. The stored files now serve as development cases. It cannot estimate a particular viewer’s odds, reliably attribute an unknown generator, or rank the tool against another platform.
 
 ## Responsible use
 

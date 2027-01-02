@@ -1,6 +1,6 @@
-FrameAssay · paired tests · rule set 1.1
+FrameAssay · paired tests · rule set 1.2
 Chrome 159.0.8154.113 · darwin arm64
-Pipeline SHA-256  8067ab3764f911257932f0dd3d06ebdb36e0088a2433fa367c751eef1c598553
+Pipeline SHA-256  5d4b20b25da99492f0f9de20728c450bbdb03ccff97853e2d65111959bd45258
 
 We checked the same files under different conditions. There are 326
 distinct source files. The 250 temporary JPEGs are copies of the stills,
@@ -21,7 +21,7 @@ models but sampled up to twelve frames instead of six. Across 76 clips the
 two runs sampled 456 and 901 frames respectively. Similar frames count once.
 
 Set                      Total Signed Strong  Poss.    Low   Open
-AI images                  125     16     30     25      0     54
+AI images                  125     16     30     30      0     49
 Photos                     125      0      0      0     83     42
 AI videos                   36      0     22      5      0      9
 Recordings                  40      0      0      0     19     21
@@ -29,8 +29,8 @@ Recordings                  40      0      0      0     19     21
 COCO 2017                   65      0      0      0     54     11
 DIV2K                       60      0      0      0     29     31
 MidJourney collection       25      0     14      4      0      7
-Nano Banana Pro             50     16      2      7      0     25
-GPT Image 2 collection      50      0     14     14      0     22
+Nano Banana Pro             50     16      2     10      0     22
+GPT Image 2 collection      50      0     14     16      0     20
 Veo 3.1                     12      0      6      2      0      4
 Pika 2.2                    12      0     12      0      0      0
 Sora                        12      0      4      3      0      5
@@ -39,7 +39,7 @@ DAVIS 2017                  20      0      0      0     13      7
 
 Change from standard    With possible   Strict only
 Set                       Added  Removed   Added  Removed
-AI images                     0       24        0        6
+AI images                     1       20        0        6
 Photos                        0        2        0        1
 AI videos                     0        1        2        1
 Recordings                    0        0        0        0
@@ -54,21 +54,21 @@ present in the originals. None of the JPEG copies carried a readable
 credential. Individual apps and devices encode differently.
 
 Set                      Total Signed Strong  Poss.    Low   Open
-AI images                  125      0     37     52      2     34
-Photos                     125      0      1      2     97     25
+AI images                  125      0     37     51      2     35
+Photos                     125      0      1      1     97     26
 
-COCO 2017                   65      0      0      1     57      7
+COCO 2017                   65      0      0      0     57      8
 DIV2K                       60      0      1      1     40     18
 MidJourney collection       25      0     16      5      0      4
-Nano Banana Pro             50      0      5     25      2     18
+Nano Banana Pro             50      0      5     24      2     19
 GPT Image 2 collection      50      0     16     22      0     12
 
 Change from standard    With possible   Strict only
 Set                       Added  Removed   Added  Removed
-AI images                     0        6        0       15
-Photos                        1        0        0        0
+AI images                     0        7        0       15
+Photos                        0        0        0        0
 
-Flagged reference files · coco-12.jpg (possible), div-46.png (possible), div-49.png (strong)
+Flagged reference files · div-46.png (possible), div-49.png (strong)
 
 Signed means a verified record declared AI generation or editing. Strong
 and possible describe model responses. Open includes mixed evidence or
@@ -80,7 +80,8 @@ and strong signals. With possible also includes tentative flags.
 Limitations
 The dataset labels are reference points and can be wrong. The models may
 have seen related examples during training. The source families are small
-and uneven. No threshold was fitted to these comparisons. The results
+and uneven. Rule 1.2 was developed after looking at these files. The
+published results replay the original scores from rule 1.1. They
 cannot predict the probability of AI use in a particular file. Concurrent
 runs shared the host, so elapsed times should not be compared across modes.
 The video test concerns sampled pictures, without sound or motion analysis.

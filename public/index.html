@@ -83,8 +83,17 @@
     <div id="error" role="alert" tabindex="-1" hidden></div>
     <section class="workbench" id="workbench" aria-label="Media inspection">
       <div class="introduction" id="intro">
-        <h1>Check for AI</h1>
-        <p class="lead">Look for signs of AI in a photo or video. Check who signed it, if anyone.</p>
+        <h1>Check for AI in a photo or video</h1>
+        <p class="lead">Check who signed a file and look for signs of AI generation. Your file stays on your device.</p>
+        <fieldset class="modes" aria-describedby="modeHint">
+          <legend>Choose a check</legend>
+          <div class="mode-options">
+            <label><input type="radio" name="mode" id="standard" checked><span>Standard</span></label>
+            <label><input type="radio" name="mode" id="extended"><span>Extended</span></label>
+            <label><input type="radio" name="mode" id="onlySigned"><span>History only</span></label>
+          </div>
+          <p id="modeHint" aria-live="polite">Two models check a photo or up to six video frames.</p>
+        </fieldset>
         <div class="intake">
           <div class="pick">
             <button class="button primary" data-choose><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg> Choose a file</button>
@@ -92,25 +101,21 @@
           </div>
           <p class="drop-note">Or drag a file into this window</p>
           <dl class="formats">
-            <div><dt>JPG, PNG, WebP</dt><dd>20 MB</dd></div>
-            <div><dt>MP4, MOV, WebM</dt><dd>150 MB · 10 min</dd></div>
+            <div><dt>JPG, PNG, WebP</dt><dd>20 MiB</dd></div>
+            <div><dt>MP4, MOV, WebM</dt><dd>150 MiB · 10 min</dd></div>
           </dl>
         </div>
         <div class="preferences">
-          <label class="quick-choice">
-            <input id="onlySigned" type="checkbox" role="switch" aria-describedby="loadSize">
-            <span>Signed history only</span>
-          </label>
           <button class="privacy" data-info="privacy">
             <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-lock"/></svg>
-            <span>Files stay on this device <span id="loadSize">116 MB first check</span></span>
+            <span>No uploads <span id="loadSize">116 MB first check</span></span>
             <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-info"/></svg>
           </button>
         </div>
       </div>
       <div id="analysis" hidden class="analysis"></div>
       <div class="viewer" id="viewer">
-        <div class="gallery-head"><span>Sample gallery</span><span id="sample-kind">JPG</span></div>
+        <div class="gallery-head"><span>Try a sample</span><span id="sample-kind">JPG</span></div>
         <div class="stage" id="stage" data-media="sample">
           <div class="viewport" id="viewport">
             <img id="picture" alt="A red fox standing on a snowy slope" src="./examples/fox.jpg" fetchpriority="high" draggable="false">
@@ -132,7 +137,7 @@
         </div>
         <div class="example-controls" id="examples">
           <div id="strip" aria-label="Choose an example with a tap or the left and right arrow keys" role="group"></div>
-          <button class="button secondary run-sample" id="run">Example report <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
+          <button class="button secondary run-sample" id="run">View report <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="file-info" id="fileInfo" hidden></div>
         <div id="timeline" hidden></div>
@@ -171,7 +176,7 @@
       <section class="bench spread" aria-labelledby="benchHeading">
         <div class="story">
           <h2 id="benchHeading">How often did it flag AI?</h2>
-          <p class="prose">The test set includes 250 images and 76 videos with known origins. Compare a wider scan or a JPEG save with the standard check. See how many files gained or lost a flag.</p>
+          <p class="prose">We revised the rules using these 250 images and 76 clips. Compare the results before and after a JPEG save, or try a wider scan.</p>
           <button class="text-action" data-info="results">Read the test breakdown <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="chart">
@@ -224,7 +229,7 @@
       </section>
     </div>
   </main>
-  <footer class="base"><div class="wrap foot"><div class="imprint"><b>FrameAssay</b><span>By Jayant Jaiswal</span></div><div class="foot-links"><a href="https://github.com/jayantkjais/frameassay">GitHub <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></a><a href="https://github.com/jayantkjais/frameassay/releases/latest">Offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a><button data-info="results">Test results</button><button data-match>Match a report</button><button data-info="privacy">Privacy</button><button data-info="limits">Limitations</button><button data-info="sources">Models &amp; licenses</button></div></div></footer>
+  <footer class="base"><div class="wrap foot"><div class="imprint"><b>FrameAssay</b><span>Made by <a href="https://github.com/jayantkjais">Jayant Jaiswal</a></span></div><div class="foot-links"><a href="https://github.com/jayantkjais/frameassay">GitHub <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-diag"/></svg></a><a href="https://github.com/jayantkjais/frameassay/releases/latest">Offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a><button data-info="results">Test results</button><button data-match>Match a report</button><button data-info="privacy">Privacy</button><button data-info="limits">Limitations</button><button data-info="sources">Models &amp; licenses</button></div></div></footer>
   <div id="drop" hidden><div><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg>Drop a photo or video</div></div>
   <dialog id="more" aria-labelledby="modalTitle">
     <div class="dialog-head"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="Close"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-close"/></svg></button></div>

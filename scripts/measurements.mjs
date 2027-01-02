@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { policy, pipeline } from './fingerprint.mjs';
+import { hash, policy, pipeline, recordedPolicy, recordedPipeline } from './fingerprint.mjs';
 import { decide, modelIDs, pixelDecision, ruleVersion } from '../src/policy.ts';
 
 const manifest=JSON.parse(await readFile('evaluation/holdout.json','utf8'));
@@ -75,10 +75,32 @@ export function validateRow(row,expected,variant) {
   return {...row,label:expected.label,family:expected.name.split('-')[0]};
 }
 
+// Keep the raw browser runs immutable. Only these exact 1.1 measurements
+// can be replayed. Fresh runs must match the current pipeline directly.
+const recordedRuns = {
+  "standard": "5e3756f71845a2b50aafe987c91eaf229d512503d0f446ae90a0e6768308bace",
+  "extended": "dc922728efb7753d1eafb7d8db3a46ebfbc0ac694d336a76be9e0dd0315f043b",
+  "jpeg75": "ff8d76d22233e6e8e51c81c37cc55e3e2bebbc7a9d15c74223bd02eed6e5374e"
+};
+
+function replay(row) {
+  assert.equal(row.pipeline,recordedPipeline);
+  assert.equal(row.policy,recordedPolicy);
+  assert.equal(row.ruleVersion,'1.1');
+  const report=row.report;
+  const result=decide(report);
+  const frames=report.kind==='video' ? report.frames : [report];
+  const mode=report.kind==='video' ? 'standard' : report.mode;
+  return {...row,policy,pipeline,ruleVersion,previousDecision:row.decision,
+    decision:result.kind,reason:result.title,frameLabels:frames.map(f=>pixelDecision(f,mode).kind)};
+}
+
 export async function measurements(mode,file='evaluation/'+mode+'.jsonl') {
   assert(['standard','extended','jpeg75'].includes(mode));
   const files=mode==='jpeg75'?manifest.filter(item=>!item.name.endsWith('.mp4')):manifest;
-  const rows=(await readFile(file,'utf8')).trimEnd().split('\n').map(line=>JSON.parse(line));
+  const raw=await readFile(file,'utf8');
+  const recorded=hash(raw)===recordedRuns[mode];
+  const rows=raw.trimEnd().split('\n').map(line=>JSON.parse(line)).map(row=>recorded ? replay(row) : row);
   assert.equal(rows.length,files.length);
   assert.equal(new Set(rows.map(r=>r.sha256)).size,files.length);
   return rows.map((row,i)=>validateRow(row,files[i],mode));

@@ -1,6 +1,6 @@
 import type { Clip, Credential, Decision, Mode, ModelID, PixelReport, Result } from './types.ts';
 
-export const ruleVersion = '1.1';
+export const ruleVersion = '1.2';
 export const modelIDs = (mode: Mode): ModelID[] => mode === 'extended'
   ? ['frontier', 'pe_small', 'smaug'] : ['frontier', 'pe_small'];
 
@@ -18,7 +18,7 @@ export function pixelDecision({ measurements, failed, limitations, views }: Pixe
   }
   const expected = modelIDs(mode);
   const valid = measurements.filter(m => [m.primary, m.resaved].every(n => Number.isFinite(n) && n >= 0 && n <= 1));
-  if (failed.length || valid.length !== expected.length || !expected.every(id => valid.some(m => m.id === id))) {
+  if (failed.length || measurements.length !== expected.length || valid.length !== expected.length || !expected.every(id => valid.some(m => m.id === id))) {
     return { kind: 'unknown', title: 'Pixel check incomplete',
       detail: 'A model could not finish. Try again with the complete download and enough free memory.' };
   }
@@ -31,7 +31,7 @@ export function pixelDecision({ measurements, failed, limitations, views }: Pixe
   const primary = valid.find(m => m.id === 'frontier')!;
   const sidesAgree = (test: (m: number) => boolean) => views.length === 2 &&
     views.every(m => m.id === 'frontier' && [m.primary,m.resaved].every(v=>Number.isFinite(v) && v>=0 && v<=1 && test(v)));
-  if (high.length === expected.length && sidesAgree(v=>v<=0.2)) {
+  if (high.includes(primary) && sidesAgree(v=>v<=0.2)) {
     return {kind:'mixed',title:'Sensitive to cropping',
       detail:'The central view showed an AI signal, but the same model scored both side views low. Check the original and the wider context.'};
   }
@@ -48,6 +48,13 @@ export function pixelDecision({ measurements, failed, limitations, views }: Pixe
   }
   if (high.length && low.length) return {kind:'mixed',title:'Models disagree',
     detail:'One model consistently signaled AI while another found very little evidence. The origin is uncertain.'};
+  // Two stable votes can support a tentative result only when the third
+  // stays out of the low band and both off-centre views corroborate it.
+  if (mode === 'extended' && high.length === 2 && high.includes(primary) &&
+      valid.every(m => Math.min(m.primary, m.resaved) > 0.2) && sidesAgree(v => v >= 0.8)) {
+    return {kind:'possible', title:'Possible AI signal',
+      detail:'Two of three models scored high on both versions. The side views agree, but the third model did not consistently confirm the signal.'};
+  }
   if (high.includes(primary) && valid.every(m => Math.min(m.primary, m.resaved) >= 0.4)) return {
     kind:'possible', title:'Possible AI signal',
     detail:'The first model flagged both versions. The other readings give limited support. Look for independent evidence.'

@@ -38,7 +38,11 @@ await browserTest(async ({url,browser})=>{
       await response.dispose();
     });
     await p.goto(base);
+    // Show the complete picker and sample action, including longer download labels.
+    const homeHeight=await p.locator('#workbench').evaluate(el=>Math.ceil(el.getBoundingClientRect().bottom));
+    await p.setViewportSize({width,height:homeHeight+(phone ? 0 : 50)});
     await shoot(p,phone?'phone-preview':'web-preview');
+    await p.setViewportSize({width,height:phone?856:932});
     await p.goto(base+'?example=leopard');
     await p.waitForSelector('#outcome');
     await p.waitForFunction(()=>{const el=document.querySelector('video');return el.readyState>=2&&!el.seeking&&el.currentTime>0;});

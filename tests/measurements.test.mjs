@@ -85,3 +85,55 @@ test('counts for every labelled group reconcile for both thresholds',()=>{
     }
   }
 });
+
+test('replay isolates changed decisions and makes lost detections visible',()=>{
+  const changes=rows=>rows.filter(r=>r.previousDecision!==r.decision)
+    .map(r=>[r.label,r.previousDecision,r.decision]);
+  assert.deepEqual(changes(standard),[]);
+  assert.deepEqual(changes(extended),Array(5).fill(['synthetic','mixed','possible']));
+  assert.deepEqual(changes(jpeg),[['camera','possible','mixed'],['synthetic','possible','mixed']]);
+});
+
+async function checks(name) {
+  const file=await data('check-05/'+name+'.jsonl');
+  return file.trimEnd().split('\n').map(line=>JSON.parse(line));
+}
+
+test('every revised flag is reproducible from a fresh inspection',async()=>{
+  for (const [mode,rows] of [['extended',extended],['jpeg75',jpeg]]) {
+    const changed=rows.filter(r=>r.previousDecision!==r.decision);
+    const reruns=await checks('changed-'+mode);
+    assert.deepEqual(reruns.map(r=>r.sha256).sort(),changed.map(r=>r.sha256).sort());
+    for (const row of reruns) {
+      const expected=changed.find(r=>r.sha256===row.sha256);
+      validateRow(row,expected,mode);
+      assert.equal(row.decision,expected.decision);
+      assert.deepEqual(row.report.measurements,expected.report.measurements);
+      assert.deepEqual(row.report.views,expected.report.views);
+      assert.equal(row.report.digest,expected.report.digest);
+    }
+  }
+});
+
+test('the follow-up uses distinct files and identical inputs for both modes',async()=>{
+  const sources=JSON.parse(await data('check-05/sources.json'));
+  const earlier=[...JSON.parse(await data('files.json')),...JSON.parse(await data('holdout.json'))];
+  assert.equal(sources.length,12);
+  assert.equal(sources.filter(r=>r.label==='camera').length,6);
+  assert.equal(sources.filter(r=>r.label==='synthetic').length,6);
+  for (const key of ['sha256','source']) {
+    const seen=new Set(earlier.map(r=>r[key]));
+    for (const item of sources) {
+      assert(!seen.has(item[key]));
+      seen.add(item[key]);
+    }
+  }
+  for (const mode of ['standard','extended']) {
+    const rows=await checks(mode);
+    assert.equal(rows.length,sources.length);
+    const results=rows.map((row,i)=>validateRow(row,sources[i],mode));
+    const flags=results.filter(r=>['signed-ai','strong','possible'].includes(r.decision));
+    assert.equal(flags.filter(r=>r.label==='camera').length,0);
+    assert.equal(flags.filter(r=>r.label==='synthetic').length,mode==='standard'?4:2);
+  }
+});

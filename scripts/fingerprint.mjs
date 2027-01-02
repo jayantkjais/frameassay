@@ -30,3 +30,8 @@ versions.push(['package-lock.json',dependencyHash(await readFile('package-lock.j
   await readFile('evaluation/measured-lock.json'),JSON.parse(await readFile('package.json','utf8')))]);
 export const policy=versions[0][1];
 export const pipeline=hash(JSON.stringify(versions));
+
+// Only the decision rule changed. Reconstruct the recorded pipeline ID so
+// a change in any model, decoder, trust list or dependency blocks replay.
+export const recordedPolicy='316b01f21b7d8aa1c1882809123455a0c03acf55741d511d5b630323b9d78684';
+export const recordedPipeline=hash(JSON.stringify([['src/policy.ts',recordedPolicy],...versions.slice(1)]));

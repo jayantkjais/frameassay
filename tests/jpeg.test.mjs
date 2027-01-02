@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { checkExport, equalBytes, exportDirections, explainExport, simulationSize, simulateSave } from '../src/jpeg.ts';
+import { checkExport, equalBytes, exportDirections, explainExport, simulationFinding, simulationSize, simulateSave } from '../src/jpeg.ts';
 import { sha256 } from '../src/files.ts';
 
 const png={format:'image/png',width:1024,height:1024,digest:'first'};
@@ -53,4 +53,32 @@ test('cancellation and a changed source are distinct from a negative finding',as
   assert.match(headline,/1,024 bytes/);
   assert.match(explanation,/80/);
   assert.match(explainExport({attempts:[attempt,attempt]})[0],/No exact/);
+});
+
+const still=(level,extra={})=>({
+  credential:{status:'missing',action:'unspecified'},mode:'standard',
+  measurements:['frontier','pe_small'].map(id=>({id,primary:level,resaved:level})),
+  views:[],failed:[],limitations:[],...extra
+});
+
+test('a skipped or failed scan cannot establish whether a JPEG changed the pixel finding',()=>{
+  const ready=still(.94);
+  const failed=still(.94,{measurements:ready.measurements.slice(0,1),failed:['pe_small']});
+  const small=still(0,{measurements:[],limitations:['Too small.']});
+  assert.equal(simulationFinding(ready,failed),'Pixel check incomplete for photo B.');
+  assert.equal(simulationFinding(failed,ready),'Pixel check incomplete for photo A.');
+  assert.equal(simulationFinding(failed,failed),'Pixel check incomplete for both photos.');
+  assert.equal(simulationFinding(small,small),'Too little reliable detail for both photos.');
+  assert.equal(simulationFinding(small,failed),'Too little reliable detail for photo A. Pixel check incomplete for photo B.');
+});
+
+test('JPEG simulations distinguish completed checks from signed history',()=>{
+  const original=still(.94);
+  const signed=still(.94,{credential:{status:'trusted',action:'generated'}});
+  assert.equal(simulationFinding(original,still(.92)),'The pixel finding stayed the same');
+  assert.equal(simulationFinding(original,still(.09)),'The pixel finding changed');
+  assert.equal(simulationFinding(still(.6),still(.42)),'Both pixel checks were inconclusive');
+  assert.equal(simulationFinding(signed,still(.09)),'Only A retains its signed history');
+  assert.equal(simulationFinding(signed,still(.09,{failed:['frontier']})),
+    'Only A retains its signed history. Pixel check incomplete for photo B.');
 });

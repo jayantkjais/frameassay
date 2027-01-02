@@ -98,6 +98,9 @@ export function frameMarkup(r: Result, i: number) {
 }
 
 export function timeline(clip:Clip,thumbs:string[],selected:number) {
+  const hits = clip.frames.map(frame=>frame.repeatOf===undefined &&
+    ['possible','strong'].includes(pixelDecision(frame,'standard').kind));
+  const signals = hits.filter(Boolean).length;
   const count = clip.frames.filter(f=>f.repeatOf===undefined).length;
   return `<div class="row"><h3>Sampled frames</h3><small>${count} distinct · ${clip.probes} moments checked</small></div>
     <div class="frames" role="group" aria-label="Jump to sampled frame">
@@ -105,10 +108,13 @@ export function timeline(clip:Clip,thumbs:string[],selected:number) {
       const d = pixelDecision(frame,'standard');
       const repeat = frame.repeatOf !== undefined;
       const label = repeat ? 'Repeat' : names[d.kind];
-      return `<button aria-pressed="${i===selected}" data-frame="${i}" class="${repeat?'neutral':tone(d.kind)}">
+      return `<button aria-pressed="${i===selected}" data-frame="${i}" ${hits[i]?'data-hit':''} class="${repeat?'neutral':tone(d.kind)}">
         <img src="${escapeText(thumbs[i]??'')}" alt=""><span>${duration(frame.time)}</span><small>${label}</small></button>`;
     }).join('')}</div>
-    <p>Choose a frame to view its scores. Similar frames count once.</p>
+    <div class="frame-review">
+      <p>${signals} of ${count} distinct frames showed a possible or strong signal. Similar frames count once.</p>
+      ${signals ? '<button type="button" class="text-action" id="nextSignal">'+(signals===1?'View signal':'Next signal')+icon('right')+'</button>' : ''}
+    </div>
     <button class="text-action" id="still">Inspect current video frame ${icon('crop')}</button>`;
 }
 
@@ -121,11 +127,14 @@ export function renderReport(result: Result, selected:number, elapsed:number|nul
     details('Content Credentials',state,'<p>'+body+'</p>'+
       (result.credential.codes?.length ? '<code>'+result.credential.codes.map(escapeText).join('<br>')+'</code>':'')+
       '<button class="text-action" data-info="credentials">About signed records '+icon('right')+'</button>','signed',signed);
+  const scopeLabel = result.kind==='video' ? 'Sampled frames' : result.region ? 'Selected area' : 'Pixel check';
+  const evidence = signed ? 'Verified signature' : scopeLabel;
   const source = signed && result.credential.signer ? '<span class="source">'+escapeText(result.credential.signer)+'</span>' : '';
   return `<div class="outcome ${tone(d.kind)}">
-      <div class="row"><p>${elapsed===null ? "Recorded example" : media+" result · "+(elapsed/1000).toFixed(1)+"s"}</p><button class="text-action" data-reset>${icon('close')} Clear</button></div>
+      <div class="row"><p>${elapsed===null ? "Recorded example · Standard" : media+" result · "+(elapsed/1000).toFixed(1)+"s"}</p><button class="text-action" data-reset>${icon('close')} Clear</button></div>
       <h1 tabindex="-1" id="outcome">${escapeText(d.title)}</h1>
-      ${source}<p class="finding">${d.detail}</p>
+      <div class="basis">${icon(signed?'proof':result.kind==='video'?'film':'pixels')}<span>${evidence}</span>${source}</div>
+      <p class="finding">${d.detail}</p>
       ${elapsed===null ? '<button class="text-action fresh" id="rerun">'+icon('flip')+' Run on this device</button>' :
         (result.kind==='image' ? result.failed.length>0 : result.frames.some(frame=>frame.failed.length>0))
           ? '<button class="text-action fresh" id="rerun">'+icon('flip')+' Retry incomplete checks</button>' : ''}

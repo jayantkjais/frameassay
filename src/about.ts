@@ -8,10 +8,11 @@ const link = (url:string,label:string) => '<a href="'+url+'" target="_blank" rel
 const help = (name:string,label:string) => '<button data-info="'+name+'">'+label+' '+icon('right')+'</button>';
 const about: Record<string,[string,string]> = {
   method:['How it works',`
-    <p>Choose a file or try an example. You can inspect a result without creating an account. Select <strong>Signed history only</strong> for a smaller check without pixel models. An original usually contains more evidence than a screenshot.</p>
+    <p>Choose a file or try an example. You can inspect a result without creating an account. Select <strong>History only</strong> for a smaller check without pixel models. An original usually contains more evidence than a screenshot.</p>
     <h3>1. Read the signed history</h3>
     <p>Where available, a Content Credential can say who signed the file and whether they recorded AI creation, an AI edit or a camera capture.</p>
-    <h3>2. Compare the pictures</h3>
+    <h3>2. Check the pixels</h3>
+    <p><strong>Standard</strong> checks up to six video frames. <strong>Extended</strong> checks up to twelve, or adds a third model for photos. A third opinion can catch false alarms, but can also miss generated images.</p>
     <p>Two models examine the image and a temporary JPEG. You can see both scores, which part they saw, and whether their readings change. On a video, select a frame to inspect its readings.</p>
     <h3>3. Follow up on uncertainty</h3>
     <p>Look for a source file, inspect a different crop or run a third model on a photo. A detector cannot settle a dispute by itself.</p>
@@ -95,7 +96,7 @@ const about: Record<string,[string,string]> = {
     <p>Signed AI means a verified record declared AI generation or editing. We count signed AI and strong signals. The chart lets you include possible signals too.</p>
     <p>Inconclusive covers disagreement, sensitivity to processing and too little detail. A low signal cannot verify a camera capture.</p>
     <h3>What the sample can tell us</h3>
-    <p>These runs share the same 326 source files. Only the 250 still images were saved as JPEGs. Source labels can be wrong and the collections are small. The counts cannot predict the chance of AI use in a new file.</p>
+    <p>These results replay saved readings for 326 files. We reviewed those examples when revising the rules, so this is a development check. Only the 250 still images were saved as JPEGs. Source labels can be wrong and the collections are small. The counts cannot predict the chance of AI use in a new file.</p>
     <p>${link('./trials.txt','Compare all test runs')} · ${link('./evaluation.txt','Standard results by source')}</p>
     ${help('limits','Limits')}`]
 };

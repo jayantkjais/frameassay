@@ -237,5 +237,5 @@ export function previewExample(index:number) {
     button.setAttribute('aria-pressed',String(Number(button.dataset.example)===index));
   }
   showMedia('./examples/'+item.url,!!item.poster,item);
-  announce(item.label+' selected. Choose Example report to see the recorded result.');
+  announce(item.label+' selected. Choose View report to see the recorded result.');
 }

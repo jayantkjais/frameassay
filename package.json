@@ -1,6 +1,6 @@
 {
   "name": "frameassay",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Inspect signed Content Credentials and pixel signals in photos and video frames locally.",
   "type": "module",
   "private": true,

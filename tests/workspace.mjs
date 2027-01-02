@@ -40,3 +40,29 @@ await browserTest(async ({ browser, url }) => {
   await screen.close();
   console.log('Sample gallery and controls passed at 13 widths and two text sizes.');
 });
+
+await browserTest(async ({browser,url})=>{
+  const page=await browser.newPage({
+    viewport:{width:375,height:667},isMobile:true,hasTouch:true,reducedMotion:'reduce'
+  });
+  await page.goto(url);
+  await page.tap('#extended');
+  assert.match(await page.innerText('#modeHint'),/12 video frames/);
+  await page.locator('#extended').press('ArrowRight');
+  assert(await page.isChecked('#onlySigned'));
+  assert.match(await page.innerText('#modeHint'),/Skips pixel/);
+  await page.tap('#standard');
+  await page.goto(url+'?example=leopard');
+  await page.waitForSelector('#nextSignal');
+  const selected=()=>page.locator('[data-frame][aria-pressed=true]').getAttribute('data-frame');
+  const initial=await selected();
+  await page.tap('#nextSignal');
+  assert.notEqual(await selected(),initial);
+  assert(await page.locator('[data-hit][aria-pressed=true]').count());
+  const gap=await page.evaluate(()=>{
+    const box=selector=>document.querySelector(selector).getBoundingClientRect();
+    return box('#viewer').top-box('.outcome').bottom;
+  });
+  assert(Math.abs(gap)<2,'The phone viewer should follow the summary without a desktop sticky offset');
+  await page.close();
+});

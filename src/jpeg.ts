@@ -1,5 +1,6 @@
 import { dimensions } from './differences.ts';
 import { sha256 } from './files.ts';
+import { pixelDecision } from './policy.ts';
 import type { Still } from './types.ts';
 
 type Image = Pick<Still,'format'|'width'|'height'|'digest'>;
@@ -121,6 +122,24 @@ export async function simulateSave(input:Input,signal:AbortSignal):Promise<{file
     const file=new File([blob],'Simulated JPEG.jpg',{type:'image/jpeg'});
     return {file,simulation:{sourceSha256:input.result.digest,quality:75,width,height,resized}};
   } finally { canvas.width=canvas.height=0; }
+}
+
+// A skipped or failed check provides no evidence about the effect of a save.
+export function simulationFinding(a:Still,b:Still) {
+  const history=a.credential.status==='trusted' && b.credential.status==='missing'
+    ? 'Only A retains its signed history' : '';
+  const original=pixelDecision(a,a.mode);
+  const copy=pixelDecision(b,b.mode);
+  if (original.kind==='unknown' || copy.kind==='unknown') {
+    const reason=original.title===copy.title ? original.title+' for both photos.' : [
+      original.kind==='unknown' ? original.title+' for photo A.' : '',
+      copy.kind==='unknown' ? copy.title+' for photo B.' : ''
+    ].filter(Boolean).join(' ');
+    return history ? history+'. '+reason : reason;
+  }
+  if (history) return history;
+  if (original.kind==='mixed' && copy.kind==='mixed') return 'Both pixel checks were inconclusive';
+  return original.kind===copy.kind ? 'The pixel finding stayed the same' : 'The pixel finding changed';
 }
 
 export function simulationNote(s:Simulation) {

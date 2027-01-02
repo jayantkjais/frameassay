@@ -154,3 +154,24 @@ progress::-moz-progress-bar{background:var(--accent)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.button,.icon{border:1px solid ButtonText}button[aria-pressed=true]{outline:3px solid Highlight}}
+
+.basis,.frame-review { display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap }
+.basis { margin-top:16px;color:var(--tone);font-size:.91rem;font-weight:600 }
+.basis .ic { width:18px;height:18px }
+.basis .source { margin:0;overflow-wrap:anywhere }
+.basis .source::before { content:'·';margin-right:9px }
+.frame-review { justify-content:space-between }
+.frame-review p { flex:1 1 15rem;color:var(--muted) }
+.frame-review button { font-size:.9rem }
+.frames button[data-hit] small { font-weight:650 }
+@media(min-width:851px) {
+  .reviewing .analysis { padding:clamp(20px,2.2vw,32px);background:var(--sheet);border:1px solid var(--line);border-radius:14px }
+  .workbench.reviewing { gap:clamp(20px,3vw,42px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding-top:36px }
+  .analysis h1 { font-size:clamp(2rem,3vw,2.75rem) }
+}
+@media(max-width:850px) {
+  .analysis .outcome { padding-top:0 }
+  .analysis .finding { margin-top:10px }
+  .basis { margin-top:10px }
+  .actions .button { flex:1 1 auto;min-height:48px }
+}

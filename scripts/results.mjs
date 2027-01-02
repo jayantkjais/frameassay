@@ -18,7 +18,7 @@ const seconds = kind => {
 const countWords = stats => stats.map(t=>t.signed+t.high+t.possible);
 const [ai,fp,movie,fpMovie] = countWords(totals);
 const intro = 'In a test of 326 files, we flagged '+ai+' of 125 generated images and '+movie+' of 36 generated clips, counting possible signals. We also flagged '+fp+' of 125 reference photos and '+fpMovie+' of 40 recorded clips.';
-const note = 'This is a small, source-labeled test of standard mode. It cannot predict the accuracy on a new file. Reference labels may be imperfect. A low reading does not verify a camera capture.';
+const note = 'The rules were revised after reviewing these examples. These are replayed scores from a small test. It cannot predict the accuracy on a new file. Reference labels may be imperfect. A low reading does not verify a camera capture.';
 const falseAlarms = samples.filter(s=>s.label==='camera' && ['signed-ai','signed-edit','strong','possible'].includes(s.decision));
 if (external) {
   console.log(intro);
@@ -32,7 +32,8 @@ if (external) {
 assert.deepEqual(falseAlarms.map(f=>[f.name,f.decision]),[['div-46.png','possible'],['div-49.png','strong']]);
 assert(samples.every(r=>r.environment.platform==='darwin' && r.environment.arch==='arm64' && r.environment.browser===samples[0].environment.browser));
 const text = `FrameAssay · standard mode · policy ${ruleVersion}
-Sample run started December 31, 2026 UTC
+Rule 1.2 replay of measurements recorded December 31, 2026 UTC.
+The examples informed development. Timings describe the original run.
 
 ${intro}
 

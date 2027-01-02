@@ -1,7 +1,7 @@
 import { analyze } from './analyze.ts';
 import { dimensions, differences, describePreview } from './differences.ts';
 import type { PreviewCheck } from './differences.ts';
-import { checkExport, explainExport, exportDirections, simulateSave, simulationNote } from './jpeg.ts';
+import { checkExport, explainExport, exportDirections, simulateSave, simulationFinding, simulationNote } from './jpeg.ts';
 import type { ExportCheck, Simulation } from './jpeg.ts';
 import { comparisonData } from './pair.ts';
 import { printableComparison } from './paper.ts';
@@ -123,13 +123,9 @@ async function swipe(first:Photo,second:Photo,signal:AbortSignal):Promise<Previe
 function offerResave(pair:Pair,signal:AbortSignal) {
   const {a,b}=pair;
   if (b.simulation) {
-    const verified=a.result.credential.status==='trusted' && b.result.credential.status==='missing';
-    const original=pixelDecision(a.result,a.result.mode);
-    const copy=pixelDecision(b.result,b.result.mode);
-    const observation=verified?'Only A retains its signed history':
-      original.kind===copy.kind?'The pixel finding stayed the same':'The pixel finding changed';
+    const observation=simulationFinding(a.result,b.result);
     node('resave').hidden=false;
-    node('resaveNote').innerHTML='<strong>'+observation+'</strong>'+escapeText(simulationNote(b.simulation));
+    node('resaveNote').innerHTML='<strong>'+escapeText(observation)+'</strong>'+escapeText(simulationNote(b.simulation));
     node('tryResave').hidden=true;
     return;
   }
