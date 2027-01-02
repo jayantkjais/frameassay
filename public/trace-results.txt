@@ -1,0 +1,52 @@
+FrameAssay · research checks · 0.8.0
+A flag is a model estimate. It cannot confirm whether AI was used.
+Generated rows measure detection. Reference rows measure FALSE ALARMS.
+These are dataset labels. Reference does not mean verified camera capture.
+
+TEXTURE CHECK · separate lightweight model, no signature check
+2556 training files. 5109 fresh files. Unreadable inputs count as no flag.
+Original | JPEG quality 88 | 256 px short side, JPEG quality 82 | skipped
+Video transformations apply to sampled frames, not re-encoded clips.
+Generated images    | 661/1900 (34.8%) | 558/1900 (29.4%) | 100/1900 (5.3%) | 0
+  gpt               | 507/1500 (33.8%) | 512/1500 (34.1%) | 79/1500 (5.3%) | 0
+  mid               | 154/400 (38.5%) | 46/400 (11.5%) | 21/400 (5.3%) | 0
+Reference images    | 5/2600 (0.2%) | 20/2600 (0.8%) | 35/2600 (1.3%) | 11
+  coco              | 0/1500 (0.0%) | 9/1500 (0.6%) | 15/1500 (1.0%) | 0
+  pex               | 0/700 (0.0%) | 2/700 (0.3%) | 13/700 (1.9%) | 0
+  photo             | 5/400 (1.3%) | 9/400 (2.3%) | 7/400 (1.8%) | 11
+Generated videos    | 114/350 (32.6%) | – | 140/350 (40.0%) | 0
+  alpha             | 12/50 (24.0%) | – | 26/50 (52.0%) | 0
+  hunyuan           | 18/50 (36.0%) | – | 22/50 (44.0%) | 0
+  pika              | 10/50 (20.0%) | – | 10/50 (20.0%) | 0
+  ray               | 5/50 (10.0%) | – | 9/50 (18.0%) | 0
+  sora              | 31/50 (62.0%) | – | 23/50 (46.0%) | 0
+  veo               | 7/50 (14.0%) | – | 21/50 (42.0%) | 0
+  wan               | 31/50 (62.0%) | – | 29/50 (58.0%) | 0
+Reference videos    | 5/259 (1.9%) | – | 20/259 (7.7%) | 0
+  stock             | 5/259 (1.9%) | – | 20/259 (7.7%) | 0
+
+STANDARD · preselected subset of 465 files · Chrome decoding with native ONNX Runtime
+Standard includes tentative flags. The review hint uses the same readings.
+It does not change the decision. Counting both as detections would overstate certainty.
+Standard | Strong or signed | Additional review hints | Either | Inconclusive (mixed / unknown)
+Generated images    | 95/120 (79.2%) | 54/120 (45.0%) | 18 | 113/120 (94.2%) | 22 / 1
+  gpt               | 44/60 (73.3%) | 14/60 (23.3%) | 10 | 54/60 (90.0%) | 13 / 1
+  mid               | 51/60 (85.0%) | 40/60 (66.7%) | 8 | 59/60 (98.3%) | 9 / 0
+Reference images    | 1/180 (0.6%) | 0/180 (0.0%) | 5 | 6/180 (3.3%) | 42 / 7
+  coco              | 0/60 (0.0%) | 0/60 (0.0%) | 0 | 0/60 (0.0%) | 3 / 1
+  pex               | 0/60 (0.0%) | 0/60 (0.0%) | 5 | 5/60 (8.3%) | 17 / 1
+  photo             | 1/60 (1.7%) | 0/60 (0.0%) | 0 | 1/60 (1.7%) | 22 / 5
+Generated videos    | 61/84 (72.6%) | 33/84 (39.3%) | 7 | 68/84 (81.0%) | 20 / 2
+  alpha             | 11/12 (91.7%) | 5/12 (41.7%) | 1 | 12/12 (100.0%) | 1 / 0
+  hunyuan           | 7/12 (58.3%) | 4/12 (33.3%) | 0 | 7/12 (58.3%) | 5 / 0
+  pika              | 12/12 (100.0%) | 7/12 (58.3%) | 0 | 12/12 (100.0%) | 0 / 0
+  ray               | 8/12 (66.7%) | 3/12 (25.0%) | 1 | 9/12 (75.0%) | 3 / 0
+  sora              | 8/12 (66.7%) | 2/12 (16.7%) | 2 | 10/12 (83.3%) | 4 / 0
+  veo               | 9/12 (75.0%) | 7/12 (58.3%) | 1 | 10/12 (83.3%) | 3 / 0
+  wan               | 6/12 (50.0%) | 5/12 (41.7%) | 2 | 8/12 (66.7%) | 4 / 2
+Reference videos    | 1/81 (1.2%) | 0/81 (0.0%) | 2 | 3/81 (3.7%) | 36 / 5
+  stock             | 1/81 (1.2%) | 0/81 (0.0%) | 2 | 3/81 (3.7%) | 36 / 5
+
+WebAssembly cross-check on the same files · matching decisions 20/20 (100.0%), matching hint status 20/20 (100.0%).
+Small, related datasets and different encoders can bias results. No universal accuracy is established.
+Protocol and limitations: https://github.com/jayantkjais/frameassay/tree/main/evaluation/check-08

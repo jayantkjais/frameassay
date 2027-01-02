@@ -347,3 +347,6 @@ nav .navtext:hover,.foot-links :is(a,button):hover { color:var(--signal) }
   .mode-options span, .wordmark g, .thumb img { transition:none }
   .wordmark:hover g, .thumb:hover img { transform:none }
 }
+
+.trace-link {font-size:.9rem;color:var(--muted);text-align:center}
+.trace-link a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}

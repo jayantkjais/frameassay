@@ -17,12 +17,12 @@ async function filesIn(dir) {
 }
 
 export async function manifest() {
-  const files=['package.json','package-lock.json','models.lock.json','scripts/build.mjs','scripts/manifest.mjs',
+  const files=['package.json','package-lock.json','models.lock.json','scripts/build.mjs','experiments/trace/features.mjs','experiments/trace/score.mjs','experiments/trace/compact.json','experiments/trace/combined.json','scripts/manifest.mjs',
     ...await filesIn('src'),...await filesIn('public')].sort();
   const source={};
   for(const name of files) source[name]=hash(await readFile(name));
   const output={};
-  for(const name of ['dist/app.js','dist/inspect.js','dist/signed-worker.js',
+  for(const name of ['dist/compact.js','dist/app.js','dist/inspect.js','dist/signed-worker.js',
     'dist/runtime/c2pa.wasm','dist/runtime/ort-wasm-simd-threaded.wasm','dist/runtime/ort-wasm-simd-threaded.mjs',
     'dist/runtime/ort.wasm.min.mjs']) output[name]=createHash('sha256').update(await readFile(name)).digest('hex');
   await writeFile('dist/.build-manifest.json',JSON.stringify({source,output},null,2)+'\n');

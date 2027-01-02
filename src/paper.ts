@@ -81,7 +81,7 @@ export function printable(result:Result, origin?:Origin, recorded=false, simulat
 <header><b>FrameAssay</b><span>${label} · ${result.width} × ${result.height} px</span></header>
 <main>${simulation?'<p><strong>Simulated JPEG.</strong> '+esc(simulationNote(simulation))+'</p><code>Source SHA-256 · '+esc(simulation.sourceSha256)+'</code>':''}${recorded ? '<p><strong>Recorded example.</strong> These measurements come from the bundled walkthrough.</p>' : ''}<h1>${esc(decision.title)}</h1><p>${esc(decision.detail)}</p>
 ${comparisonNote(result)}
-<p><strong>This finding cannot establish authenticity.</strong> Check the original source before acting on it.</p>
+<p><strong>Model estimates can be wrong. This finding cannot establish authenticity.</strong> Check the original source before acting on it.</p>
 <h2>File record</h2><p>${source}</p><code>SHA-256 · ${esc(result.digest)}</code>
 <h2>How to read the scores</h2><p>Each model checks the pixels and a recompressed JPEG copy. Higher scores on the 0–100 scale indicate a stronger model response. They do not give the probability that a person used AI.</p>
 ${samples}</main>

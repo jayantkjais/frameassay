@@ -1,3 +1,5 @@
+import { additionalSignal } from '../experiments/trace/score.mjs';
+import readouts from '../experiments/trace/combined.json';
 import { standardComparison } from './crosscheck.ts';
 import type { Simulation } from './jpeg.ts';
 import models from '../models.lock.json';
@@ -146,6 +148,10 @@ export function renderReport(result: Result, selected:number, elapsed:number|nul
       <h1 tabindex="-1" id="outcome">${escapeText(d.title)}</h1>
       <div class="basis">${icon(signed?'proof':result.kind==='video'?'film':'pixels')}<span>${evidence}</span>${source}</div>
       <p class="finding">${d.detail}</p>
+      ${signed ? '' : '<p class="finding">Model estimates can be wrong. A flag cannot prove AI use, and a low score cannot verify authenticity.</p>'}
+      ${elapsed !== null && additionalSignal(result,d.kind,readouts[result.kind])
+        ? details('Experimental second opinion','Review suggested',
+          '<p>A research model found a pattern across the same readings. This is not independent evidence. It also flagged real photos in testing. Check the original source before drawing conclusions.</p><a href="./trace-results.txt">Review the test results</a>','review',false) : ''}
       ${comparisonNote(result)}
       ${elapsed===null ? '<button class="text-action fresh" id="rerun">'+icon('flip')+' Run on this device</button>' :
         (result.kind==='image' ? result.failed.length>0 : result.frames.some(frame=>frame.failed.length>0))
@@ -189,7 +195,7 @@ export function exportData(result:Result, elapsed:number|null, origin?:Origin, s
     modelVersions:models.filter(m=>modelIDs(evidenceMode).includes(m.id as Measurement['id'])),
     trustLists:trust, remoteLookups:false,
     method:{
-      scores:'0–1 model outputs. Not probabilities of authorship. Windows are relative to the inspected image or region.',
+      scores:'Model estimates can be wrong. 0–1 model outputs. Not probabilities of authorship. Windows are relative to the inspected image or region.',
       comparison:'Browser JPEG at quality 0.75. Long edge capped at 2048 px.',
       video:kind==='video'?'Time intervals, up to three probes each. Frames capped at 1280 px. No audio or motion classification.':undefined,
       limitations:'Cannot establish authenticity, identify arbitrary generators or exclude small edits. The report itself is unsigned.'

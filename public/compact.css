@@ -1,0 +1,12 @@
+main {width:min(100% - 32px, 34rem);margin:clamp(20px,6vh,72px) auto;color:var(--ink)}
+main a {text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+main .brand {display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+section {margin:24px 0;padding:clamp(18px,5vw,32px);background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius)}
+main h1 {font-size:clamp(1.8rem,7vw,2.65rem);line-height:1.1;letter-spacing:-.035em;margin:8px 0 14px}
+main h2 {font-size:1.18rem;letter-spacing:-.02em}
+main p {margin:10px 0 0;line-height:1.55}
+.label,.limits {color:var(--muted);font-size:.875rem}
+.label {margin:0;font:500 .82rem var(--mono);color:var(--accent)}
+main .actions {display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+main .actions button {min-height:46px;flex:auto}
+#message:not(:empty) {margin-block:16px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--washed)}

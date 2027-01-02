@@ -2,7 +2,7 @@
 
 Check a photo or video for signs of AI generation in your browser. FrameAssay reads signed **Content Credentials (C2PA)**, compares pixel patterns before and after compression, and lets you jump to individual video frames. Your files stay on your device.
 
-[**Open FrameAssay**](https://jayantkjais.github.io/frameassay/) · [Try a signed photo](https://jayantkjais.github.io/frameassay/?example=eagle) · [Inspect a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download offline ZIP](https://github.com/jayantkjais/frameassay/releases/download/v0.7.0/frameassay-0.7.0.zip) · [Test results](#how-well-did-it-work)
+[**Open FrameAssay**](https://jayantkjais.github.io/frameassay/) · [Try a signed photo](https://jayantkjais.github.io/frameassay/?example=eagle) · [Inspect a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download offline ZIP](https://github.com/jayantkjais/frameassay/releases/download/v0.8.0/frameassay-0.8.0.zip) · [Test results](#how-well-did-it-work)
 
 <a href="https://jayantkjais.github.io/frameassay/">
   <picture>
@@ -67,7 +67,17 @@ Use a current browser with WebAssembly, workers and canvas support. Still JPEG, 
 
 ## How well did it work?
 
-On a separate test of **200 GPT Image 2 images**, Standard flagged **161 (80.5%)**. The previous release flagged **135 (67.5%)** on the same files. The new checks found more patterns to investigate. **All 26 additional flags were possible signals.** The number of strong signals stayed at 63. Of the 39 remaining images, 34 were inconclusive and five showed low signals.
+**Model estimates can be wrong.** FrameAssay cannot confirm AI use from pixels or prove that a file is authentic.
+
+In a new 465-file test, Standard flagged **95 of 120 generated images** and **61 of 84 generated clips**, including tentative signals. It also flagged one of 180 reference photos and one of 81 reference clips. A second model now suggests reviewing some inconclusive results. It found 18 more generated pictures and seven more generated clips, alongside five reference pictures and two reference clips. These suggestions leave the verdict unchanged.
+
+[Try the experimental texture check](https://jayantkjais.github.io/frameassay/compact.html) if the full models use too much memory. Its two classifiers fit into 51 KB. On 5,109 files including the subset above, it caught only **34.8% of generated images** and **32.6% of generated clips**. Use Standard when possible.
+
+[Results by generator and compression](public/trace-results.txt) · [Sampling, training and memory measurements](evaluation/check-08/)
+
+### Earlier tests of the Standard rule
+
+On a separate test of **200 GPT Image 2 images**, Standard flagged **161 (80.5%)**. Version 0.6.0 flagged **135 (67.5%)** on the same files. The new checks found more patterns to investigate. **All 26 additional flags were possible signals.** The number of strong signals stayed at 63. Of the 39 remaining images, 34 were inconclusive and five showed low signals.
 
 | Test | 0.6.0 flagged | 0.7.0 flagged | Strong or signed in 0.7.0 |
 | --- | ---: | ---: | ---: |
@@ -94,10 +104,10 @@ Standard now releases one model before loading the next. In two Chrome runs at a
 
 ## Run offline
 
-[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.7.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.7.0/frameassay-0.7.0.zip.sha256)
+[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.8.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.8.0/frameassay-0.8.0.zip.sha256)
 
 
-[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.7.0.zip` for this release. GitHub’s automatic source archives omit the models.
+[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.8.0.zip` for this release. GitHub’s automatic source archives omit the models.
 
 The launchers require Python 3.9 or later. You can also start it in the extracted directory on Linux, Windows or macOS.
 
