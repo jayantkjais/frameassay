@@ -1,8 +1,10 @@
 # <a href="https://jayantkjais.github.io/frameassay/"><img src="public/mark.svg" width="35" align="absmiddle" alt=""></a> FrameAssay
 
-Check a photo or video for signs of AI generation in your browser. FrameAssay reads signed **Content Credentials (C2PA)**, compares pixel patterns before and after compression, and lets you jump to individual video frames. Your files stay on your device.
+FrameAssay is a browser-based **AI image and video detector**. Read what a file says about its origin, inspect the pixels and check a signature without uploading your media. A model can miss AI or flag a real photo.
 
-[**Open FrameAssay**](https://jayantkjais.github.io/frameassay/) · [Try a signed photo](https://jayantkjais.github.io/frameassay/?example=eagle) · [Inspect a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download offline ZIP](https://github.com/jayantkjais/frameassay/releases/download/v0.8.0/frameassay-0.8.0.zip) · [Test results](#how-well-did-it-work)
+[![Open FrameAssay](docs/open.svg)](https://jayantkjais.github.io/frameassay/) [![Inspect a video](docs/example.svg)](https://jayantkjais.github.io/frameassay/?example=leopard) [![Offline ZIP](docs/offline.svg)](https://github.com/jayantkjais/frameassay/releases/latest)
+
+[Detection rates and false alarms](#how-well-did-it-work) · [How it works](docs/method.md) · [Reproduce the tests](evaluation/check-09/)
 
 <a href="https://jayantkjais.github.io/frameassay/">
   <picture>
@@ -12,6 +14,16 @@ Check a photo or video for signs of AI generation in your browser. FrameAssay re
 </a>
 
 **Start with a sample.** Select a thumbnail or use the left and right arrow keys. In a photo, turn on the magnifier and drag it or move it with the arrow keys. Choose **View report** to see recorded results without downloading the models. Choose **Run on this device** to repeat the check yourself.
+
+## What if the file and the model disagree?
+
+**Quick** reads metadata first, then checks three regions in a photo or four pairs of video frames. Both classifiers ship with the page. Choosing a file triggers no separate model download.
+
+An AI generation tag stays visible even when the pixels look ordinary. It is editable. Select **Verify signature** to check whether a trusted issuer backs the claim. A signed edit and a signed generation are different findings. Missing metadata tells you very little about an image that has been shared or resaved.
+
+[![An eagle image with a generation tag, three sampled areas and a separate option to verify the signature](docs/quick-report.jpg)](https://jayantkjais.github.io/frameassay/?example=eagle)
+
+FrameAssay does not read proprietary SynthID watermarks. See the verification guidance from [Google](https://support.google.com/gemini/answer/16722517?hl=en) and [OpenAI](https://help.openai.com/en/articles/8912793-c2pa-in-chatgpt-images).
 
 ## Try the same picture twice
 
@@ -44,22 +56,23 @@ These previews use a 390-pixel mobile viewport in Chrome with touch and dark mod
 
 ## Check your own file
 
-Choose a check before you select, paste or drop your file. On a mobile connection, check the first download size. These are the tools downloaded to your device.
+Choose, paste or drop a file to start Quick. Open **Check method** before selecting a file to change modes. The table shows additional downloads after the page loads.
 
 | Mode | When to use it | First web download |
 | --- | --- | --- |
-| Standard | Start here. Two models check a photo or up to six video frames, alongside signed history. | About 116 MB |
+| Quick | Default. Read source tags and look for unusual texture or movement. Save a text summary. | None |
+| Standard | Two models check a photo or up to six video frames, alongside signed history. | About 116 MB |
 | Lite | Read signed history first. If a trusted record declares AI use, skip the pixel model. Otherwise check three photo regions or up to six frames. | Up to 69 MB |
 | Extended | Cross-check a photo with a third model or sample up to twelve video frames. More checks can still miss AI. | About 297 MB for photos or 116 MB for video |
 | History only | Read a signed record without loading the pixel models. Missing records leave the origin open. WebM needs a frame check. | About 10 MB |
 
-Select a model name to see which part of a picture it examined. A short video edit can fall between samples. The app does not analyze voices, identify people or evaluate motion.
+In Standard or Extended, select a model name to see which part of a picture it examined. A short video edit can fall between samples. The app does not analyze voices, identify people or reconstruct the entire sequence.
 
-**Save report** prepares a printable HTML file or JSON data without the source media or its filename. A file fingerprint can still identify a matching copy.
+For a full inspection, **Save report** prepares a printable HTML file or JSON data without the source media or its filename. A file fingerprint can still identify a matching copy.
 
 Built-in examples start with **recorded results**. Choose **Run on this device** to repeat the check from the original bytes. Every file you select, drop or paste goes through a fresh check.
 
-Use a current browser with WebAssembly, workers and canvas support. Still JPEG, PNG and WebP files can be up to 20 MiB and 32 megapixels. MP4, MOV and WebM clips can be up to 150 MiB, 10 minutes and 16 megapixels per frame. Codec support varies by browser. The signature reader skips WebM.
+Use a current browser with WebAssembly, workers and canvas support. Quick accepts photos up to 13 MP and video up to 1080p. In Standard, still JPEG, PNG and WebP files can be up to 20 MiB and 32 megapixels. MP4, MOV and WebM clips can be up to 150 MiB, 10 minutes and 16 megapixels per frame. Codec support varies by browser. The signature reader skips WebM.
 
 ## Does this report belong to this file?
 
@@ -69,7 +82,21 @@ Use a current browser with WebAssembly, workers and canvas support. Still JPEG, 
 
 **Model estimates can be wrong.** FrameAssay cannot confirm AI use from pixels or prove that a file is authentic.
 
-In a new 465-file test, Standard flagged **95 of 120 generated images** and **61 of 84 generated clips**, including tentative signals. It also flagged one of 180 reference photos and one of 81 reference clips. A second model now suggests reviewing some inconclusive results. It found 18 more generated pictures and seven more generated clips, alongside five reference pictures and two reference clips. These suggestions leave the verdict unchanged.
+### Quick on 1,350 new files
+
+| Media | Previous lightweight detector | Quick | False alarms with Quick |
+| --- | ---: | ---: | ---: |
+| Generated images | 199/580 (34.3%) | **347/580 (59.8%)** | 5/580 reference photos |
+| GPT Image 2 subset | 134/400 (33.5%) | **204/400 (51.0%)** | — |
+| Generated videos | 49/140 (35.0%) | **78/140 (55.7%)** | 2/50 reference videos |
+
+The previous detector flagged one reference photo and no reference videos. Quick caught more generated files at the cost of more false alarms. After resizing and JPEG compression it caught just 83 of 580 generated images. A weak signal counts as a miss. Neither detector received credit for metadata.
+
+[Results by generator](public/quick-results.txt) · [Training, sampling and caveats](evaluation/check-09/)
+
+### Standard and experimental texture checks in 0.8
+
+These tests use different files. In a 465-file test, Standard flagged **95 of 120 generated images** and **61 of 84 generated clips**, including tentative signals. It also flagged one of 180 reference photos and one of 81 reference clips. A second model now suggests reviewing some inconclusive results. It found 18 more generated pictures and seven more generated clips, alongside five reference pictures and two reference clips. These suggestions leave the verdict unchanged.
 
 [Try the experimental texture check](https://jayantkjais.github.io/frameassay/compact.html) if the full models use too much memory. Its two classifiers fit into 51 KB. On 5,109 files including the subset above, it caught only **34.8% of generated images** and **32.6% of generated clips**. Use Standard when possible.
 
@@ -98,16 +125,18 @@ In the [original six-photo check](docs/method.md#twelve-file-follow-up-on-rule-1
 
 ### Can I run it on a phone?
 
-Choose **Lite** on a limited connection. For a trusted signed declaration of AI generation or editing, it skips the pixel model. **History only** skips all pixel checks, even when the file has no record.
+Start with **Quick**. In ten desktop Chrome tests with a phone-sized viewport, checks took 77–873 ms after page load. The highest sampled renderer memory was 265 MB. [These measurements](evaluation/check-09/renderer.jsonl) do not establish a memory limit on a real phone.
+
+For a signature check first, choose **Lite**. For a trusted signed declaration of AI generation or editing, it skips the pixel model. **History only** skips all pixel checks, even when the file has no record.
 
 Standard now releases one model before loading the next. In two Chrome runs at a 375 × 667 touch viewport, the study photo peaked at 685 and 696 MiB, down from 866 and 759 MiB. The leopard clip peaked at 655 and 695 MiB, down from 747 and 757 MiB. These are desktop renderer measurements. Real phones, files and browser limits vary. [See the memory tests](docs/method.md#memory-on-a-small-screen).
 
 ## Run offline
 
-[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.8.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.8.0/frameassay-0.8.0.zip.sha256)
+[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.9.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.9.0/frameassay-0.9.0.zip.sha256)
 
 
-[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.8.0.zip` for this release. GitHub’s automatic source archives omit the models.
+[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.9.0.zip` for this release. GitHub’s automatic source archives omit the models.
 
 The launchers require Python 3.9 or later. You can also start it in the extracted directory on Linux, Windows or macOS.
 

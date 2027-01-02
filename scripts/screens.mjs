@@ -42,6 +42,13 @@ await browserTest(async ({url,browser})=>{
     const homeHeight=await p.locator('#workbench').evaluate(el=>Math.ceil(el.getBoundingClientRect().bottom));
     await p.setViewportSize({width,height:homeHeight+(phone ? 0 : 50)});
     await shoot(p,phone?'phone-preview':'web-preview');
+    if (!phone) {
+      await p.setInputFiles('#choose','public/examples/eagle.png');
+      await p.waitForSelector('#saveQuick');
+      const bottom=await p.locator('#workbench').evaluate(el=>Math.ceil(el.getBoundingClientRect().bottom));
+      await p.setViewportSize({width,height:bottom+20});
+      await shoot(p,'quick-report');
+    }
     await p.setViewportSize({width,height:phone?856:932});
     await p.goto(base+'?example=leopard');
     await p.waitForSelector('#outcome');

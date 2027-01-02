@@ -7,7 +7,7 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-STATIC = """compact.html compact.css trace-results.txt field.json field.txt validation.txt validation.json index.html inspection.css style.css guide.css workspace.css mark.svg
+STATIC = """compact.html compact.css quick-results.txt trace-results.txt field.json field.txt validation.txt validation.json index.html inspection.css style.css guide.css workspace.css mark.svg
 plex-sans.woff2 plex-mono.woff2 plex-sans-OFL.txt plex-mono-OFL.txt preview.jpg examples/eagle-copy.jpg
 examples/astronaut.png.thumb.jpg examples/eagle.png.thumb.jpg examples/fox.jpg.thumb.jpg
 examples/leopard.mp4.thumb.jpg examples/study.png.thumb.jpg examples/reports.json
@@ -38,7 +38,9 @@ def members():
     dist = ROOT / 'dist'
     build = json.loads((dist / '.build-manifest.json').read_bytes())
     sources = {'package.json', 'package-lock.json', 'models.lock.json',
-               'scripts/build.mjs','experiments/trace/features.mjs','experiments/trace/score.mjs','experiments/trace/compact.json','experiments/trace/combined.json', 'scripts/manifest.mjs'}
+               'scripts/build.mjs','experiments/hybrid/photo.json','experiments/hybrid/video.json',
+    'experiments/hybrid/infer.mjs','experiments/hybrid/video.mjs','experiments/hybrid/motion.mjs',
+    'experiments/trace/features.mjs','experiments/trace/score.mjs','experiments/trace/compact.json','experiments/trace/combined.json', 'scripts/manifest.mjs'}
     for directory in ('src', 'public'):
         sources.update(p.relative_to(ROOT).as_posix() for p in (ROOT / directory).rglob('*')
                        if p.is_file() and not p.name.startswith('.'))

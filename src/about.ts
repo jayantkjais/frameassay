@@ -8,15 +8,18 @@ const link = (url:string,label:string) => '<a href="'+url+'" target="_blank" rel
 const help = (name:string,label:string) => '<button data-info="'+name+'">'+label+' '+icon('right')+'</button>';
 const about: Record<string,[string,string]> = {
   method:['How it works',`
-    <p>Choose a file or try an example. You can inspect a result without creating an account. Select <strong>History only</strong> for a smaller check without pixel models. An original usually contains more evidence than a screenshot.</p>
-    <h3>1. Read the signed history</h3>
-    <p>Where available, a Content Credential can say who signed the file and whether they recorded AI creation, an AI edit or a camera capture.</p>
-    <h3>2. Check the pixels</h3>
-    <p><strong>Lite</strong> uses one model to save memory. If a trusted signature confirms AI creation or editing, Lite stops before downloading a pixel model. Otherwise it checks three parts of a photo or up to six video frames. It can flag a pattern for review, but cannot give a strong pixel verdict.</p>
-    <p><strong>Standard</strong> checks up to six video frames with two models. <strong>Extended</strong> checks up to twelve, or adds a third model for photos. A third opinion can catch false alarms, but can also miss generated images.</p>
-    <p>Each model examines the image and a temporary JPEG. You can see both scores, which part they saw, and whether their readings change. On a video, select a frame to inspect its readings.</p>
-    <h3>3. Follow up on uncertainty</h3>
-    <p>Look for a source file, inspect a different crop or run a third model on a photo. A detector cannot settle a dispute by itself.</p>
+    <p>Start with the original file. Screenshots and social apps often strip metadata and alter the pixels. Quick runs on your device without a separate model download.</p>
+    <h3>1. What does the file say?</h3>
+    <p>Quick checks supported metadata for a creation tool or an explicit declaration of AI generation or editing. These tags are editable. A missing tag does not mean a camera took the picture.</p>
+    <h3>2. What do the pixels show?</h3>
+    <p>Three patches reveal fine texture and color patterns. For clips, four pairs of nearby frames also reveal how detail changes with movement. These are estimates. Quick can miss AI and flag real media.</p>
+    <h3>3. What if they disagree?</h3>
+    <p>An explicit source declaration stays visible even when the model finds no signal. A tool name alone cannot prove generation. Choose <strong>Verify signature</strong> to check a Content Credential. A verified creation statement takes priority over the model. An editing statement only describes an edit.</p>
+    <h3>4. Are invisible watermarks checked?</h3>
+    <p>No. FrameAssay cannot read SynthID. For Google AI media, see the ${link('https://support.google.com/gemini/answer/16722517?hl=en','official Gemini verification instructions')}. That service is separate. FrameAssay never sends it your file.</p>
+    <h3>5. When should I use another check?</h3>
+    <p>History only skips pixel analysis. Signature verification can load about 10 MB. Lite, Standard and Extended use larger models and can download about 69, 116 and 297 MB respectively on first use. Standard samples up to six frames, Extended up to twelve. For a fully offline workflow, open the portable package.</p>
+    <p>Quick supports JPG, PNG and WebP up to 13 MP and 20 MiB, and playable MP4, MOV and WebM up to 1080p, 10 minutes and 150 MiB. Use at least 144 pixels per side. WebM receives a visual check only.</p>
     ${help('pixels','Pixel checks')}${help('credentials','Signatures')}${help('frames','Video sampling')}
     <h3>Received a JSON report?</h3>
     <p>You can check whether a saved report refers to your copy of a file. In the main window, choose Match a report or drop the JSON and media together.</p>`],
@@ -45,11 +48,11 @@ const about: Record<string,[string,string]> = {
     <h3>What could be missed?</h3>
     <p>Short edits may fall between samples. A sequence of genuine photos can still have artificial motion or narration. These checks cannot authenticate a speaker or detect every face swap.</p>`],
   privacy:['Files stay on this device',`
-    <p>Your browser decodes and checks the file. The two standard models and optional third model load from this copy of FrameAssay. No media is uploaded to an analysis service.</p>
+    <p>Your browser decodes and checks the file. Quick uses small classifiers included in the page. The two standard models and optional third model load from this copy of FrameAssay. No media is uploaded to an analysis service.</p>
     <h3>What is saved?</h3>
     <p>The app remembers your theme. The web version can also keep verified model files for faster repeat checks. A first full check needs up to 116 MB of downloads. The optional third model adds 181 MB. Your media and results are never added to this cache.</p>
     <div id="storage" hidden><button class="text-action" id="clearModels">Remove cached models</button><p id="cacheStatus" role="status"></p></div>
-    <p>A downloaded report contains technical readings, a file fingerprint and any verified issuer. It omits the original filename, pictures, audio and GPS location. Share it carefully. A fingerprint can identify a matching file.</p>
+    <p>A Quick summary contains the evidence labels and limits. A full report contains technical readings, a file fingerprint and any verified issuer. It omits the original filename, pictures, audio and GPS location. Share it carefully. A fingerprint can identify a matching file.</p>
     <h3>Outside links</h3>
     <p>Opening another provider is optional. Your selection is never attached to that link.</p>`],
   providers:['Provider verification',`
@@ -85,6 +88,10 @@ const about: Record<string,[string,string]> = {
     <button class="save-choice" data-pair-save="json"><span><strong>JSON data</strong>Get both sets of scores and the exact comparison measurement.</span>${icon('down')}</button>
     <p>The report leaves out images and filenames. Anyone who has a copy of a file can match its fingerprint. The report itself is unsigned.</p>`],
   results:['Test results',`
+    <h3>Quick · 1,350 files</h3>
+    <p>Quick flagged 347 of 580 generated photos and 78 of 140 generated videos. It also flagged 5 of 580 reference photos and 2 of 50 reference clips. Weak signals are excluded. Reference clips are a small sample.</p>
+    <p><a href="./quick-results.txt">See results by generator, including resized copies</a></p>
+    <h3>Earlier tests of larger models</h3>
     <label class="run-choice">Test
       <select id="breakdownMethod">
         <option value="fresh">Standard · 1,195 files</option>

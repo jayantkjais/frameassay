@@ -119,6 +119,7 @@ await browserTest(async({browser,url})=>{
   assert.equal(await p.innerText('#caseRecord'),'No record found');
   await p.locator('#exampleCompare button').first().click();
   assert.equal(await p.innerText('#caseRecord'),'Google LLC');
+  if(!await p.locator('#methods').evaluate(m=>m.open)) await p.click('#methods summary');
   await p.check('#onlySigned');
   await onlyFile.setInputFiles(eagle);
   await result('Signed as AI-generated');

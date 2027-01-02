@@ -17,7 +17,9 @@ async function filesIn(dir) {
 }
 
 export async function manifest() {
-  const files=['package.json','package-lock.json','models.lock.json','scripts/build.mjs','experiments/trace/features.mjs','experiments/trace/score.mjs','experiments/trace/compact.json','experiments/trace/combined.json','scripts/manifest.mjs',
+  const files=['package.json','package-lock.json','models.lock.json','scripts/build.mjs','experiments/hybrid/photo.json','experiments/hybrid/video.json',
+    'experiments/hybrid/infer.mjs','experiments/hybrid/video.mjs','experiments/hybrid/motion.mjs',
+    'experiments/trace/features.mjs','experiments/trace/score.mjs','experiments/trace/compact.json','experiments/trace/combined.json','scripts/manifest.mjs',
     ...await filesIn('src'),...await filesIn('public')].sort();
   const source={};
   for(const name of files) source[name]=hash(await readFile(name));

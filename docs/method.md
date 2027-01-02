@@ -2,6 +2,14 @@
 
 A screenshot of a generated picture can have no embedded history. An original with a valid signature can still look ordinary to a detector. FrameAssay keeps these two kinds of evidence separate so that readers can inspect both.
 
+## Quick, the default check
+
+The [metadata reader](../src/metadata.ts) looks for explicit source declarations and recognized tool names before visual analysis. Coverage varies by format. A tool name alone does not establish generation. WebM gets visual analysis only. FrameAssay does not check SynthID.
+
+The [decision rules](../src/evidence.ts) preserve an explicit generation tag if pixels are inconclusive. Untrusted tags stay labeled as editable. Verification is optional. A trusted declaration takes priority, with separate results for editing, generation and conflicting evidence. A camera signature describes a capture step and cannot rule out every change.
+
+The [Quick evaluation](../evaluation/check-09/) covers the two small classifiers built into the page. The larger models below are optional.
+
 ## Signed origin
 
 The [reader](../src/cred.ts) uses Content Credentials (C2PA) to validate an embedded record against pinned [issuer and timestamp lists](../public/trust.json). Remote manifest downloads and live revocation requests are disabled. Trust can change after this snapshot. WebM credentials are skipped.

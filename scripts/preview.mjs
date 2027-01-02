@@ -18,7 +18,7 @@ await browserTest(async ({ browser, url }) => {
     const heading = document.createElement('h1');
     heading.textContent = 'Check photos and videos for signs of AI.';
     const line = document.createElement('p');
-    line.textContent = 'Read signed history and inspect individual frames. Your file stays on your device.';
+    line.textContent = 'Check metadata, texture and motion on your device. No separate model download in Quick.';
     copy.append(heading, line);
     const frame = document.createElement('div');
     frame.className = 'photo';

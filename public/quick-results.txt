@@ -1,0 +1,27 @@
+FrameAssay 0.9.0 · Quick check
+Flags are model estimates. They do not establish whether AI was used.
+Generated = detection rate. Reference = false alarm rate. Every file counts, including skips.
+Review suggestions are separate. Old = experimental texture model in 0.8.0, not Standard.
+Photo copies are browser JPEG 88 or resized to a 256 px short edge then JPEG 82.
+
+Dataset | Old | Quick visual flag | Review only | Skipped | JPEG 88 | Resized
+Generated photos   | 199/580 (34.3%) | 347/580 (59.8%) | 82 | 0 | 236/580 (40.7%) | 83/580 (14.3%)
+  gpt              | 134/400 (33.5%) | 204/400 (51.0%) | 60 | 0 | 204/400 (51.0%) | 61/400 (15.3%)
+  mid              | 65/180 (36.1%) | 143/180 (79.4%) | 22 | 0 | 32/180 (17.8%) | 22/180 (12.2%)
+Reference photos   | 1/580 (0.2%) | 5/580 (0.9%) | 1 | 12 | 13/580 (2.2%) | 12/580 (2.1%)
+  coco             | 0/400 (0.0%) | 0/400 (0.0%) | 0 | 0 | 7/400 (1.8%) | 7/400 (1.8%)
+  photo            | 1/180 (0.6%) | 5/180 (2.8%) | 1 | 12 | 6/180 (3.3%) | 5/180 (2.8%)
+Generated videos   | 49/140 (35.0%) | 78/140 (55.7%) | 24 | 0 | – | –
+  alpha            | 5/20 (25.0%) | 14/20 (70.0%) | 1 | 0 | – | –
+  hunyuan          | 7/20 (35.0%) | 12/20 (60.0%) | 5 | 0 | – | –
+  pika             | 8/20 (40.0%) | 13/20 (65.0%) | 3 | 0 | – | –
+  ray              | 3/20 (15.0%) | 3/20 (15.0%) | 3 | 0 | – | –
+  sora             | 8/20 (40.0%) | 12/20 (60.0%) | 5 | 0 | – | –
+  veo              | 3/20 (15.0%) | 6/20 (30.0%) | 5 | 0 | – | –
+  wan              | 15/20 (75.0%) | 18/20 (90.0%) | 2 | 0 | – | –
+Reference videos   | 0/50 (0.0%) | 2/50 (4.0%) | 3 | 0 | – | –
+  stock            | 0/50 (0.0%) | 2/50 (4.0%) | 3 | 0 | – | –
+
+Recognized source declarations: 0. Credential containers: 40.
+A container alone is not a trusted record. No signature is used to label these measurements.
+Protocol and limitations: https://github.com/jayantkjais/frameassay/tree/main/evaluation/check-09

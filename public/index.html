@@ -11,14 +11,14 @@
   <meta property="og:title" content="FrameAssay · AI image and video detector">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jayantkjais.github.io/frameassay/">
-  <meta property="og:description" content="Inspect photos and video frames for signs of AI. Compare signed history with pixel evidence, privately in your browser.">
+  <meta property="og:description" content="Check photos and videos for signs of AI generation. Read metadata, compare pixel patterns and verify Content Credentials locally. Quick needs no separate model download.">
   <meta property="og:image" content="https://jayantkjais.github.io/frameassay/preview.jpg">
   <meta property="og:image:alt" content="FrameAssay inspecting the details in a red fox photograph.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <title>FrameAssay · AI image and video detector</title>
-  <meta name="description" content="Inspect AI signals in photos and videos on your own device. Compare pixel models, check Content Credentials and explore sampled video frames.">
+  <title>AI image and video detector · Check metadata and pixels | FrameAssay</title>
+  <meta name="description" content="Check photos and videos for signs of AI generation. Read metadata, compare pixel patterns and verify Content Credentials locally. Quick needs no separate model download.">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" href="./plex-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./plex-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="./workspace.css">
   <script src="./app.js" type="module"></script>
 </head>
-<body>
+<body itemscope itemtype="https://schema.org/WebApplication">
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.3 14.4A8.9 8.9 0 0 1 9.6 3.7 8.7 8.7 0 1 0 20.3 14.4Z"/></symbol>
@@ -67,7 +67,7 @@
     <path transform="rotate(300 24 24)" d="M19.7 15.6h21.95A22 22 0 0 0 27.4 2.26Z"/>
   </g>
   <circle cx="24" cy="24" r="5.7" fill="var(--signal)"/>
-</svg><span>FrameAssay</span>
+</svg><span itemprop="name">FrameAssay</span>
     </a>
     <nav aria-label="About FrameAssay">
       <button class="navtext" data-info="method">How it works</button>
@@ -83,18 +83,23 @@
     <div id="error" role="alert" tabindex="-1" hidden></div>
     <section class="workbench" id="workbench" aria-label="Media inspection">
       <div class="introduction" id="intro">
-        <h1>Check for AI in a photo or video</h1>
-        <p class="lead">Check signatures and pixels on your device. A model can miss AI or flag a real file. Its result is an estimate, not proof.</p>
-        <fieldset class="modes" aria-describedby="modeHint">
+        <p class="instrument">Photo &amp; video inspection</p>
+        <h1>Was this made <br>with AI?</h1>
+        <p class="lead" itemprop="description">Look for clues in the file’s history and the image itself. Model estimates can be wrong.</p>
+        <details class="method-picker" id="methods">
+          <summary><span>Check method</span><strong id="methodName">Quick</strong><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <fieldset class="modes" aria-describedby="modeHint">
           <legend>Choose a check</legend>
           <div class="mode-options">
+            <label class="quick-choice"><input type="radio" name="mode" id="quick" checked><span>Quick <small>Built in</small></span></label>
             <label><input type="radio" name="mode" id="lite"><span>Lite</span></label>
-            <label><input type="radio" name="mode" id="standard" checked><span>Standard</span></label>
+            <label><input type="radio" name="mode" id="standard"><span>Standard</span></label>
             <label><input type="radio" name="mode" id="extended"><span>Extended</span></label>
             <label><input type="radio" name="mode" id="onlySigned"><span>History only</span></label>
           </div>
-          <p id="modeHint" aria-live="polite">Two models check a photo or up to six video frames.</p>
-        </fieldset>
+          </fieldset>
+        </details>
+        <p id="modeHint" aria-live="polite">Metadata, texture and movement. No extra download.</p>
         <div class="intake">
           <div class="pick">
             <button class="button primary" data-choose><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-up"/></svg> Choose a file</button>
@@ -102,22 +107,21 @@
           </div>
           <p class="drop-note">Or drag a file into this window</p>
           <dl class="formats">
-            <div><dt>JPG, PNG, WebP</dt><dd>20 MiB</dd></div>
-            <div><dt>MP4, MOV, WebM</dt><dd>150 MiB · 10 min</dd></div>
+            <div><dt>JPG, PNG, WebP</dt><dd id="photoLimit">20 MiB · 13 MP</dd></div>
+            <div><dt>MP4, MOV, WebM</dt><dd id="videoLimit">150 MiB · 1080p</dd></div>
           </dl>
         </div>
-        <p class="trace-link"><a href="./compact.html">Try the low-memory texture check</a> · Experimental</p>
         <div class="preferences">
           <button class="privacy" data-info="privacy">
             <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-lock"/></svg>
-            <span>No uploads <span id="loadSize">116 MB first check</span></span>
+            <span>No uploads <span id="loadSize">Runs on your device</span></span>
             <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-info"/></svg>
           </button>
         </div>
       </div>
       <div id="analysis" hidden class="analysis"></div>
       <div class="viewer" id="viewer">
-        <div class="gallery-head"><span>Try a sample</span><span id="sample-kind">JPG</span></div>
+        <div class="gallery-head"><span>Sample files</span><span id="sample-kind">JPG</span></div>
         <div class="stage" id="stage" data-media="sample">
           <div class="viewport" id="viewport">
             <img id="picture" alt="A red fox standing on a snowy slope" src="./examples/fox.jpg" fetchpriority="high" draggable="false">
@@ -178,6 +182,7 @@
       <section class="bench spread" aria-labelledby="benchHeading">
         <div class="story">
           <h2 id="benchHeading">How often did it flag AI?</h2>
+          <p class="quick-stats">Quick flagged 60% of generated images and 56% of generated videos in a 1,350-file test. It also flagged 5 of 580 reference images and 2 of 50 reference clips. <a href="./quick-results.txt">See the counts</a></p>
           <p class="prose">Compare Standard with its previous version on the same files. Choose GPT Image 2 for a separate 400-photo test, or compare modes on 336 earlier files.</p>
           <button class="text-action" data-info="results">Read the test breakdown <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
@@ -228,10 +233,12 @@
           <p class="prose">A score can help you choose what to check next. It can’t prove how someone made a file.</p>
         </div>
         <div>
+          <details><summary>What if the metadata and pixels disagree? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>An AI source tag still appears in the result when the pixels look ordinary. Anyone can edit a tag. If a Content Credential is present, use Verify signature to see whether a trusted signer declared generation or editing.</p></details>
+          <details><summary>Does FrameAssay detect SynthID? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>No. SynthID is an invisible watermark. Quick checks file metadata and visual patterns. Neither a missing tag nor an inconclusive result rules out a watermark.</p></details>
           <details><summary>What should I use as my original? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Use the file straight from the camera or image tool if you have it. Messaging apps often resize pictures or remove their signed history. After checking a photo, open <strong>Compare a copy</strong> to see what changed in another version.</p></details>
           <details><summary>Can it identify a generator? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>A verified Content Credential may name the signer and describe AI creation or editing. A pixel score or visible logo cannot name a provider. This app doesn’t read Google’s invisible SynthID watermark.</p><button class="text-action" data-info="providers">Check with a provider <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button></details>
           <details><summary>Can it find every video edit? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>No. Standard mode samples up to six still frames. You can check up to twelve or pause and inspect another moment. A short edit may fall between samples. Voices and motion aren’t tested.</p></details>
-          <details><summary>What leaves my device? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Your media stays in this browser. A signed history check downloads about 10 MB. A full check downloads about 116 MB including the signature reader. The optional third photo model adds 181 MB. Example reports load without those downloads.</p><button class="text-action" data-info="privacy">Storage and privacy <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button></details>
+          <details><summary>What leaves my device? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Your media stays in this browser. Quick runs with the page you already loaded. A signed history check downloads about 10 MB. A full check downloads about 116 MB including the signature reader. The optional third photo model adds 181 MB. Example reports load without those downloads.</p><button class="text-action" data-info="privacy">Storage and privacy <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button></details>
           <details><summary>Can I work without internet access? <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-plus"/></svg></summary><p>Yes. The offline package includes the models. Extract it on a computer with Python 3.9 or later, then open the included launcher. It starts a private local page.</p><a class="text-action" href="https://github.com/jayantkjais/frameassay/releases/latest">Download the offline app <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-down"/></svg></a></details>
         </div>
       </section>

@@ -1,0 +1,15 @@
+{
+  "experiments/hybrid/photo.json": "536ff1c14287f784d38d492ca34cb4accdbedd4febf9ca218bf689a04b1a4d87",
+  "experiments/hybrid/video.json": "30523d85ea2fc57ebb62137c750262a43bf1f4848efa05b7b3cb1fa74299398b",
+  "experiments/hybrid/train.py": "74660e36e10cb7dedc28fd62939aced9058eb5917afbb834a1058e2f44b46363",
+  "experiments/hybrid/motion.mjs": "8b25d61c6b17a80d1a06307a7258ad78e2a8f3f2c37622cc6bb51cfe776d3d20",
+  "experiments/hybrid/infer.mjs": "ee4f11a5df6f6aa76d64588ad20e5a2593857f23c5930d31d66bbe5bf3d1e983",
+  "experiments/hybrid/video.mjs": "600fcd9c177333da6dddc0173cee2cb6fb0f8917569dad1d5fddd6c70025c58c",
+  "evaluation/check-09/sources.json": "58ce2c724c270a557d0e89453e76ef1b856f483604e93f2a9a273a800509f48a",
+  "evaluation/check-09/tags.jsonl": "7bb2ca9a7d3180b1eed153cf40009ac2589b7e5445e8582fdfaa5f2dd0e56b1f",
+  "evaluation/check-09/measurements.jsonl.gz": "55ad437449a73466b4945c4bcedf5ca02773ed09fd8d3419c9cd0a5137cd1756",
+  "evaluation/check-09/clips.jsonl.gz": "8ebf6ff9e91ed61e07df70ac8418aa725f2ca8486edca4824462b1e289e0a84e",
+  "src/metadata.ts": "2f456a0488dfdc6a79d1281cf7d9439d022a45fb596c3d354de957f25e134638",
+  "experiments/trace/features.mjs": "df92b1678faad995092da9781819f950eacf2909cc2dd7a4887a0938675ecaed",
+  "src/evidence.ts": "5dc7103ed640f42b56912b35e69b5a71e81b576f7c67281a84091ea6ae621fcf"
+}

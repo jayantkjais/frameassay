@@ -11,6 +11,7 @@ await browserTest(async ({browser,url})=>{
   const downloads=[];
   signed.on('request',r=>{if(/\.onnx|ort-wasm/.test(r.url())) downloads.push(r.url())});
   await signed.goto(url);
+  if(!await signed.locator('#methods').evaluate(m=>m.open)) await signed.click('#methods summary');
   await signed.tap('#lite');
   await signed.setInputFiles('#choose','public/examples/eagle.png');
   await signed.waitForSelector('#saveHistory',{timeout:90000});
@@ -31,6 +32,7 @@ await browserTest(async ({browser,url})=>{
       if(r.url().startsWith('http')&&!r.url().startsWith(url)) offsite.push(r.url());
     });
     await p.goto(url);
+    if(!await p.locator('#methods').evaluate(m=>m.open)) await p.click('#methods summary');
     await p.tap('#lite');
     assert.match(await p.innerText('#modeHint'),/One model/);
     await p.setInputFiles('#choose','public/examples/'+name);

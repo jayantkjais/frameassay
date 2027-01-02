@@ -106,6 +106,8 @@ await browserTest(async({browser,url})=>{
   }
   console.log('Layouts, keyboard, touch, themes and signed Google sample passed');
   const p=await open(1310,880);
+  if(!await p.locator('#methods').evaluate(m=>m.open)) await p.click('#methods summary');
+  await p.check('#standard');
   const input=p.locator('#choose');
   await input.setInputFiles({name:'broken.mp4',mimeType:'video/mp4',buffer:Buffer.from('invalid contents')});
   await p.waitForSelector('#error:not([hidden])');

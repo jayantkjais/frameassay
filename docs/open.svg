@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="40" role="img" aria-label="Open FrameAssay">
+  <rect x="0.5" y="0.5" width="169" height="39" rx="7" fill="#ffc54a" stroke="#89919a" stroke-opacity=".45"/>
+  <text x="75" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#182027">Open FrameAssay</text>
+  <path d="M144 25l10-10m-9 0h9v9" stroke="#182027" stroke-width="1.6" fill="none"/>
+</svg>

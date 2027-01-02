@@ -46,6 +46,7 @@ await browserTest(async ({browser,url})=>{
     viewport:{width:375,height:667},isMobile:true,hasTouch:true,reducedMotion:'reduce'
   });
   await page.goto(url);
+  if(!await page.locator('#methods').evaluate(m=>m.open)) await page.click('#methods summary');
   await page.tap('#extended');
   assert.match(await page.innerText('#modeHint'),/12 video frames/);
   await page.locator('#extended').press('ArrowRight');

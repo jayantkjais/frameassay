@@ -348,5 +348,69 @@ nav .navtext:hover,.foot-links :is(a,button):hover { color:var(--signal) }
   .wordmark:hover g, .thumb:hover img { transform:none }
 }
 
-.trace-link {font-size:.9rem;color:var(--muted);text-align:center}
-.trace-link a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+/* Keep the file picker within reach even when the available methods wrap. */
+.instrument {
+  font:500 .75rem/1.4 var(--mono);
+  letter-spacing:.075em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+.instrument::before { content:"";width:25px;height:3px;background:var(--signal) }
+.method-picker { border-block:1px solid var(--line);margin-top:24px }
+.method-picker summary {
+  cursor:pointer;
+  list-style:none;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:.94rem;
+}
+.method-picker summary strong {margin-left:auto;color:var(--accent);font-weight:620}
+.method-picker summary svg {color:var(--accent)}
+.method-picker .modes {margin:0 0 12px}
+.method-picker legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.quick-choice {grid-column:1/-1}
+.mode-options .quick-choice span {display:flex;justify-content:center;align-items:center;gap:8px}
+.quick-choice small {font:500 .76rem var(--mono);color:var(--muted)}
+#modeHint {min-height:0;line-height:1.5}
+.evidence {margin:0}
+.evidence>div {padding:16px 0;border-bottom:1px solid var(--line)}
+.evidence dt {font-size:.8rem;font-weight:580;color:var(--muted);margin-bottom:5px}
+.evidence dd {margin:0;overflow-wrap:anywhere;line-height:1.5}
+.evidence dd small {display:block;color:var(--muted);margin-top:4px;font-size:.9rem}
+.evidence button {display:block;text-align:left}
+.quick-note {margin-top:16px;font-size:.9rem;color:var(--muted)}
+#moreModels {text-align:left}
+@media (min-width:851px) {
+  .introduction h1 {font-size:clamp(2.6rem,4.2vw,4rem);line-height:1;letter-spacing:-.055em}
+  .workbench:not(.reviewing) {grid-template-columns:minmax(370px,1fr) minmax(0,1.3fr)}
+}
+@media (max-width:620px) {
+  .instrument {font-size:.69rem;margin:2px 0 10px}
+  .introduction h1 {font-size:clamp(2.35rem,10.8vw,3.2rem);line-height:1.02}
+  .method-picker {margin-top:16px}
+  .method-picker summary {min-height:46px}
+  .formats div {gap:0 6px}
+  .privacy {min-height:44px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .method-picker[open] .modes,.evidence>div {animation:reveal-readings .18s ease-out both}
+  .evidence>div:nth-child(2){animation-delay:40ms}
+  .evidence>div:nth-child(3){animation-delay:80ms}
+  @keyframes reveal-readings {from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+
+.evidence dt {display:flex;align-items:center;gap:7px;font-size:.91rem;color:var(--ink)}
+.evidence dt .ic {width:16px;height:16px;color:var(--accent)}
+.evidence dd {padding-left:23px;font-size:.96rem}
+#sampling:not(:empty) {display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+#sampling canvas {display:block;width:min(26%,80px);height:auto;border-radius:4px;outline:1px solid var(--line)}
+#sampling button {font:500 .8rem var(--mono);min-height:44px;padding:8px 10px;background:var(--soft);border-radius:5px}
+#sampling button[aria-pressed=true] {background:var(--primary);color:var(--accent-ink)}
+.quick-stats {color:var(--muted);font-size:.94rem;line-height:1.55;margin:14px 0}
+.quick-stats a {color:var(--accent);text-underline-offset:3px}

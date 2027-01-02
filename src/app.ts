@@ -1,3 +1,4 @@
+import { quickCheck } from './quick.ts';
 import { analyze, analyzeLite } from './analyze.ts';
 import { setupDialogs } from './about.ts';
 import { setupMatcher } from './matcher.ts';
@@ -48,6 +49,7 @@ let blobURL = '';
 let controller: AbortController | undefined;
 let current: Inspection | undefined;
 let historyResult: {file:File;report:HistoryCheck}|undefined;
+const quickMode=node<HTMLInputElement>('quick');
 const liteMode=node<HTMLInputElement>('lite');
 const historyMode=node<HTMLInputElement>('onlySigned');
 const extendedMode=node<HTMLInputElement>('extended');
@@ -350,6 +352,15 @@ async function checkHistory(file:File) {
 }
 
 function updateMode() {
+  const quick=quickMode.checked;
+  node('methodName').textContent=quick?'Quick':historyMode.checked?'History only':liteMode.checked?'Lite':extendedMode.checked?'Extended':'Standard';
+  node('photoLimit').textContent=quick?'20 MiB · 13 MP':'20 MiB · 32 MP';
+  node('videoLimit').textContent=quick?'150 MiB · 1080p':'150 MiB · 10 min';
+  if (quick) {
+    node('modeHint').textContent='Metadata, texture and movement. No extra download.';
+    node('loadSize').textContent='Runs on your device';
+    return;
+  }
   const [size,hint] = liteMode.checked
     ? ['69 MB','One model checks three photo regions or up to six video frames. Uses less memory.']
     : historyMode.checked
@@ -359,6 +370,35 @@ function updateMode() {
         : ['116 MB','Two models check a photo or up to six video frames.'];
   node('modeHint').textContent = hint;
   node('loadSize').textContent = isWeb ? 'First download · ' + size : 'Works offline';
+}
+
+async function runQuick(file: File) {
+  const job=begin();
+  let started=false;
+  try {
+    const media=await validate(file);
+    job.signal.throwIfAborted();
+    // Avoid decoding a full-size preview before enforcing the Quick memory budget.
+    if (!media.video && media.width * media.height > 13_000_000) {
+      throw Error('Quick supports photos up to 13 megapixels. Choose Standard for a larger original, up to 32 megapixels.');
+    }
+    clearAddress();
+    current=undefined;
+    historyResult=undefined;
+    comparison.reset();
+    selectMedia({file},media.format);
+    started=true;
+    panel.innerHTML='<div class="progress"><h1 id="pending" tabindex="-1">Quick check</h1>'+
+      '<p id="step" role="status">Reading metadata…</p><button class="button secondary" id="cancel">Cancel</button></div>';
+    node('cancel').onclick=()=>reset(true);
+    node('pending').focus({preventScroll:true});
+    await quickCheck(file,media,job.signal,()=>void run({file}));
+    // Keep this controller until Clear or a new file cancels pending signature verification.
+  } catch(e) {
+    if (job.signal.aborted) return;
+    if(started) reset();
+    problem(e instanceof Error?e.message:'Cannot check this file.');
+  }
 }
 
 async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?:Inspection) {
@@ -448,7 +488,8 @@ function files(items:File[]) {
     problem('Choose one photo or video at a time.');
     return;
   }
-  if (historyMode.checked) void checkHistory(items[0]);
+  if (quickMode.checked) void runQuick(items[0]);
+  else if (historyMode.checked) void checkHistory(items[0]);
   else void run({file:items[0]},liteMode.checked ? 'lite' : extendedMode.checked ? 'extended' : 'standard');
 }
 
@@ -517,7 +558,7 @@ appearance();
 const matchFiles=setupMatcher();
 setupDialogs();
 prepareViewer(i=>{index=i;reset();});
-for (const mode of [liteMode,standardMode,extendedMode,historyMode]) mode.onchange=updateMode;
+for (const mode of [quickMode,liteMode,standardMode,extendedMode,historyMode]) mode.onchange=updateMode;
 updateMode();
 setupGuide(example=>{
   const i=examples.indexOf(example);

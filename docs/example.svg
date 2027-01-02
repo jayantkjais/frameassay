@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="40" role="img" aria-label="Inspect a video">
+  <rect x="0.5" y="0.5" width="147" height="39" rx="7" fill="#202a32" stroke="#89919a" stroke-opacity=".45"/>
+  <text x="64" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#fff">Inspect a video</text>
+  <path d="M122 25l10-10m-9 0h9v9" stroke="#fff" stroke-width="1.6" fill="none"/>
+</svg>

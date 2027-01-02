@@ -63,6 +63,7 @@ await browserTest(async ({browser})=>{
   assert.equal(cached.length,2);
   assert(cached.every(name=>name.startsWith(base+'weights/')));
   const image=await readFile(resolve(dir,'examples/study.png'));
+  await p.evaluate(()=>document.querySelector('#standard').click());
   await p.locator('#choose').setInputFiles({name:'never-store-this.png',mimeType:'image/png',buffer:image});
   await p.waitForFunction(()=>document.querySelector('#fileInfo')?.innerText.includes('never-store-this'));
   await waitForReport();
