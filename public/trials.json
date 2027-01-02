@@ -5,12 +5,12 @@
       "n": 125,
       "signed": 16,
       "high": 30,
-      "possible": 30,
+      "possible": 40,
       "low": 0,
-      "uncertain": 49,
+      "uncertain": 39,
       "inclusive": {
-        "raised": 1,
-        "cleared": 20
+        "raised": 0,
+        "cleared": 11
       },
       "strict": {
         "raised": 0,
@@ -39,11 +39,11 @@
       "n": 36,
       "signed": 0,
       "high": 22,
-      "possible": 5,
+      "possible": 8,
       "low": 0,
-      "uncertain": 9,
+      "uncertain": 6,
       "inclusive": {
-        "raised": 0,
+        "raised": 1,
         "cleared": 1
       },
       "strict": {
@@ -75,9 +75,9 @@
       "n": 125,
       "signed": 0,
       "high": 37,
-      "possible": 51,
+      "possible": 53,
       "low": 2,
-      "uncertain": 35,
+      "uncertain": 33,
       "inclusive": {
         "raised": 0,
         "cleared": 7

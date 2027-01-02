@@ -6,7 +6,7 @@ import type { Credential, Format, ModelID, PixelReport, Rect, WorkerMessage, Wor
 import { readModel } from './weights.ts';
 import { cornerHint, limitations } from './visual.ts';
 
-import { modelIDs } from './policy.ts';
+import { frameMode, modelIDs } from './policy.ts';
 
 const post = (m: WorkerMessage) => self.postMessage(m);
 let done = 0;
@@ -184,7 +184,7 @@ async function inspect({source,region,clip,mode}: WorkerRequest) {
   const video = container(new Uint8Array(await source.slice(0,64).arrayBuffer()));
   if (video && !clip || !video && clip) throw new Error('The file format does not match the selected media.');
   if (source.size > (video ? maxVideoBytes : maxBytes)) throw new Error('Choose a photo up to 20 MB or a video up to 150 MB.');
-  steps = 2 + (clip ? 0 : 4) + (clip?.frames.length ?? 1) * modelIDs(clip ? 'standard' : mode).length * 2;
+  steps = 2 + (clip ? 0 : 4) + (clip?.frames.length ?? 1) * modelIDs(clip ? frameMode(mode) : mode).length * 2;
   done = 0;
   progress('Identifying this file');
   const {format,digest}=await identifyAndHash(source,video);
@@ -199,7 +199,7 @@ async function inspect({source,region,clip,mode}: WorkerRequest) {
       const {image, time, repeatOf} = capture;
       try {
         const prefix = 'Frame '+(i+1)+' of '+clip.frames.length+' · ';
-        const findings = await pixels(image,'standard',prefix);
+        const findings = await pixels(image,frameMode(mode),prefix);
         frames.push({...findings,time,repeatOf,width:image.width,height:image.height});
       } finally { image.close(); }
     }

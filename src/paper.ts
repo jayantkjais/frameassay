@@ -5,9 +5,9 @@ import { describePreview } from './differences.ts';
 import type { PreviewCheck } from './differences.ts';
 import { comparisonLimit, previewMethod } from './pair.ts';
 import type { PhotoCheck } from './pair.ts';
-import { credentialText } from './report.ts';
+import { comparisonNote, credentialText } from './report.ts';
 import type { Origin } from './report.ts';
-import { decide, pixelDecision, ruleVersion } from './policy.ts';
+import { decide, frameMode, pixelDecision, ruleVersion } from './policy.ts';
 import type { Measurement, Mode, PixelReport, Result } from './types.ts';
 import { duration, escapeText as esc } from './ui.ts';
 import models from '../models.lock.json';
@@ -75,11 +75,12 @@ export function printable(result:Result, origin?:Origin, recorded=false, simulat
     '<p>Sampled '+result.frames.length+' frames from '+duration(result.duration)+'. Unsampled moments, audio and motion were outside this check. Similar frames count only once.</p>'+
     result.frames.map((frame,i)=>frame.repeatOf!==undefined?
       '<p>'+duration(frame.time)+' · similar to frame '+(frame.repeatOf+1)+', excluded from the video decision.</p>':
-      readings(frame,'standard','Frame '+(i+1)+' · '+duration(frame.time))).join(''):
+      readings(frame,frameMode(result.mode),'Frame '+(i+1)+' · '+duration(frame.time))).join(''):
     readings(result,result.mode,'Pixel evidence');
   return `${documentStart(label+' inspection')}
 <header><b>FrameAssay</b><span>${label} · ${result.width} × ${result.height} px</span></header>
 <main>${simulation?'<p><strong>Simulated JPEG.</strong> '+esc(simulationNote(simulation))+'</p><code>Source SHA-256 · '+esc(simulation.sourceSha256)+'</code>':''}${recorded ? '<p><strong>Recorded example.</strong> These measurements come from the bundled walkthrough.</p>' : ''}<h1>${esc(decision.title)}</h1><p>${esc(decision.detail)}</p>
+${comparisonNote(result)}
 <p><strong>This finding cannot establish authenticity.</strong> Check the original source before acting on it.</p>
 <h2>File record</h2><p>${source}</p><code>SHA-256 · ${esc(result.digest)}</code>
 <h2>How to read the scores</h2><p>Each model checks the pixels and a recompressed JPEG copy. Higher scores on the 0–100 scale indicate a stronger model response. They do not give the probability that a person used AI.</p>

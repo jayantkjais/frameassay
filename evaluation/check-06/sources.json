@@ -1,0 +1,2018 @@
+[
+  {
+    "name": "coco-000.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000372203.jpg",
+    "label": "camera",
+    "sha256": "43e3a683afb13a069056d4e1b078041489130a26ad90f433daeb0e7279abf316"
+  },
+  {
+    "name": "genp-000.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0150.png",
+    "label": "synthetic",
+    "sha256": "e3aa4916c2f7bac71b2fac087360f1a83501d5c28f314819a4c8b853a922c347"
+  },
+  {
+    "name": "genq-000.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_10228_0.jpg",
+    "label": "synthetic",
+    "sha256": "dc5a34d6b199ec25dc357b53a5f3764fd88ae8399dcc8dcd6d6b8f9f33950eee"
+  },
+  {
+    "name": "genm-000.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_15144.png",
+    "label": "synthetic",
+    "sha256": "80733a25377236957d2c53afaa52274cef985d33a054a1dfa1e402192530ec6d"
+  },
+  {
+    "name": "sport-000.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/marching/9qbiWvlGeSQ_000023_000033.mp4",
+    "label": "camera",
+    "sha256": "cd0c00e6a8d034940c08bd7b0f352a883d46fec2de4183bf0c2975d62f4fa8b2"
+  },
+  {
+    "name": "motiong-000.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_72_0.mp4",
+    "label": "synthetic",
+    "sha256": "1b1270b415662fc2efe2e07edc6eb5a7259219df74ec2bfe25104bf58c155c02"
+  },
+  {
+    "name": "motions-000.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0057_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "a6e4b5d7589ca9a9ac3a3822e52ee9606bd666c2663fe4c109d8d5647f770f2c"
+  },
+  {
+    "name": "motionp-000.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0039_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "bf7b24e440d68cb420e31cddd404f7603feea89647a1ff5200102585c1f9e08d"
+  },
+  {
+    "name": "coco-001.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000424721.jpg",
+    "label": "camera",
+    "sha256": "210a22c3eb45b590bd5f0087f15890673aa1c8900de5dd4dbb96f275d661ebb6"
+  },
+  {
+    "name": "genp-001.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0199.png",
+    "label": "synthetic",
+    "sha256": "3d528d2d79b8da272f7a3f83a14d3c04d9cf0c62f5ae598f54fb2b388ac1ffc2"
+  },
+  {
+    "name": "genq-001.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_00912_0.jpg",
+    "label": "synthetic",
+    "sha256": "51f8b7958dbf7d73dd59f8192fa9e04e38a593b851d46ed601669411bd1aeace"
+  },
+  {
+    "name": "genm-001.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_7874.png",
+    "label": "synthetic",
+    "sha256": "bf95f61d835146e72d1494c7c1fc608d044376b8e8d871fdb72dd0f231c10fd2"
+  },
+  {
+    "name": "sport-001.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/bowling/8TiYnWFX-ow_000042_000052.mp4",
+    "label": "camera",
+    "sha256": "2d3135adc0e9610f135d840871366ded17132ccbfd64bc2801de2e5398d50f98"
+  },
+  {
+    "name": "motiong-001.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_63_0.mp4",
+    "label": "synthetic",
+    "sha256": "028f7e1ba36a3054e700544a13223e86c1fe13e4f6b29813f3f7b28b3ca0ffc0"
+  },
+  {
+    "name": "motions-001.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0070_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "a8f209b7e7088604be2e6580ce3e5448492f095eb12fc4382435de5b16bb3a07"
+  },
+  {
+    "name": "motionp-001.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0082_pika2.2_1.mp4",
+    "label": "synthetic",
+    "sha256": "8fea5b083a7c25cb3add039fdb583df4d4523f5e3f46b015b28ab28d6919647e"
+  },
+  {
+    "name": "coco-002.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000398377.jpg",
+    "label": "camera",
+    "sha256": "b2fce7c24d850739541b77b845303e457b0e689354778b8303f54f94485fac99"
+  },
+  {
+    "name": "genp-002.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0180.png",
+    "label": "synthetic",
+    "sha256": "8f281eddf0dbed4f850875257cabeab44b033b43ba8c90a2567bef1c12cb719e"
+  },
+  {
+    "name": "genq-002.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/4/GI2_21091_0.jpg",
+    "label": "synthetic",
+    "sha256": "6ed8ce3f6f4ee7258e5e8f72e26a36846044b77b795fe745bdcf9425efc0da1c"
+  },
+  {
+    "name": "genm-002.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_18775.png",
+    "label": "synthetic",
+    "sha256": "7e12c282a7a42730e80ba688b80d31590ce1288e44c2e4f7a2755b652ee60e96"
+  },
+  {
+    "name": "sport-002.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/archery/-R5E3-cmrq8_000000_000010.mp4",
+    "label": "camera",
+    "sha256": "0609b67b6a6cc2f304775c5f72bd7fe568c488e3eaad80cec45e2f316f9e626d"
+  },
+  {
+    "name": "motiong-002.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_52_0.mp4",
+    "label": "synthetic",
+    "sha256": "cabca0f7a0029b366c0f8a6f381371bc70faa2df848d1a2a824c8dd2d14f3939"
+  },
+  {
+    "name": "motions-002.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0090_sora_0.mp4",
+    "label": "synthetic",
+    "sha256": "473faf277d944da4cd72949c72cffc0c0c41eb210cedf25ce9f5bf2af8581eaa"
+  },
+  {
+    "name": "motionp-002.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0008_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "3c49b2d1e07d2b5b94d51e2468d8a083a72cac4011d72d6375a89b4a11e2824f"
+  },
+  {
+    "name": "coco-003.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000477441.jpg",
+    "label": "camera",
+    "sha256": "59debe23b8e695e3b8284c5c9555c1880ee3a0c6c1d3e17398053fcfcc671de3"
+  },
+  {
+    "name": "genp-003.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0093.png",
+    "label": "synthetic",
+    "sha256": "682fad260a5e7c122c79a848d9ccb4eb28e7fa80219267fe372942d1ec48ed95"
+  },
+  {
+    "name": "genq-003.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/4/GI2_21338_1.jpg",
+    "label": "synthetic",
+    "sha256": "a97c08f9f75928aa444c958a7cda0483ba3b213d38ed43245cc5ea9f152d01d1"
+  },
+  {
+    "name": "genm-003.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_14430.png",
+    "label": "synthetic",
+    "sha256": "777c3d895f768110a4d255f44d80a9fe7c8f0d9932b8a801784c4f640aaddfd4"
+  },
+  {
+    "name": "sport-003.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/flying_kite/3nvWUCaMHIs_000024_000034.mp4",
+    "label": "camera",
+    "sha256": "b4ae392c5522ef686f6997c092ba9931a2e25245ad54a6254bfe9d1b75c6b79b"
+  },
+  {
+    "name": "motiong-003.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_01_0.mp4",
+    "label": "synthetic",
+    "sha256": "e0d0f603e8b4d8bf5eef23d655d453396d00ed6b2016e382a75b100dee465abf"
+  },
+  {
+    "name": "motions-003.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0008_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "bdcdb93acfa2b8b6f46f4084641a589d1e3ddca3bd0dfc017cb3ef6f16adeee9"
+  },
+  {
+    "name": "motionp-003.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0009_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "3bf248cee5b19ed86ad91420bc7cf84469774ae41b8422a81d450e6db624ac1f"
+  },
+  {
+    "name": "coco-004.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000428280.jpg",
+    "label": "camera",
+    "sha256": "e1fe3a66ec23e9b0e7400e44ad69912499fdacdbd955454acb9ec9675883b022"
+  },
+  {
+    "name": "genp-004.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0018.png",
+    "label": "synthetic",
+    "sha256": "fbff40e1f7f75744a10d412f983b25465b4239ca80caa2eb189997554b1df718"
+  },
+  {
+    "name": "genq-004.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_12131_1.jpg",
+    "label": "synthetic",
+    "sha256": "9a2b100f2a37d435e137510bb6a8387facf291bdc4ceb5b3b1f70f67a2b12cd7"
+  },
+  {
+    "name": "genm-004.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_4806.png",
+    "label": "synthetic",
+    "sha256": "ac26e7cf9ec5a35ae72a7d5759d8ab7cd4abd6ae851cea7a1f0b55acec921fdc"
+  },
+  {
+    "name": "sport-004.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/high_jump/-Lk5raoDBdA_000031_000041.mp4",
+    "label": "camera",
+    "sha256": "a68aad998571bb199e981971436011d4a7ae8f106f82f815779e1db4df11603c"
+  },
+  {
+    "name": "motiong-004.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_34_0.mp4",
+    "label": "synthetic",
+    "sha256": "cc2f3ce5b978293bc1d9d5e3cf0909e215efba4bc099c8931ea475fee37416c5"
+  },
+  {
+    "name": "motions-004.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0023_sora_0.mp4",
+    "label": "synthetic",
+    "sha256": "a3fa0c037bbaa3fe67415f970bc25c220d01b58d6947638913f8d525840ddda5"
+  },
+  {
+    "name": "motionp-004.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0044_pika2.2_1.mp4",
+    "label": "synthetic",
+    "sha256": "68d9e7f123086ec7e122792efe913375607b9edeb35cc09603dd05c98e6f1fc1"
+  },
+  {
+    "name": "coco-005.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000057244.jpg",
+    "label": "camera",
+    "sha256": "8817d222a7fa6bdb7bc61aaf5245c547ffa69ff748706ed7a572965bf596f19c"
+  },
+  {
+    "name": "genp-005.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0190.png",
+    "label": "synthetic",
+    "sha256": "fd884953f38b33180d28da39b2716a4dde44bbb40068087f2871b07908bbd6b8"
+  },
+  {
+    "name": "genq-005.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_01186_0.jpg",
+    "label": "synthetic",
+    "sha256": "47aa22ebbdf1e8dc5934cc80b91c9919f1b178e11964f091d12383a9b1f0ab3c"
+  },
+  {
+    "name": "genm-005.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/test/ai_gen/image_3360.png",
+    "label": "synthetic",
+    "sha256": "cfa1cef9624d0d50e76685b1fbdbeec75d00b65752e050c99d02f9f851b70d58"
+  },
+  {
+    "name": "sport-005.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/bowling/-7sTNNI1Bcg_000075_000085.mp4",
+    "label": "camera",
+    "sha256": "83a397ed51f605d3d79f0e478930c1db2f7e40eb22c6dc71ba104d8f4ea085d1"
+  },
+  {
+    "name": "motiong-005.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_75_0.mp4",
+    "label": "synthetic",
+    "sha256": "52da324665226c9c8b30c1ca66fe880d948aa42cfb01b54d7ab2293030d58312"
+  },
+  {
+    "name": "motions-005.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0015_sora_0.mp4",
+    "label": "synthetic",
+    "sha256": "a0aaee12de13bf9e4b68332565213fb03f480bb413452b6aa6435be3eea47e95"
+  },
+  {
+    "name": "motionp-005.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0019_pika2.2_1.mp4",
+    "label": "synthetic",
+    "sha256": "8df0ef4158cef83c1b43f1331c918d5f958ba0ae8bdcc1fada7ddfac4466ba11"
+  },
+  {
+    "name": "coco-006.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000444142.jpg",
+    "label": "camera",
+    "sha256": "dd977085722bfca3190fd8a9a118c63b40432a5316608b8962adc0a5d6938b2e"
+  },
+  {
+    "name": "genp-006.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0165.png",
+    "label": "synthetic",
+    "sha256": "2dd679822e5ba54fdd0ed68d9ed12321cac0431fbb735c0d0734c4c7591455b2"
+  },
+  {
+    "name": "genq-006.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_15831_0.jpg",
+    "label": "synthetic",
+    "sha256": "4bb15d3d4c105412f49a31a3326c6050ddfdee915b5f2d3b95db57badb8bb706"
+  },
+  {
+    "name": "genm-006.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/test/ai_gen/image_1634.png",
+    "label": "synthetic",
+    "sha256": "14f3a52cc95da78b5a8664a322e37bb68ac033b11ca8345567c0f0dff12a2e20"
+  },
+  {
+    "name": "sport-006.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/marching/-0kVxoFuMGQ_000622_000632.mp4",
+    "label": "camera",
+    "sha256": "43672d4189190c9784906627fb472eeeb9a12f5c08b71d9682519d72b989fec3"
+  },
+  {
+    "name": "motiong-006.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_09_0.mp4",
+    "label": "synthetic",
+    "sha256": "57b22a0f83e006de7599777b1370e5422f20717b3d420d23fa918374fecfc7c3"
+  },
+  {
+    "name": "motions-006.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0037_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "89b035c7e45f86f8883b4d4a778269519794f2c72210387f75c346364b9b3e6b"
+  },
+  {
+    "name": "motionp-006.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0022_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "abdb4fa361e30c68a6871a0233455a58429b52f36c856d492a9f667a84d1eab6"
+  },
+  {
+    "name": "coco-007.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000106235.jpg",
+    "label": "camera",
+    "sha256": "525a4c70b1b323f85f2e61be1ada0c8b705ee7385aacfe88863a3fe8c738f62f"
+  },
+  {
+    "name": "genp-007.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0023.png",
+    "label": "synthetic",
+    "sha256": "25a32b3387104b08fc316317e571038589a68098265d585c3feda41a27e4fc16"
+  },
+  {
+    "name": "genq-007.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_12073_0.jpg",
+    "label": "synthetic",
+    "sha256": "095c3b9eddd3e2353221ce0c3068ab8ed04eb5b691a2b8b7ec1ce0256f150a6d"
+  },
+  {
+    "name": "genm-007.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_16480.png",
+    "label": "synthetic",
+    "sha256": "3954d304b113d9f5df05ecc16440990c2fa595c4b4b41089615c022e549cec0b"
+  },
+  {
+    "name": "sport-007.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/flying_kite/0yNXOIqJLtA_000012_000022.mp4",
+    "label": "camera",
+    "sha256": "ad031f90b87b710b4af01136ed0c74dd54da1168fd218129ebab070d14a3fcf4"
+  },
+  {
+    "name": "motiong-007.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_45_0.mp4",
+    "label": "synthetic",
+    "sha256": "cb8a3715abe3a079b2205e7450e6d40d39a4b39e758519ba9b51c1b74d62e9db"
+  },
+  {
+    "name": "motions-007.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0097_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "a0d9b524d7dd160b3278e42bd0b85e1cb07d41b37d1b996b0e80725b5237a39d"
+  },
+  {
+    "name": "motionp-007.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0062_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "ca96b1a70fdc002fa5add82b59c2a16cc6ee61d40e55a425ca8fcde00e869221"
+  },
+  {
+    "name": "coco-008.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000200252.jpg",
+    "label": "camera",
+    "sha256": "fc67d97c7b150936d59597ea2c9c49178708ee7c714dfefc2b7f2781afe07924"
+  },
+  {
+    "name": "genp-008.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0175.png",
+    "label": "synthetic",
+    "sha256": "6e69436e6a4c56ca74de34175497711eac361e0d5ff70e28f898f6589ad93de0"
+  },
+  {
+    "name": "genq-008.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_00370_0.jpg",
+    "label": "synthetic",
+    "sha256": "08c3962aa4ac7b62dada4ee01294ef5fb82380db250520dd7ba42fa4dc97cb69"
+  },
+  {
+    "name": "genm-008.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_1450.png",
+    "label": "synthetic",
+    "sha256": "d29b6dc4cdfe13b7174b6ee5c9a2eaa91d625a1a6d632404088a66b4ce46f438"
+  },
+  {
+    "name": "sport-008.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/archery/-Hn5WqDh9hI_000104_000114.mp4",
+    "label": "camera",
+    "sha256": "210440bb43d349b85a68de0844063d3361e3d658fe4f98e953e5d6e81bd0df55"
+  },
+  {
+    "name": "motiong-008.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_56_0.mp4",
+    "label": "synthetic",
+    "sha256": "9e539efa8e030f2a619d236a3329ca72cf6fb347c19c1aedd68e0dcbdb451c6e"
+  },
+  {
+    "name": "motions-008.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0058_sora_0.mp4",
+    "label": "synthetic",
+    "sha256": "6209760e96ed9f02e0bb887e28cabcc0ab10e9d094813357a72086d0b7173174"
+  },
+  {
+    "name": "motionp-008.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0019_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "5644e575dcc4a4959c191bb2bd2b872ef7f90a5e8604a0007c669ff8f1c8c597"
+  },
+  {
+    "name": "coco-009.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000530052.jpg",
+    "label": "camera",
+    "sha256": "b70da6030fbc057f6393b45016d40dbf280839cf80119e2959b262198f5d6ad3"
+  },
+  {
+    "name": "genp-009.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0122.png",
+    "label": "synthetic",
+    "sha256": "e3154de53b051e3d0102af70047926e9c8e125c090e705bd6ededd12f30ab49e"
+  },
+  {
+    "name": "genq-009.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_07889_1.jpg",
+    "label": "synthetic",
+    "sha256": "8c31a0fb54681e446198c3c4a9de63123c80bc3c82001db53cad211d4f94249d"
+  },
+  {
+    "name": "genm-009.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/test/ai_gen/image_20265.png",
+    "label": "synthetic",
+    "sha256": "669a7d1ad2c11ed90b379d6133bb5c332969b54cc8e3030caa00fc246793c1e8"
+  },
+  {
+    "name": "sport-009.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/archery/-SqXDd4XIJM_000032_000042.mp4",
+    "label": "camera",
+    "sha256": "ebdeab83a9b315fcb20261ce3735c9688f5aa5aabd95ba42da9e182029ae8c16"
+  },
+  {
+    "name": "motiong-009.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_13_0.mp4",
+    "label": "synthetic",
+    "sha256": "55a15ae4896404d5747808b01fe2e3b4aed6e157f5aae48bc56d294b3841b05a"
+  },
+  {
+    "name": "motions-009.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0025_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "2763497629837213447810aebd305cdbbb8f2bf02a0f4c1e233a013f2ffeb84b"
+  },
+  {
+    "name": "motionp-009.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0097_pika2.2_1.mp4",
+    "label": "synthetic",
+    "sha256": "b3257dd1dd794f5fc8a124641a416a411ecd8d97d07b29ddb9f9e46e01f576ee"
+  },
+  {
+    "name": "coco-010.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000122927.jpg",
+    "label": "camera",
+    "sha256": "735ec03fb2b00c25e7ab87855c1bbe05a521b6e2ba26d17736a51949e8d1e21d"
+  },
+  {
+    "name": "genp-010.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0036.png",
+    "label": "synthetic",
+    "sha256": "c96be8ab78316347284285d99003a745e99932dc66fc8b9753a0f918d388d0c3"
+  },
+  {
+    "name": "genq-010.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_14038_0.jpg",
+    "label": "synthetic",
+    "sha256": "86052db049605b1883e61c12c71368b4cd4626d171bc101dedfd6dd448df9ec4"
+  },
+  {
+    "name": "genm-010.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_19930.png",
+    "label": "synthetic",
+    "sha256": "a011100949c2ec99a549d5b28c417c6bf05e80e0666c31e193eeda01210c3687"
+  },
+  {
+    "name": "sport-010.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/high_jump/01fAWEHzudA_000002_000012.mp4",
+    "label": "camera",
+    "sha256": "08f12cb643dd378e85de92124c8dca51ccf0c5ad7c6068742fb6a5d512958521"
+  },
+  {
+    "name": "motiong-010.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_44_0.mp4",
+    "label": "synthetic",
+    "sha256": "e25fd96f6ea4435503855d6ba25d51141ab5131b201ac741a16daaee2120685d"
+  },
+  {
+    "name": "motions-010.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0010_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "3850e9b37857c0e84da53e28fa0d2dfa8cc24fc3e800391d033e8440b6a56719"
+  },
+  {
+    "name": "motionp-010.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0041_pika2.2_1.mp4",
+    "label": "synthetic",
+    "sha256": "fbaa7edc4e210426eeaa9634a3232cf2b45a914ff4acc7bd3c8f8cea1e8de11a"
+  },
+  {
+    "name": "coco-011.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000095069.jpg",
+    "label": "camera",
+    "sha256": "ede9efc081430c76f84a0a7faa54e785abc03f5996f9e51a6854351ce4c8c644"
+  },
+  {
+    "name": "genp-011.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0191.png",
+    "label": "synthetic",
+    "sha256": "bd8916dab1497eefc8a1cfff50f36ac43d9d97239140e80f2ef14dc47cb16b8f"
+  },
+  {
+    "name": "genq-011.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_07594_0.jpg",
+    "label": "synthetic",
+    "sha256": "d750fab6a96ad8286cd14d7c518cc28b04b8597ea74f0e2c1ff9eebfe9bc16b8"
+  },
+  {
+    "name": "genm-011.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_13414.png",
+    "label": "synthetic",
+    "sha256": "d71906dd81cc8077b09004bd7c764acb74cd0f5def02d5329e104ed0aa8ad59e"
+  },
+  {
+    "name": "sport-011.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/bowling/5NLQMrXzCQA_000003_000013.mp4",
+    "label": "camera",
+    "sha256": "cc7656c6cd178a94fe002a74a706ec3aa212a9239f36bfa0cd3bb69b35f97e97"
+  },
+  {
+    "name": "motiong-011.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_69_0.mp4",
+    "label": "synthetic",
+    "sha256": "05d194de28bef3185458d3aff0870f4151d52cfe2b853af7c665803940a6dd45"
+  },
+  {
+    "name": "motions-011.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0075_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "b90050d45be6b19d0dbe7926904b0f892ae7c60d195dcd47ae23c4a2d47296e7"
+  },
+  {
+    "name": "motionp-011.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0086_pika2.2_1.mp4",
+    "label": "synthetic",
+    "sha256": "410b3202812b317e0934d5534d637f7bb377f5100a81c43c2c54738801c4ba7d"
+  },
+  {
+    "name": "coco-012.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000214224.jpg",
+    "label": "camera",
+    "sha256": "ca199a84eddac5da5ee8f7e852328aeaa583ada32033d67bf3e31ca98a7a7db3"
+  },
+  {
+    "name": "genp-012.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0079.png",
+    "label": "synthetic",
+    "sha256": "6c86e65ce8427d8de26e76e6d17e45543ce61ee7753c84c73d3e17432d1589a7"
+  },
+  {
+    "name": "genq-012.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_01067_0.jpg",
+    "label": "synthetic",
+    "sha256": "05e38d46d407fd827f35dcfb717035041e7b7f324905a0510986d0a9a9af85b3"
+  },
+  {
+    "name": "genm-012.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_3049.png",
+    "label": "synthetic",
+    "sha256": "f9d8c0e0e8c46ac50d43f8b1860006257717d5c61fb6f419ce3f196b25e962d9"
+  },
+  {
+    "name": "sport-012.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/bowling/5Vu8HJ__eMg_000277_000287.mp4",
+    "label": "camera",
+    "sha256": "99694cc15697cc0b7c30c3c610c125aadff27de13aa5a316878cd75254cff969"
+  },
+  {
+    "name": "motiong-012.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_30_0.mp4",
+    "label": "synthetic",
+    "sha256": "ef70ced4c18ff206570a57dd3cf53a4f27122e835c797cefc95e571889814415"
+  },
+  {
+    "name": "motions-012.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0059_sora_1.mp4",
+    "label": "synthetic",
+    "sha256": "f68f7fbc953cf4d2aef16d1d516830bac30410e5239af7c4b2f29009c3272731"
+  },
+  {
+    "name": "motionp-012.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0000_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "3283ca7fe17a4d90eee81fb3f53665704b7e9c7c68b5b14013b69fddd09a9637"
+  },
+  {
+    "name": "coco-013.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000389315.jpg",
+    "label": "camera",
+    "sha256": "b05498893037eedd4c1781b6dd8cdabfe77b008ad643fcf9b5e7213491a230be"
+  },
+  {
+    "name": "genp-013.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0135.png",
+    "label": "synthetic",
+    "sha256": "435ff01e3af5d68840babe3c7b7a7f93b9130fd50f932d824b6b7947e6ac4ced"
+  },
+  {
+    "name": "genq-013.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_10998_0.jpg",
+    "label": "synthetic",
+    "sha256": "27d5daed08fa5961bb3b2f784c13d7509a1f481815f3b9dda5046c723c3b2ae7"
+  },
+  {
+    "name": "genm-013.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_9302.png",
+    "label": "synthetic",
+    "sha256": "597403e74ecb5bb8a9de71bd52557cf68139c5b8e460f12302e04c895d70994e"
+  },
+  {
+    "name": "sport-013.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/high_jump/-I8dtKUUSQY_000001_000011.mp4",
+    "label": "camera",
+    "sha256": "07c69068123ebcf5c93c60b68fa60ffcc01a2fb206a927f2a84bbeaadc7b6073"
+  },
+  {
+    "name": "motiong-013.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_41_0.mp4",
+    "label": "synthetic",
+    "sha256": "7830315985126b8136e7266631a5dc4f24b1eac240707dc81fedd43fb4ff83ab"
+  },
+  {
+    "name": "motions-013.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0022_sora_0.mp4",
+    "label": "synthetic",
+    "sha256": "da3a589bd9d73372e092648019a8babf2179843d8cdea3d30ef87546dd7fa3c0"
+  },
+  {
+    "name": "motionp-013.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0043_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "da42177ed3cfeedc754f68a1821d5eadfb90904b5dfaf9d6c4fa70a92b583e48"
+  },
+  {
+    "name": "coco-014.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000029397.jpg",
+    "label": "camera",
+    "sha256": "4185e741b14c3e6e2b9da920217a988d08cb89dfc41d377c3aeb4f1e41d8c2f3"
+  },
+  {
+    "name": "genp-014.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0168.png",
+    "label": "synthetic",
+    "sha256": "e7eb5de306b940fb8c421cae13a96e19ae83edb091d61f0ebee2d09f4f3e057e"
+  },
+  {
+    "name": "genq-014.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_18219_0.jpg",
+    "label": "synthetic",
+    "sha256": "a9c9444c5843efaf6e138c43469a46a28713ea888e903ae482413e630ada5999"
+  },
+  {
+    "name": "genm-014.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/test/ai_gen/image_11731.png",
+    "label": "synthetic",
+    "sha256": "27ad0c717e163daf4d5803efe186e4de2fafd23d66b7a86c09902af96d18a897"
+  },
+  {
+    "name": "sport-014.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/marching/6ofkyLo6dns_000102_000112.mp4",
+    "label": "camera",
+    "sha256": "26075c8b7ebe8c932df195bbd4756025f38380e5c1bf233d6748f1c1f011bda7"
+  },
+  {
+    "name": "motiong-014.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_46_0.mp4",
+    "label": "synthetic",
+    "sha256": "772ee69612b631a86aa290fe789aa7b269c25cb5cff8e8dd251a9894b79365f4"
+  },
+  {
+    "name": "motions-014.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0013_sora_0.mp4",
+    "label": "synthetic",
+    "sha256": "55e1d59b606ba06e6b07ee3a7deee563ec4d3490ccc7e631f7da492db1f3dd62"
+  },
+  {
+    "name": "motionp-014.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0066_pika2.2_0.mp4",
+    "label": "synthetic",
+    "sha256": "a4a29f5352deaef3d7f1fa21a306b40ba9e92be3e05f4e14078418d182fc22fd"
+  },
+  {
+    "name": "coco-015.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000532058.jpg",
+    "label": "camera",
+    "sha256": "3b6990cfb16374c2e2a7bf4387c2a99bdd93d85c26abaaed29ddd92dfc6487d9"
+  },
+  {
+    "name": "genp-015.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0039.png",
+    "label": "synthetic",
+    "sha256": "554acae0b22230180e11e09af1110f15a529de4ebd3c79431b3720ad0a6d693b"
+  },
+  {
+    "name": "genq-015.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_01376_0.jpg",
+    "label": "synthetic",
+    "sha256": "d5f50ec1fd41e96e13bd863050f890b22d1f277c1f9faca1b1b9451a3e112229"
+  },
+  {
+    "name": "genm-015.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_15234.png",
+    "label": "synthetic",
+    "sha256": "19e41dba8ef5dbc0c8e7b3e5f9e6e192284a66abe27b80734dd171d6fae326ef"
+  },
+  {
+    "name": "sport-015.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/flying_kite/-cMsP8DzCls_000019_000029.mp4",
+    "label": "camera",
+    "sha256": "dc675044351c47db4609d765fa02b96a26492ecedea0ff8362f8f98e389975d0"
+  },
+  {
+    "name": "motiong-015.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3.1/resolve/9b5ffd5a1ce186b746990e554dba2a03ee74434d/videos/veo31_07_0.mp4",
+    "label": "synthetic",
+    "sha256": "a0e7e45633bba6552e33cda9efaa78e9c8372a65c88a7661f10e93f353f6f528"
+  },
+  {
+    "name": "motions-015.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0024_sora_0.mp4",
+    "label": "synthetic",
+    "sha256": "e48220b813fbc02d8893940e84cf3cccfdef7bbfaec80a555b2a8b69c20d1884"
+  },
+  {
+    "name": "motionp-015.mp4",
+    "source": "https://huggingface.co/datasets/Rapidata/text-2-video-human-preferences-veo3/resolve/55e98493697808a5acb26a827a154a1b323b15ef/videos/0064_pika2.2_1.mp4",
+    "label": "synthetic",
+    "sha256": "732eef8c03d1f6649bbd08572a3250f418d857f64bb6484a66b847c607df914c"
+  },
+  {
+    "name": "coco-016.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000283037.jpg",
+    "label": "camera",
+    "sha256": "468c710d83cdc6db7be6b4a2c0902d2e02aeba6dc364f214a7dcb8bc85c441d4"
+  },
+  {
+    "name": "genp-016.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0040.png",
+    "label": "synthetic",
+    "sha256": "5ee82b7960c9f2214bb9be75b5478dbc6a410fd118678acf1f7aba4fa2aebd85"
+  },
+  {
+    "name": "genq-016.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_18099_0.jpg",
+    "label": "synthetic",
+    "sha256": "840ca0868b7dd1ca5a7fb9fa47e825b610251b195b1a363a69e666b2fd692687"
+  },
+  {
+    "name": "genm-016.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_11638.png",
+    "label": "synthetic",
+    "sha256": "61a488a80f91c0cf14cb678ba4b3346769c28209007966940199cb0a8354ae2f"
+  },
+  {
+    "name": "sport-016.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/flying_kite/-hcslrR9Xjg_000007_000017.mp4",
+    "label": "camera",
+    "sha256": "0b86cf22e793263fd87e48b0b2024de98fda0c413c4eaffc1502f2782c52f3aa"
+  },
+  {
+    "name": "coco-017.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000150726.jpg",
+    "label": "camera",
+    "sha256": "21b3a0928964f83cd10bcc2766e27d7c0a574e1a1477dad52703e5594670ca45"
+  },
+  {
+    "name": "genp-017.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0021.png",
+    "label": "synthetic",
+    "sha256": "836182dce1b6a36a4ec8cf548dd0569597770bf21b637642fff80575697efb40"
+  },
+  {
+    "name": "genq-017.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_19587_0.jpg",
+    "label": "synthetic",
+    "sha256": "8829d4cf1db293552692069ae33f4f56ac2f231cd333d6f232bd54eca9e4efec"
+  },
+  {
+    "name": "genm-017.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_13702.png",
+    "label": "synthetic",
+    "sha256": "5522e1a9a6d1a442eb64d93540b00d54d2e02bd517c96681f53a4aff756bce9a"
+  },
+  {
+    "name": "sport-017.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/high_jump/6VTvoRhQCxU_000003_000013.mp4",
+    "label": "camera",
+    "sha256": "193a92f30d34e151a8707a257187fa59cbef0dd07bc7c377013bff2a3839b551"
+  },
+  {
+    "name": "coco-018.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000403353.jpg",
+    "label": "camera",
+    "sha256": "6c775b14fadf4e5ca3fc236117ce0aece4dc1503c8264e54b32578ab36592b18"
+  },
+  {
+    "name": "genp-018.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0152.png",
+    "label": "synthetic",
+    "sha256": "317393ff1fbbba90cfc371654e220b42274b9d6d3cecfe2137b2d9dcabad8edd"
+  },
+  {
+    "name": "genq-018.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_03164_0.jpg",
+    "label": "synthetic",
+    "sha256": "c2dcac256f1c97e3bd3343e33bc3134de383a2480772e4bf38bda7be6696e2ca"
+  },
+  {
+    "name": "genm-018.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/test/ai_gen/image_16200.png",
+    "label": "synthetic",
+    "sha256": "b83586294cbc749818136189ab09f5e96d2003f9c35ea79e762712a5f7d4055b"
+  },
+  {
+    "name": "sport-018.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/marching/1m-Kdky1y84_000022_000032.mp4",
+    "label": "camera",
+    "sha256": "6d43f815ca1b109ef9f1ff49d21f33c5015e9ab5d362367b1f35e2bbe108a84b"
+  },
+  {
+    "name": "coco-019.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000158227.jpg",
+    "label": "camera",
+    "sha256": "390ad996e8ccf072f6f95ca655cbc9304993e52712c3e5cf5610f1dd473ce891"
+  },
+  {
+    "name": "genp-019.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0026.png",
+    "label": "synthetic",
+    "sha256": "7e3f5bb37c8aee38e8bb07b1fe0da9ebd8ff89dccd96409d92b60322aecad550"
+  },
+  {
+    "name": "genq-019.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/4/GI2_21898_0.jpg",
+    "label": "synthetic",
+    "sha256": "1c7024cdae99febb2f67351cc65b5312d0c795c9621d9ceffb65eb9ffb33baa1"
+  },
+  {
+    "name": "genm-019.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_20060.png",
+    "label": "synthetic",
+    "sha256": "fa5e7c0ce313c9780d8ff6f6ccd0803ca293d62d5bcf53c9102a7e441ac3baa4"
+  },
+  {
+    "name": "sport-019.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/marching/9Xc_Kf9gYQU_000451_000461.mp4",
+    "label": "camera",
+    "sha256": "965f30db751445bc64928140fc68bdcdbfae8d9df0cd0bf3e1e7e0ed912b9ddd"
+  },
+  {
+    "name": "coco-020.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000331817.jpg",
+    "label": "camera",
+    "sha256": "d3998c56c380a7e22455cd99bc940da1fe5eefd1f471ddb1316a351e81a9130e"
+  },
+  {
+    "name": "genp-020.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0033.png",
+    "label": "synthetic",
+    "sha256": "35245ff07d9f163c2a63b932a03cbbbeb726a8705e175be7034f6eee7fb21cf7"
+  },
+  {
+    "name": "genq-020.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_03389_0.jpg",
+    "label": "synthetic",
+    "sha256": "61369958b40308b9678914e7e5247e3877d2acb66f518c97d79abda88c40b001"
+  },
+  {
+    "name": "genm-020.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_15183.png",
+    "label": "synthetic",
+    "sha256": "91f7adcc79234055d5a097393c3e421aeb49d4b0c811e385aeaa87d77039414f"
+  },
+  {
+    "name": "sport-020.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/high_jump/-v6Dj_-drts_000003_000013.mp4",
+    "label": "camera",
+    "sha256": "b27bb68bcda776a723a1927ed5915cc25f0ded78687c19d483477af7576be5ba"
+  },
+  {
+    "name": "coco-021.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000083113.jpg",
+    "label": "camera",
+    "sha256": "7b1ee2a4a38edc0247d08f645a4c65ed3184a9035198e5e0b4f00e735aa807b0"
+  },
+  {
+    "name": "genp-021.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0005.png",
+    "label": "synthetic",
+    "sha256": "49222d86c13c72aca936acb970985e976cf582eda692785ea8525b1085f1a187"
+  },
+  {
+    "name": "genq-021.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_14766_0.jpg",
+    "label": "synthetic",
+    "sha256": "7b87c282e24c0fd03a58e5f6fa121e8e3a8e4061f6527b7073c63d05b056d4ce"
+  },
+  {
+    "name": "genm-021.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_1404.png",
+    "label": "synthetic",
+    "sha256": "aaf78222ea8cf5ec384a049052b0afb414817e0354e27f24569f5c2630026475"
+  },
+  {
+    "name": "sport-021.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/archery/27jJKXiB9Y8_000009_000019.mp4",
+    "label": "camera",
+    "sha256": "8898e0d4aa303f45a2fc8b871f421eebf194420b719a78b125f5414e1e781a19"
+  },
+  {
+    "name": "coco-022.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000492077.jpg",
+    "label": "camera",
+    "sha256": "16c697f38aa036da979494b579d337c41fc7a4529802372f7e7c535478b6103d"
+  },
+  {
+    "name": "genp-022.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0014.png",
+    "label": "synthetic",
+    "sha256": "987e26b7097ce0311ca3f6f8b979a99144e01c618bbabe8f09b40e414dabe22e"
+  },
+  {
+    "name": "genq-022.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_08160_0.jpg",
+    "label": "synthetic",
+    "sha256": "336a12ade169b01887e6c7ee2e8ab9008f462ff6ececbddfaa02618e02d12fc3"
+  },
+  {
+    "name": "genm-022.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_2890.png",
+    "label": "synthetic",
+    "sha256": "c999db97d938a71efd1c38c192c1bc24a17316c04fe131f2c080314b5f1def3e"
+  },
+  {
+    "name": "sport-022.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/archery/-OVw1usq968_000213_000223.mp4",
+    "label": "camera",
+    "sha256": "619ee3c542921e564a73b6e9373c139abacefb1d486eccc19967ddd38a09e8e3"
+  },
+  {
+    "name": "coco-023.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000341719.jpg",
+    "label": "camera",
+    "sha256": "8556cac9bfb0f8cd5ddd65f50b63a21b27c069ad7e5ccfa4e4799a805ade7154"
+  },
+  {
+    "name": "genp-023.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0067.png",
+    "label": "synthetic",
+    "sha256": "1218a535cd595b8597e3ef2dbd178d0e63193a0efe6d3892b17c652865f6702f"
+  },
+  {
+    "name": "genq-023.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_18507_0.jpg",
+    "label": "synthetic",
+    "sha256": "cb65b0598b389d0152cb87d928889aaff4d83e4aa211f9c9b43aa69c3cd06fb8"
+  },
+  {
+    "name": "genm-023.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_13179.png",
+    "label": "synthetic",
+    "sha256": "99ecf7b7b2818f20f584ade9b9b9241431d890f5c12cc34f98b8e023e18ebf7f"
+  },
+  {
+    "name": "sport-023.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/flying_kite/-0yuyrbruYM_000079_000089.mp4",
+    "label": "camera",
+    "sha256": "8a17b9fe9af3cde22eb878530384e2786a86bdafd757b79075dab451dad01965"
+  },
+  {
+    "name": "coco-024.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000462904.jpg",
+    "label": "camera",
+    "sha256": "66bf2d89c61ed4b4d550a86e18856b54e2358b4df3a42dbd3062370842754d4a"
+  },
+  {
+    "name": "genp-024.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0054.png",
+    "label": "synthetic",
+    "sha256": "e430d2230d32b77fed7c19d257e3ebcedf810d29392ae1edd5d4b5f36996eddc"
+  },
+  {
+    "name": "genq-024.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_09473_2.jpg",
+    "label": "synthetic",
+    "sha256": "87b931d10b633c5adfe31f48143144c95418fa0944f1fc6b5af0203b111cea3c"
+  },
+  {
+    "name": "genm-024.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_4389.png",
+    "label": "synthetic",
+    "sha256": "56c1abb998901aeb13c63fb632908ee5472d805fb77e221e9db2175f0e29583b"
+  },
+  {
+    "name": "sport-024.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/marching/8HlGfWcUWlY_000075_000085.mp4",
+    "label": "camera",
+    "sha256": "dbc1bd26786b2fb9bbf45f5eb038bc3a55099239f42b75742f69cf47c2841023"
+  },
+  {
+    "name": "coco-025.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000407960.jpg",
+    "label": "camera",
+    "sha256": "51f7127dae6728b6f2ea96b02c8cdefc21fb03cff7a4f459af32debf6215790c"
+  },
+  {
+    "name": "genp-025.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0174.png",
+    "label": "synthetic",
+    "sha256": "81abbf4c758b016c3d95c2876f18a5a1dcf8e792252a51bff53089db331edecc"
+  },
+  {
+    "name": "genq-025.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_06892_0.jpg",
+    "label": "synthetic",
+    "sha256": "ee70b6df85ceaaa7f95ab6c6fb02f0f703f2d4d16466a637d89fc317b299fc49"
+  },
+  {
+    "name": "genm-025.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_50558.png",
+    "label": "synthetic",
+    "sha256": "b3b30fce39cff106bd0b16f0df07c6482787f125ab4ea6207e810a984b0c655d"
+  },
+  {
+    "name": "sport-025.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/archery/36E29x22tnQ_000018_000028.mp4",
+    "label": "camera",
+    "sha256": "021689f2fd9a4637c6560677d1878a45ba48be277975094083c4a8d1450a5b66"
+  },
+  {
+    "name": "coco-026.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000052017.jpg",
+    "label": "camera",
+    "sha256": "7190d285796bad80a5949d171b6c05b8ad354c1b418981c55ed85376c624d48b"
+  },
+  {
+    "name": "genp-026.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0011.png",
+    "label": "synthetic",
+    "sha256": "2fd6c1ad4d95e8a283b1c1b35750114e044fb27aaa5c46c5991cf4b42081f584"
+  },
+  {
+    "name": "genq-026.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_12962_0.jpg",
+    "label": "synthetic",
+    "sha256": "77fad1df16d457515a750d8c1a4b6358d0de4e52981eea13585e27502cae6ea0"
+  },
+  {
+    "name": "genm-026.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/test/ai_gen/image_12867.png",
+    "label": "synthetic",
+    "sha256": "2fbffded9f2fbb708cbe3cbb49f059b70e89f94db3700bc334fc92478f702727"
+  },
+  {
+    "name": "sport-026.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/high_jump/-xQtkrkZSJ0_000006_000016.mp4",
+    "label": "camera",
+    "sha256": "63df233332d41ee886e4f8fa5900a4b3e4672a029f74fe194905698fd2e7e290"
+  },
+  {
+    "name": "coco-027.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000066523.jpg",
+    "label": "camera",
+    "sha256": "49adf223db2be0c58fd0fcd78f8ba77c004b2a4d9ee399e1788f5257d21c1063"
+  },
+  {
+    "name": "genp-027.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0183.png",
+    "label": "synthetic",
+    "sha256": "2a3dd4b9deed01d4bc7cb89c8cda639a98f3804806337bb9bfa145a27d801992"
+  },
+  {
+    "name": "genq-027.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_07686_1.jpg",
+    "label": "synthetic",
+    "sha256": "32d9aa86a3af6f9851f7e01b5537b25d7dc58bf5bbc94b34e6c9cdcf59207c7f"
+  },
+  {
+    "name": "genm-027.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_14679.png",
+    "label": "synthetic",
+    "sha256": "ab78c878d6b80abcf741fa663d0c9a92d5a8b8909d708b14277d12c78efb3e2d"
+  },
+  {
+    "name": "sport-027.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/archery/3and4vWkW4s_000011_000021.mp4",
+    "label": "camera",
+    "sha256": "8d029ab048f571b136a8c0afddbbac022606022ca95307a78655dbde9735a562"
+  },
+  {
+    "name": "coco-028.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000492284.jpg",
+    "label": "camera",
+    "sha256": "fe7f8b4de9c3e062b413ae8e5688cb854a595bdcddc1b02566fb6e64b93b92fc"
+  },
+  {
+    "name": "genp-028.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0053.png",
+    "label": "synthetic",
+    "sha256": "fda383c21aab59aeee3d0395bd9aac519d6d6218e6e9fbf57835cbd40bf70c49"
+  },
+  {
+    "name": "genq-028.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_15779_0.jpg",
+    "label": "synthetic",
+    "sha256": "5b23e4a598a7d04c22ffffda307ae0c43b110435440ab41e201ca4fc37214fe3"
+  },
+  {
+    "name": "genm-028.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_13646.png",
+    "label": "synthetic",
+    "sha256": "7667bddcb7916ff5d3bec87448647e37743f9aa9ff6106cfccaf80c6d81b68d8"
+  },
+  {
+    "name": "sport-028.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/bowling/-A3CcrEtLpM_000000_000010.mp4",
+    "label": "camera",
+    "sha256": "f1215fe98e9b6191e3fad31b5567fd8c07f7f27ff3ea9897b001f06608fef6ae"
+  },
+  {
+    "name": "coco-029.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000457848.jpg",
+    "label": "camera",
+    "sha256": "6e9469b8a812fdf9a74827d59f13d008887af615e6fe27cd2f4418333f4d2caa"
+  },
+  {
+    "name": "genp-029.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0162.png",
+    "label": "synthetic",
+    "sha256": "e3ef552906fbfe3949ecebf2741444b17753da8400b62fd0463469894bda23a2"
+  },
+  {
+    "name": "genq-029.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_11114_0.jpg",
+    "label": "synthetic",
+    "sha256": "da311fb923e81d6cc9cddf95c20dfd96358a1640ed4d9651faa2964a5204777c"
+  },
+  {
+    "name": "genm-029.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_5296.png",
+    "label": "synthetic",
+    "sha256": "7bff35bed2b7cd345c6071072de2331cbd22a8942c03f3432b6471534ca5021d"
+  },
+  {
+    "name": "sport-029.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/archery/-GcVBfs4zw8_000007_000017.mp4",
+    "label": "camera",
+    "sha256": "40deee68aad759a4fab496a1ef5d13843ac5c76aa4631babd05456627d7180a9"
+  },
+  {
+    "name": "coco-030.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000300842.jpg",
+    "label": "camera",
+    "sha256": "fad309ca43a0f40b1f3bee68bbeac0c2ab60557301947a96c0acf2d0a24a385d"
+  },
+  {
+    "name": "genp-030.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0013.png",
+    "label": "synthetic",
+    "sha256": "706fd07fb934d4848116d63ad4b79929a381352fd23365ca656b3a42231b6abc"
+  },
+  {
+    "name": "genq-030.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/0/GI2_04283_0.jpg",
+    "label": "synthetic",
+    "sha256": "05973d89a62f699853199d7fb684d654d694bd5949e01ee1b486bf6ca28a59cf"
+  },
+  {
+    "name": "genm-030.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_14156.png",
+    "label": "synthetic",
+    "sha256": "6ceb854bf8d29d11dbbc7e309ac58c2e5f1ee4d8c48c1bbe52474a652e16bea2"
+  },
+  {
+    "name": "sport-030.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/marching/-BLN3nHFjJU_000663_000673.mp4",
+    "label": "camera",
+    "sha256": "12cae3a88759f0b9110e144d57ab76d2a7a53ef47bf4cc50840e01ec71b592f9"
+  },
+  {
+    "name": "coco-031.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000477805.jpg",
+    "label": "camera",
+    "sha256": "cc5693690f874de2a2bf9eb249b3125bab0bf7f6f0a464c61a63c488478383d5"
+  },
+  {
+    "name": "genp-031.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0196.png",
+    "label": "synthetic",
+    "sha256": "395dfed234c9075bfe033bc4cedf15c08d1c96ed5f6aafa628dc43de02e4eea5"
+  },
+  {
+    "name": "genq-031.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/4/GI2_20920_0.jpg",
+    "label": "synthetic",
+    "sha256": "8315ed0b92f92f5b4755e36a64201ae94ed8330c2684e29efaaa63ef8041fc74"
+  },
+  {
+    "name": "genm-031.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_12338.png",
+    "label": "synthetic",
+    "sha256": "8786556c5a1122cd5909a026701acc45596019f91f5158c6b35a3d76aad1bfb0"
+  },
+  {
+    "name": "sport-031.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/marching/-HA8GREOoSQ_000313_000323.mp4",
+    "label": "camera",
+    "sha256": "72aaddef8335658682aebbbbf676b7bcadb528fe0d562a538507861d34a959e5"
+  },
+  {
+    "name": "coco-032.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000396205.jpg",
+    "label": "camera",
+    "sha256": "e221dc08396f57cc9d57c1dde2502e9ac5168fa643802d4822f62de4837fd73c"
+  },
+  {
+    "name": "genp-032.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0096.png",
+    "label": "synthetic",
+    "sha256": "436b7e288a8864e5871cf3b34c156d8833025bfde160cb79f7d524ba988b7531"
+  },
+  {
+    "name": "genq-032.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_06418_0.jpg",
+    "label": "synthetic",
+    "sha256": "82f57f5e8bdc589569b154edfeb09ab159be1c02ecbbe7480ed42df5a5860606"
+  },
+  {
+    "name": "genm-032.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/test/ai_gen/image_9486.png",
+    "label": "synthetic",
+    "sha256": "415fd0c65d323854d0d9b48d04eebe8a3f7e11073e742f109a65d9563ed8cefc"
+  },
+  {
+    "name": "sport-032.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/high_jump/5gVK5JsNRSc_000005_000015.mp4",
+    "label": "camera",
+    "sha256": "17185fb95bf77929cf896fdf742985432aa817b978ecfae945b77d6940c81ce9"
+  },
+  {
+    "name": "coco-033.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000220732.jpg",
+    "label": "camera",
+    "sha256": "81b9254c750f52ebc8fcc5fa421ab8a3ac430db19f541bfb7541adada76a6a30"
+  },
+  {
+    "name": "genp-033.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0124.png",
+    "label": "synthetic",
+    "sha256": "44294ef3bb7ecb0de217e68cbaa4f0ead40e98563d53b78fe8d61ed719233483"
+  },
+  {
+    "name": "genq-033.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_08788_0.jpg",
+    "label": "synthetic",
+    "sha256": "bb5360012bac94de960fd7971525d5fc3f275ff840f8ad9d6a7d35847e399c68"
+  },
+  {
+    "name": "genm-033.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_18187.png",
+    "label": "synthetic",
+    "sha256": "b696028cf243bff9d0fa58f452e55cc73fbfb59ec4c7703968d64eee42f3a9eb"
+  },
+  {
+    "name": "sport-033.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/archery/-Njxj40a0OQ_000000_000010.mp4",
+    "label": "camera",
+    "sha256": "59b514b81562e6786ccb80f20789466d881a97abfd986454a71874ee6d09d255"
+  },
+  {
+    "name": "coco-034.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000327605.jpg",
+    "label": "camera",
+    "sha256": "346cfff27f93a91c4293cbc8e6015909c70b1175c050c17d25f7e49d208639a5"
+  },
+  {
+    "name": "genp-034.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0038.png",
+    "label": "synthetic",
+    "sha256": "c041614df228ac6bff6339b10f70968f2b7a1b30732d634d682875302eb6238f"
+  },
+  {
+    "name": "genq-034.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_05585_0.jpg",
+    "label": "synthetic",
+    "sha256": "543708251a78a19874bff55135655c17b5876952fb948efa455c8baa2f663446"
+  },
+  {
+    "name": "genm-034.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_13703.png",
+    "label": "synthetic",
+    "sha256": "fb2faf5a4d525b4a2bd9ff892273bc4d26d1ca70a62adfceb22ab6b437215ee8"
+  },
+  {
+    "name": "sport-034.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/archery/3hoSk280ndk_000025_000035.mp4",
+    "label": "camera",
+    "sha256": "af45f84b382134736fcc3a3ea67f8c48c1433d7c73649448656b5b5aa61a94e7"
+  },
+  {
+    "name": "coco-035.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000251140.jpg",
+    "label": "camera",
+    "sha256": "79008d18027248dca70b4b61895deb7242f5f1179befdca36f562121b188291e"
+  },
+  {
+    "name": "genp-035.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0057.png",
+    "label": "synthetic",
+    "sha256": "44746c57c6588754dc316e5b852429090ba6b908b3ebe4b04b5f5ebecfcc36ca"
+  },
+  {
+    "name": "genq-035.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_09030_0.jpg",
+    "label": "synthetic",
+    "sha256": "6d8494fa08ca1e2d0cc69dd74146c647b4a84254b45d9aa4703d9028f15d5c4b"
+  },
+  {
+    "name": "genm-035.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_19119.png",
+    "label": "synthetic",
+    "sha256": "e3dac4f2248b9fa9ec93a169d933c62e5e2293e60334f406a4a6e78f5c07ff2e"
+  },
+  {
+    "name": "sport-035.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/archery/-Qz25rXdMjE_000014_000024.mp4",
+    "label": "camera",
+    "sha256": "7a1414a5416608496603e195f9402d2eb9cc900128f651b2c930fc75b9135bab"
+  },
+  {
+    "name": "coco-036.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000498857.jpg",
+    "label": "camera",
+    "sha256": "ca1df77c551d1af2c03289368d7c6efe9b02e2f2cb35ace02873d36ea641c973"
+  },
+  {
+    "name": "genp-036.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0133.png",
+    "label": "synthetic",
+    "sha256": "8fbcf8fe6bb624ab0b06279f1820710e6327622f27036b481291684cdfaa9998"
+  },
+  {
+    "name": "genq-036.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/1/GI2_05848_3.jpg",
+    "label": "synthetic",
+    "sha256": "6a163334d4fa6d642285d672fa0e26d969851d5b6cf3c743025709ebb8a40132"
+  },
+  {
+    "name": "genm-036.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/valid/ai_gen/image_4387.png",
+    "label": "synthetic",
+    "sha256": "82a22c6f5fe867f135e0f70be40eccb920e493f86cc8b91bc5599d231765a626"
+  },
+  {
+    "name": "sport-036.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/high_jump/4DP5vsyAg1c_000003_000013.mp4",
+    "label": "camera",
+    "sha256": "7d6fa6a0ab404fb15b7bdb9c314f8072f62bd0a75969b3e1726aeefd6ac54ea4"
+  },
+  {
+    "name": "coco-037.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000132703.jpg",
+    "label": "camera",
+    "sha256": "78cb64743380a38e5d97d1e5e77b0e4bb13442e7fa9f32f364f363e8c310d39a"
+  },
+  {
+    "name": "genp-037.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0086.png",
+    "label": "synthetic",
+    "sha256": "5d9419bf1bdef335be6b651f29cd302495a189d6b373ad849d0dccb43767a772"
+  },
+  {
+    "name": "genq-037.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_16468_0.jpg",
+    "label": "synthetic",
+    "sha256": "1891e86585725e324b228150619b83b8e56c4c548661b3002857d2fc77caf472"
+  },
+  {
+    "name": "genm-037.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_10590.png",
+    "label": "synthetic",
+    "sha256": "095c05fa6616c93a09bdce983b5fbbc3147f9e21c95a027438e8fc858df8b52f"
+  },
+  {
+    "name": "sport-037.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/bowling/--dVV4_CSvw_000033_000043.mp4",
+    "label": "camera",
+    "sha256": "d6e7431bfd25916fc104e1ce6516feec3a0312f85c034a77b3d7aaea36b6e22a"
+  },
+  {
+    "name": "coco-038.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000376365.jpg",
+    "label": "camera",
+    "sha256": "a04f2f61686262a003c5faba0f835251e09a8de069ee7c8ad9b8a52b489ee583"
+  },
+  {
+    "name": "genp-038.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0004.png",
+    "label": "synthetic",
+    "sha256": "d0c0b05f4ddea798e142bb118e472e216afb3524de32995d69ecf4135b8369f2"
+  },
+  {
+    "name": "genq-038.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/2/GI2_13151_0.jpg",
+    "label": "synthetic",
+    "sha256": "84777f5d8e02bf1ff4a7c0c5d1918200df6a1109e1b70bca984287b91db02e2f"
+  },
+  {
+    "name": "genm-038.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_1128.png",
+    "label": "synthetic",
+    "sha256": "3e3eb6f67bd4559fbe120703186fe56ffc6c7226edf3a568feab43ba890cae47"
+  },
+  {
+    "name": "sport-038.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/flying_kite/29aSgwRL_7Q_000005_000015.mp4",
+    "label": "camera",
+    "sha256": "a9b62fc58d9547d10073905363b5d8e0481f42cf1455e46b6789d8a84a751da3"
+  },
+  {
+    "name": "coco-039.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000238866.jpg",
+    "label": "camera",
+    "sha256": "b5c7319f674a5eb9dd9f7374fd5142053ee13c81b036352e067bf53245f5a75f"
+  },
+  {
+    "name": "genp-039.png",
+    "source": "https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/resolve/01f43edd35eb2f47f5ea77cfb223d173083d61ad/image_0192.png",
+    "label": "synthetic",
+    "sha256": "6083eebcabc37029df02bc94e03f5c56e427b804b29eda20f341de935f3ddb65"
+  },
+  {
+    "name": "genq-039.jpg",
+    "source": "https://huggingface.co/datasets/Goku-OpenLab/gpt-image-2-prompts-datasets/resolve/5d347be762f9c8dc5bd0eaffb05778e47551855f/gpt-image-2/images/3/GI2_19479_0.jpg",
+    "label": "synthetic",
+    "sha256": "503d926e9011179b9995f735e872b5521a950bfe393e04e21c5c1939a970381a"
+  },
+  {
+    "name": "genm-039.png",
+    "source": "https://huggingface.co/datasets/ideepankarsharma2003/MidJourney-generated-images/resolve/76aaa50e7dba2b9f496afc790726409305c08223/ai_gen_images/train/ai_gen/image_10625.png",
+    "label": "synthetic",
+    "sha256": "dc7003734219e10ee5d33a5d9a39c231fee49c5381202dd4e398b91bf1a8fc02"
+  },
+  {
+    "name": "sport-039.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/marching/-2KezGiYpZA_000048_000058.mp4",
+    "label": "camera",
+    "sha256": "2b72da1dcf8454e571b78f6eb72b32695c607c7d71e84a6d8e1c200d0ebcee6c"
+  },
+  {
+    "name": "coco-040.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000309467.jpg",
+    "label": "camera",
+    "sha256": "7a1ada8ee345b521ada8fc4edfa95af5bdbf45067d40ce16cb1465d24c335e24"
+  },
+  {
+    "name": "sport-040.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/bowling/-ID7HUQnT5g_000010_000020.mp4",
+    "label": "camera",
+    "sha256": "62445dd4d5027335b5ba08e9a3a1fa28b8edfd5191fb92be70ca7c49ef50539e"
+  },
+  {
+    "name": "coco-041.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000367195.jpg",
+    "label": "camera",
+    "sha256": "04d1a6b409e54377a3be143fad6ae1ffd27dbdb55ffc8f1f2374afb3f416fecc"
+  },
+  {
+    "name": "sport-041.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/bowling/5P0Szq9VDYg_000021_000031.mp4",
+    "label": "camera",
+    "sha256": "3414a7f641f4eadfe200ed1f36f62bdfb6b790d68af1e2c58ba8b6264a5c2898"
+  },
+  {
+    "name": "coco-042.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000367569.jpg",
+    "label": "camera",
+    "sha256": "0bf18d631eee0bb297484c5ced6deeeced2d886461e37334cf297fe238202497"
+  },
+  {
+    "name": "sport-042.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/archery/-RZ9mL8wnJc_000025_000035.mp4",
+    "label": "camera",
+    "sha256": "aee174d7f7cfd2806b90216f1b1de219272d9fa67e85bb6dafac5405efca0bd6"
+  },
+  {
+    "name": "coco-043.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000029640.jpg",
+    "label": "camera",
+    "sha256": "11957ae08b2b2a3802cb671efab513fdc32ee83a31b390341f2db228b6015c8d"
+  },
+  {
+    "name": "sport-043.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/marching/5EVgOrjJjuM_000160_000170.mp4",
+    "label": "camera",
+    "sha256": "98514234e9ffd7c7797ac457f7126bfd1256dbc9e20c27208293ed79aaf8dfcc"
+  },
+  {
+    "name": "coco-044.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000013348.jpg",
+    "label": "camera",
+    "sha256": "8371f759628048bd294db70d9fbacb6d4f2558a12c25337fa04fea6418c9922a"
+  },
+  {
+    "name": "sport-044.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/flying_kite/3dnRiA5pSwU_000024_000034.mp4",
+    "label": "camera",
+    "sha256": "d39b6df0879cad6b1adb11904fff370dac5731f3ea0a1fe57d039fe20c2b0692"
+  },
+  {
+    "name": "coco-045.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000171382.jpg",
+    "label": "camera",
+    "sha256": "f96faf8870853b0f11e2746eb86cb0dbc7e34c1b4903e3d912aa857002ef9bf3"
+  },
+  {
+    "name": "sport-045.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/train/high_jump/-GH6c7i8sKg_000000_000010.mp4",
+    "label": "camera",
+    "sha256": "8ae0cb3aa2813b079c534f1c80de13b07743faf7ef904abe641a43cea0a09967"
+  },
+  {
+    "name": "coco-046.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000308587.jpg",
+    "label": "camera",
+    "sha256": "557e950736ea054d65b38fce45157c30f9a7b347f503a78f70b6ccb156b3f6a4"
+  },
+  {
+    "name": "sport-046.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/marching/AYslYdNVsMU_000272_000282.mp4",
+    "label": "camera",
+    "sha256": "e990245801f94a330db876ca7481bcfb5d590bea52903a40ef3cfe86b54f5d38"
+  },
+  {
+    "name": "coco-047.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000156643.jpg",
+    "label": "camera",
+    "sha256": "9d16c4c9af76cdf2d8163e07d0257958cca6f39f42aff0bf3c5713c070b83907"
+  },
+  {
+    "name": "sport-047.mp4",
+    "source": "https://huggingface.co/datasets/nateraw/kinetics-mini/resolve/9f4ed38128a355c352527209101be3e326471816/val/high_jump/5RIe5niLskU_000004_000014.mp4",
+    "label": "camera",
+    "sha256": "9f9b00b851d27b5d16e78d5dbeb3e7e727bb132c8c9d1e336eb3ae5774c7ebeb"
+  },
+  {
+    "name": "coco-048.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000498709.jpg",
+    "label": "camera",
+    "sha256": "a93dc2050f71b91bcba2390bcfa8bae6379152cd45ef4cf2426e28a31ffeb7aa"
+  },
+  {
+    "name": "coco-049.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000253002.jpg",
+    "label": "camera",
+    "sha256": "a8fa4e0fa0d88819f851e0f4252248312cc932b93bf7124ef213a661ea5355b0"
+  },
+  {
+    "name": "coco-050.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000337055.jpg",
+    "label": "camera",
+    "sha256": "a6182f269c232a632a3ddba5ac6e0f730bd4f61c8ab31fc236b988c422768237"
+  },
+  {
+    "name": "coco-051.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000075393.jpg",
+    "label": "camera",
+    "sha256": "b8b012e4b160e2487c81d4a3a851cb4bd184f4654393c0cf6b15c54317b0e512"
+  },
+  {
+    "name": "coco-052.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000119911.jpg",
+    "label": "camera",
+    "sha256": "1b5bac3644319f23c90ad7baaa952666c6a2625fe44ef4735548b4b44b017185"
+  },
+  {
+    "name": "coco-053.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000194940.jpg",
+    "label": "camera",
+    "sha256": "f8fd2daecf19f0313769c4c3f9440781ee11605e4c55bf164ea50936f68006ac"
+  },
+  {
+    "name": "coco-054.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000059386.jpg",
+    "label": "camera",
+    "sha256": "7af09698dd6c0363f0624980b1ab6bbdd2b19da734b88be0d7523e35c235d9a7"
+  },
+  {
+    "name": "coco-055.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000508101.jpg",
+    "label": "camera",
+    "sha256": "4bd7415ddffac93369a40f5592cffecd16cc2fac73d9ab34459f329a36aba295"
+  },
+  {
+    "name": "coco-056.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000092839.jpg",
+    "label": "camera",
+    "sha256": "8cef3815ef0704e21f1c9700db528de5159408edf517831c79b7eedab9a07557"
+  },
+  {
+    "name": "coco-057.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000167572.jpg",
+    "label": "camera",
+    "sha256": "985b318c5c52111da4903ff3d504d415b84251eaad8d4d129840e8c612aa74a4"
+  },
+  {
+    "name": "coco-058.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000389933.jpg",
+    "label": "camera",
+    "sha256": "27ccfbb2aec33b2e4ff4e03168119ddcbd3aadb021516bb7316d1c9468cca30e"
+  },
+  {
+    "name": "coco-059.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000550797.jpg",
+    "label": "camera",
+    "sha256": "294c85806d3553badf3b1cdb99287d962b991fc1dec09af2be028578e0812443"
+  },
+  {
+    "name": "coco-060.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000385719.jpg",
+    "label": "camera",
+    "sha256": "5863bcc4c3bb2fbdf5686991746e4dd488c6dff72f6247d9f941a77c9ebdd7b6"
+  },
+  {
+    "name": "coco-061.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000388056.jpg",
+    "label": "camera",
+    "sha256": "dae09ddbc116e2ffde1150640de08298620b6bef5e39e2caddbf16d6dadf4a2a"
+  },
+  {
+    "name": "coco-062.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000452084.jpg",
+    "label": "camera",
+    "sha256": "cde28c002bf0c170efe8b949d53d36cca3673cc49242171d44de9c7e88494b87"
+  },
+  {
+    "name": "coco-063.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000024567.jpg",
+    "label": "camera",
+    "sha256": "44891e1a27e3a262a3d879fa27d2749b31ca71d648f800952f4dccc248bc3743"
+  },
+  {
+    "name": "coco-064.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000050638.jpg",
+    "label": "camera",
+    "sha256": "7bddfb9dcb6fced3a5d40fa18ba6bd6ee2f769b37d980989620007b29765ff84"
+  },
+  {
+    "name": "coco-065.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000345261.jpg",
+    "label": "camera",
+    "sha256": "50185fa3ae65f9e55050f329e255758ebff81e3a365e737edac6c8a1908c47cf"
+  },
+  {
+    "name": "coco-066.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000032081.jpg",
+    "label": "camera",
+    "sha256": "2acde5232e9dd81c012d6e0314f733985f603c95d7d482d5a52e4191daa00bae"
+  },
+  {
+    "name": "coco-067.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000117197.jpg",
+    "label": "camera",
+    "sha256": "fc504bd2e9215a5602428db2a642e3baa5e30920a57474dd3b27a21dd0b0f239"
+  },
+  {
+    "name": "coco-068.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000460333.jpg",
+    "label": "camera",
+    "sha256": "2443db7f57590ca2d38f600949cc89bf90ef36ed7b7343142a0afde657f75e96"
+  },
+  {
+    "name": "coco-069.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000343706.jpg",
+    "label": "camera",
+    "sha256": "4207680ffcb21507f686d815a1119b4f7d1d70b1a766addbd0d0f15cc31cc493"
+  },
+  {
+    "name": "coco-070.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000099114.jpg",
+    "label": "camera",
+    "sha256": "609688ffdec87ab6416ee436ebc6520cab61d8f4db8d1e5072eb1d1772cffa98"
+  },
+  {
+    "name": "coco-071.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000417779.jpg",
+    "label": "camera",
+    "sha256": "a7b3cb4fedaf10a1b16043a9ab11d562538dec26ef555cb3525ac763fda9b22b"
+  },
+  {
+    "name": "coco-072.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000224664.jpg",
+    "label": "camera",
+    "sha256": "227fb6bfdc2acff13936f2e0c931d6d237447cd6b1ea29e836aed263f66a052e"
+  },
+  {
+    "name": "coco-073.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000210032.jpg",
+    "label": "camera",
+    "sha256": "23d2010f05ad0b9db319daca13eb0356edead8dc7e27993f3972cebb62fce957"
+  },
+  {
+    "name": "coco-074.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000267169.jpg",
+    "label": "camera",
+    "sha256": "1028af0f688a5264bd6946304e3e67f1a29822722ab26ae1af4ae16ce7e2c92e"
+  },
+  {
+    "name": "coco-075.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000169356.jpg",
+    "label": "camera",
+    "sha256": "acd7784c7a33da47014e5c55118789be664617e8028a8d89ada6b59b9212db25"
+  },
+  {
+    "name": "coco-076.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000273715.jpg",
+    "label": "camera",
+    "sha256": "d67892fbc83b2d8eb38b740fe2804c902b44d7fcc03d76d0952d38be08cc553a"
+  },
+  {
+    "name": "coco-077.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000151516.jpg",
+    "label": "camera",
+    "sha256": "f05d9729f784627a339dd5ed9689f31680001526f3d731baa37d5a7361c5da6a"
+  },
+  {
+    "name": "coco-078.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000147745.jpg",
+    "label": "camera",
+    "sha256": "2297abddf7dbbcbf4be69b6e950b7bb3ff5cdc31834820c427a1599ed656ef16"
+  },
+  {
+    "name": "coco-079.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000340930.jpg",
+    "label": "camera",
+    "sha256": "a5d2ff6f3bef3a3d053908adf0bfe7e4727c2287612391157711ad3ce5def638"
+  },
+  {
+    "name": "coco-080.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000525322.jpg",
+    "label": "camera",
+    "sha256": "1283cf4bf6ca266a9b22e3c9412a790829db816bae002b8176b3178fadbabd29"
+  },
+  {
+    "name": "coco-081.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000113589.jpg",
+    "label": "camera",
+    "sha256": "2bc5297bd8190417fa623f0140e05fd59e60e8a452796e26af4524b92d6e8ce5"
+  },
+  {
+    "name": "coco-082.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000032334.jpg",
+    "label": "camera",
+    "sha256": "68388310570b436dfccb56686a02d54621673b2d95074bfb6dab46388f22066d"
+  },
+  {
+    "name": "coco-083.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000480944.jpg",
+    "label": "camera",
+    "sha256": "d93e279fe681bff9f79cda02129731ce9abf2596a573aed2dbb3f2c237d9c7e2"
+  },
+  {
+    "name": "coco-084.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000159311.jpg",
+    "label": "camera",
+    "sha256": "75e28cc8ea7413ccf7fea0be2661d5ce8448dc71ded3d8aca3ab66701e66a2e2"
+  },
+  {
+    "name": "coco-085.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000198489.jpg",
+    "label": "camera",
+    "sha256": "d199d17ae41effbdd7b190888b03331e18905084d55c98bf6f7b6d9eb688c02a"
+  },
+  {
+    "name": "coco-086.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000429623.jpg",
+    "label": "camera",
+    "sha256": "2cb147fefa5e4a7fea0e2a87d0564864105df1b6c4d8adfa6b45ca9a74740bda"
+  },
+  {
+    "name": "coco-087.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000012280.jpg",
+    "label": "camera",
+    "sha256": "158ef0b15ff392039468263fa18735f81b39de9e8a7753e1e1aba7037262da56"
+  },
+  {
+    "name": "coco-088.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000103723.jpg",
+    "label": "camera",
+    "sha256": "c2b8c919404b382f029b6abcd068dfb22b0f051745ce146471d5ec38917941d6"
+  },
+  {
+    "name": "coco-089.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000168330.jpg",
+    "label": "camera",
+    "sha256": "704ded862e1cdf5132739e4564d433bf7cfd55a2c044fb9da2afcfec39aa64a8"
+  },
+  {
+    "name": "coco-090.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000007991.jpg",
+    "label": "camera",
+    "sha256": "63c6fae2e3defd4bc1c6f346806aef03eb11ccbd7c6bda3e479d1fbafd486db1"
+  },
+  {
+    "name": "coco-091.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000440617.jpg",
+    "label": "camera",
+    "sha256": "026903c29be444518af497aa333448ab3d53a2e0d70aac00a57a757141934987"
+  },
+  {
+    "name": "coco-092.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000167902.jpg",
+    "label": "camera",
+    "sha256": "59b7bbc9fc78d7673eae4407a75dadc7eb1e98a2d54900651ac08b4523bf062b"
+  },
+  {
+    "name": "coco-093.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000472030.jpg",
+    "label": "camera",
+    "sha256": "4eb37c42ff7d660d06c753bdd5f441fb4a5e086afb8bc5e0685ea834c6306d61"
+  },
+  {
+    "name": "coco-094.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000221872.jpg",
+    "label": "camera",
+    "sha256": "3d81e50af1e109fe56d1db5233e5966e617c81e6ea45597c0ceb05e0178e3727"
+  },
+  {
+    "name": "coco-095.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000541773.jpg",
+    "label": "camera",
+    "sha256": "d197d3c81ce4e9c4b12dc0ae704e258d6a9b9fcde9543b78b4ef7644e86dbbbe"
+  },
+  {
+    "name": "coco-096.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000437392.jpg",
+    "label": "camera",
+    "sha256": "6c481f084e4dcabcd55a57993235b48ff82243d80dc094c5b2b02cb5ab5c38f7"
+  },
+  {
+    "name": "coco-097.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000476258.jpg",
+    "label": "camera",
+    "sha256": "24e7eaa49435f90c1c6d38ca65997faa0091ba13948cccae0c68fc7dcdc0b372"
+  },
+  {
+    "name": "coco-098.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000512836.jpg",
+    "label": "camera",
+    "sha256": "f9f4c714e1a2eee17e4bd93710c16b5ee3e47f8e6e9baa1d4fd6eff2c8bfb13c"
+  },
+  {
+    "name": "coco-099.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000114049.jpg",
+    "label": "camera",
+    "sha256": "fef39318d63daeee2ddaa9518a58bc03b5594d85b36109846134763c14c52df5"
+  },
+  {
+    "name": "coco-100.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000414133.jpg",
+    "label": "camera",
+    "sha256": "e0f6ceccdafeb5578deb7876cbfaa0a19f44a19f580b7123c865a941b6e9dcee"
+  },
+  {
+    "name": "coco-101.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000138550.jpg",
+    "label": "camera",
+    "sha256": "819557b8df3fbbf27358a66aa87adaa5a4908ad95b418f50d1026b43bf9ff0a7"
+  },
+  {
+    "name": "coco-102.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000029675.jpg",
+    "label": "camera",
+    "sha256": "59647741cd07304fd4ef6309bf4707c6abf96bc8e654ce632be41f590e5cf65d"
+  },
+  {
+    "name": "coco-103.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000286708.jpg",
+    "label": "camera",
+    "sha256": "a7b888fd1076cc9816e78e96ecb94e7a346e740d578af0dcbc037319944c1bc3"
+  },
+  {
+    "name": "coco-104.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000392933.jpg",
+    "label": "camera",
+    "sha256": "12968fb52b7bd01d2e9a77bc7c7a7ff1c7e9ebb2527f8af5c64bceebed8addcf"
+  },
+  {
+    "name": "coco-105.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000335658.jpg",
+    "label": "camera",
+    "sha256": "ac3acc4768a763a75c910a5689b394a9c8e09e971b430e17c9364a1e1446f3c1"
+  },
+  {
+    "name": "coco-106.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000198641.jpg",
+    "label": "camera",
+    "sha256": "b8bdd114e61026dc29f487c9ff4ef4286fb3e961b1661651c472c680eb04c372"
+  },
+  {
+    "name": "coco-107.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000124636.jpg",
+    "label": "camera",
+    "sha256": "55b77b7f71837b167505931989f68f88bd728ae64e2ff920de881b1cd288b44a"
+  },
+  {
+    "name": "coco-108.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000161008.jpg",
+    "label": "camera",
+    "sha256": "089039ac4fa151ef5e1899de95ce54e95ea255a40befcad7d2a9b9e3b08f2518"
+  },
+  {
+    "name": "coco-109.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000270402.jpg",
+    "label": "camera",
+    "sha256": "fe253a1fe03c68c5a031979513d4b593c3b297408c8a84e53e246e0cb9bb8b01"
+  },
+  {
+    "name": "coco-110.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000127517.jpg",
+    "label": "camera",
+    "sha256": "d84541b96ef068401749429c52e26b891a5d08cee5924986a4ca2798d2ce09a6"
+  },
+  {
+    "name": "coco-111.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000361551.jpg",
+    "label": "camera",
+    "sha256": "5609823f04e4c098a97420ce373636d11065d92a917429fd202a43988cd74262"
+  },
+  {
+    "name": "coco-112.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000149622.jpg",
+    "label": "camera",
+    "sha256": "fafe4c11d925614bc0ce75e5c9e0eb38b54cb2746f9a37deee657cbe5a2598d2"
+  },
+  {
+    "name": "coco-113.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000410934.jpg",
+    "label": "camera",
+    "sha256": "00216d5dab636b6ca7603009a7efa54784d43670a6606d478abd8a88627b78a6"
+  },
+  {
+    "name": "coco-114.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000239318.jpg",
+    "label": "camera",
+    "sha256": "7e7f3b9de9cc514e6e21891f3eb9c1b70f2d54a5dea2d480d6443f660bc4a28a"
+  },
+  {
+    "name": "coco-115.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000485972.jpg",
+    "label": "camera",
+    "sha256": "ac81c8194f2021cfcc5c420b5395f186bd30a40886362ce968159644503e491f"
+  },
+  {
+    "name": "coco-116.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000165336.jpg",
+    "label": "camera",
+    "sha256": "e23ac828a6b4eaa5c50ec93a33fba93e3a27a4b016ff4e56878d420968710cf3"
+  },
+  {
+    "name": "coco-117.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000398203.jpg",
+    "label": "camera",
+    "sha256": "785dc12a5fcae6d9f5c25a2b16e912c09fc131f412aa08fe0f8ec6cf073d6dd3"
+  },
+  {
+    "name": "coco-118.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000298396.jpg",
+    "label": "camera",
+    "sha256": "71bc39fad606fb0e3dc6072cedbd7c2dc1f79ae6e5964626d27dbee0a62df511"
+  },
+  {
+    "name": "coco-119.jpg",
+    "source": "https://huggingface.co/datasets/joortif/coco-2017-val-reduced/resolve/e7708e60e5be45f81882b999de861d1facbebdb8/data/images/000000563758.jpg",
+    "label": "camera",
+    "sha256": "58e4eefe5bf19a8b359ad532a104adc7f3fd7ebb0ce7e4004b3e555d56a3d9b7"
+  }
+]

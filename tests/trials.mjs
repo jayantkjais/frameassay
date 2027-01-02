@@ -3,22 +3,24 @@ import { readFile } from 'node:fs/promises';
 import { browserTest } from './support.mjs';
 
 const data=async name=>JSON.parse(await readFile(new URL('../public/'+name,import.meta.url),'utf8'));
-const {rows:standard}=await data('evaluation.json');
-const {extended,jpeg75}=await data('trials.json');
-const runs={standard,extended,jpeg75};
+const {rows:dev}=await data('evaluation.json');
+const {jpeg75}=await data('trials.json');
+const {standard,extended,lite}=await data('validation.json');
+const runs={standard,extended,lite,dev,jpeg75};
 const flags=(r,include)=>r.high+r.signed+(include?r.possible:0);
 const fields=['signed','high','possible','low','uncertain','n'];
 
 // A partial run must never look like a complete comparison.
 assert.equal(extended.length,4);
 assert.equal(jpeg75.length,2);
-for (const trial of [extended,jpeg75]) {
+for (const trial of [extended,lite,jpeg75]) {
+  const original=trial===jpeg75?dev:standard;
   for (const [i,row] of trial.entries()) {
-    assert.equal(row.group,standard[i].group);
-    assert.equal(row.n,standard[i].n);
+    assert.equal(row.group,original[i].group);
+    assert.equal(row.n,original[i].n);
     for (const include of [true,false]) {
       const {raised,cleared}=include?row.inclusive:row.strict;
-      assert.equal(flags(standard[i],include)+raised-cleared,flags(row,include));
+      assert.equal(flags(original[i],include)+raised-cleared,flags(row,include));
     }
   }
 }
@@ -54,12 +56,12 @@ await browserTest(async({browser,url})=>{
         const total=flags(row,included);
         assert.equal(await page.innerText('#'+prefix+'Total'),total+' of '+row.n);
         const change=page.locator('#'+prefix+'Change');
-        assert.equal(await change.isVisible(),name!=='standard');
+        assert.equal(await change.isVisible(),'inclusive' in row);
         const bar=page.locator('#'+prefix+'Band');
         assert.equal(await bar.evaluate(el=>Number(el.style.getPropertyValue('--amount'))),total/row.n);
-        if (name==='standard') continue;
+        if (!('inclusive' in row)) continue;
         const {raised,cleared}=included?row.inclusive:row.strict;
-        const previous=flags(standard[index+offset],included);
+        const previous=flags((name==='jpeg75'?dev:standard)[index+offset],included);
         assert.equal((await change.innerText()).replace(/\s+/g,' '),
           'Standard '+previous+' · '+raised+' added · '+cleared+' cleared');
         const base=page.locator('#'+prefix+'Base');

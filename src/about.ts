@@ -12,8 +12,9 @@ const about: Record<string,[string,string]> = {
     <h3>1. Read the signed history</h3>
     <p>Where available, a Content Credential can say who signed the file and whether they recorded AI creation, an AI edit or a camera capture.</p>
     <h3>2. Check the pixels</h3>
-    <p><strong>Standard</strong> checks up to six video frames. <strong>Extended</strong> checks up to twelve, or adds a third model for photos. A third opinion can catch false alarms, but can also miss generated images.</p>
-    <p>Two models examine the image and a temporary JPEG. You can see both scores, which part they saw, and whether their readings change. On a video, select a frame to inspect its readings.</p>
+    <p><strong>Lite</strong> uses one model to save memory. It checks three parts of a photo or up to six video frames. It can flag a pattern for review, but cannot give a strong pixel verdict.</p>
+    <p><strong>Standard</strong> checks up to six video frames with two models. <strong>Extended</strong> checks up to twelve, or adds a third model for photos. A third opinion can catch false alarms, but can also miss generated images.</p>
+    <p>Each model examines the image and a temporary JPEG. You can see both scores, which part they saw, and whether their readings change. On a video, select a frame to inspect its readings.</p>
     <h3>3. Follow up on uncertainty</h3>
     <p>Look for a source file, inspect a different crop or run a third model on a photo. A detector cannot settle a dispute by itself.</p>
     ${help('pixels','Pixel checks')}${help('credentials','Signatures')}${help('frames','Video sampling')}
@@ -26,7 +27,7 @@ const about: Record<string,[string,string]> = {
     <h3>Look beyond the center</h3>
     <p>For still pictures we also move the first model’s view to two sides. Large differences may point to an unreliable result. The outlined areas are inputs to a classifier. They do not locate edits.</p>
     <h3>When to trust a signal</h3>
-    <p>“Strong” requires every selected model to stay high in both versions. A possible signal needs more evidence. A low result cannot guarantee a photograph came from a camera.</p>
+    <p>For a strong pixel signal, at least two models must run and all must stay high in both versions. A pattern that persists across three regions can trigger a possible signal even when another model disagrees. A low result cannot guarantee a photograph came from a camera.</p>
     ${help('results','Test results')}${help('limits','Limits')}`],
   credentials:['Content Credentials',`
     <p>A Content Credential is a signed statement about a file. FrameAssay uses the C2PA SDK to check the active record against the media and two local trust lists. It shows the issuer and the recorded action when supported.</p>
@@ -39,8 +40,8 @@ const about: Record<string,[string,string]> = {
   frames:['Video timeline',`
     <p>We check the video’s signed history and sample pictures across its duration. We don’t analyze voices or sound.</p>
     <h3>Which frames are checked?</h3>
-    <p>Standard mode splits a clip into up to six intervals. A wider scan uses up to twelve. Within each interval the app looks at up to three moments and prefers a detailed frame with a change in the scene.</p>
-    <p>Each chosen frame is reduced to at most 1,280 pixels on its long side and inspected with two image models. Similar frames count once. Select a thumbnail to see the exact requested time and scores.</p>
+    <p>Lite and Standard split a clip into up to six intervals. A wider scan uses up to twelve. Within each interval the app looks at up to three moments and prefers a detailed frame with a change in the scene.</p>
+    <p>Each chosen frame is reduced to at most 1,280 pixels on its long side and checked again after compression. A recurring signal must appear in both halves of the clip. Select a marked moment to see the individual evidence. Similar frames count once. Select a thumbnail to see the exact requested time and scores.</p>
     <h3>What could be missed?</h3>
     <p>Short edits may fall between samples. A sequence of genuine photos can still have artificial motion or narration. These checks cannot authenticate a speaker or detect every face swap.</p>`],
   privacy:['Files stay on this device',`
@@ -87,8 +88,10 @@ const about: Record<string,[string,string]> = {
     <label class="run-choice">Test
       <select id="breakdownMethod">
         <option value="standard">Standard</option>
+        <option value="lite">Lite</option>
         <option value="extended">Extended</option>
-        <option value="jpeg75">JPEG save</option>
+        <option value="dev">Originals · earlier set</option>
+        <option value="jpeg75">JPEG · earlier set</option>
       </select>
     </label>
     <div id="breakdown" aria-live="polite"></div>
@@ -96,8 +99,8 @@ const about: Record<string,[string,string]> = {
     <p>Signed AI means a verified record declared AI generation or editing. We count signed AI and strong signals. The chart lets you include possible signals too.</p>
     <p>Inconclusive covers disagreement, sensitivity to processing and too little detail. A low signal cannot verify a camera capture.</p>
     <h3>What the sample can tell us</h3>
-    <p>These results replay saved readings for 326 files. We reviewed those examples when revising the rules, so this is a development check. Only the 250 still images were saved as JPEGs. Source labels can be wrong and the collections are small. The counts cannot predict the chance of AI use in a new file.</p>
-    <p>${link('./trials.txt','Compare all test runs')} · ${link('./evaluation.txt','Standard results by source')}</p>
+    <p>We chose the rules before scoring 336 new files. The modes reuse the same model readings for shared inputs. Extended samples video separately. The earlier 326 files helped us develop the rules. The JPEG test covers only those earlier photos. Dataset labels can be wrong, and these sources cover a small part of what people share online.</p>
+    <p>${link('./validation.txt','New files by source')} · ${link('./trials.txt','Earlier test runs')} · ${link('./evaluation.txt','Standard results by source')}</p>
     ${help('limits','Limits')}`]
 };
 

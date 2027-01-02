@@ -1,7 +1,8 @@
+import { standardComparison } from './crosscheck.ts';
 import type { Simulation } from './jpeg.ts';
 import models from '../models.lock.json';
 import trust from '../public/trust.json';
-import { band, decide, modelIDs, pixelDecision, ruleVersion } from './policy.ts';
+import { band, decide, frameMode, persistentFrames, modelIDs, pixelDecision, ruleVersion } from './policy.ts';
 import type { Clip, Credential, DecisionKind, Frame, Measurement, PixelReport, Rect, Result } from './types.ts';
 import { duration, escapeText, icon } from './ui.ts';
 
@@ -65,7 +66,7 @@ function scoreRows(measurements: Measurement[],offset=0) {
 function readings(pixels: PixelReport, result:Result, time?:number) {
   const {measurements,views,limitations,failed} = pixels;
   const frame = time === undefined ? '' : ' at '+duration(time);
-  const assessment = pixelDecision(pixels,result.kind === 'video' ? 'standard' : result.mode);
+  const assessment = pixelDecision(pixels,result.kind === 'video' ? frameMode(result.mode) : result.mode);
   const table = measurements.length ? `<table class="readings">
     <caption>Model scores${frame}, from 0 to 100</caption>
     <thead><tr><th scope="col">View input</th><th scope="col">Original</th><th scope="col">JPEG</th></tr></thead>
@@ -98,24 +99,34 @@ export function frameMarkup(r: Result, i: number) {
 }
 
 export function timeline(clip:Clip,thumbs:string[],selected:number) {
+  const mode=frameMode(clip.mode);
+  const recurring = decide(clip).kind==='possible' ? persistentFrames(clip) : [];
   const hits = clip.frames.map(frame=>frame.repeatOf===undefined &&
-    ['possible','strong'].includes(pixelDecision(frame,'standard').kind));
+    (recurring.includes(frame) || ['possible','strong'].includes(pixelDecision(frame,mode).kind)));
   const signals = hits.filter(Boolean).length;
   const count = clip.frames.filter(f=>f.repeatOf===undefined).length;
   return `<div class="row"><h3>Sampled frames</h3><small>${count} distinct · ${clip.probes} moments checked</small></div>
     <div class="frames" role="group" aria-label="Jump to sampled frame">
     ${clip.frames.map((frame,i)=>{
-      const d = pixelDecision(frame,'standard');
+      const d = pixelDecision(frame,mode);
       const repeat = frame.repeatOf !== undefined;
-      const label = repeat ? 'Repeat' : names[d.kind];
+      const label = repeat ? 'Repeat' : recurring.includes(frame) && d.kind==='mixed' ? 'Recurring' : names[d.kind];
       return `<button aria-pressed="${i===selected}" data-frame="${i}" ${hits[i]?'data-hit':''} class="${repeat?'neutral':tone(d.kind)}">
         <img src="${escapeText(thumbs[i]??'')}" alt=""><span>${duration(frame.time)}</span><small>${label}</small></button>`;
     }).join('')}</div>
     <div class="frame-review">
-      <p>${signals} of ${count} distinct frames showed a possible or strong signal. Similar frames count once.</p>
+      <p>${signals} of ${count} distinct frames ${recurring.length?'contributed a signal across time':'showed a possible or strong signal'}. Similar frames count once.</p>
       ${signals ? '<button type="button" class="text-action" id="nextSignal">'+(signals===1?'View signal':'Next signal')+icon('right')+'</button>' : ''}
     </div>
     <button class="text-action" id="still">Inspect current video frame ${icon('crop')}</button>`;
+}
+
+export function comparisonNote(result: Result) {
+  const standard = standardComparison(result);
+  if (!standard) return '';
+  return '<p class="finding"><strong>Standard gave a different result.</strong> ' +
+    'The first two models gave “' + escapeText(standard.title) +
+    '”. Extended includes a third opinion on the same photo. Check the model scores below.</p>';
 }
 
 export function renderReport(result: Result, selected:number, elapsed:number|null, derived=false, simulated=false) {
@@ -131,10 +142,11 @@ export function renderReport(result: Result, selected:number, elapsed:number|nul
   const evidence = signed ? 'Verified signature' : scopeLabel;
   const source = signed && result.credential.signer ? '<span class="source">'+escapeText(result.credential.signer)+'</span>' : '';
   return `<div class="outcome ${tone(d.kind)}">
-      <div class="row"><p>${elapsed===null ? "Recorded example · Standard" : media+" result · "+(elapsed/1000).toFixed(1)+"s"}</p><button class="text-action" data-reset>${icon('close')} Clear</button></div>
+      <div class="row"><p>${elapsed===null ? "Recorded example · Standard" : media+" · "+result.mode+" · "+(elapsed/1000).toFixed(1)+"s"}</p><button class="text-action" data-reset>${icon('close')} Clear</button></div>
       <h1 tabindex="-1" id="outcome">${escapeText(d.title)}</h1>
       <div class="basis">${icon(signed?'proof':result.kind==='video'?'film':'pixels')}<span>${evidence}</span>${source}</div>
       <p class="finding">${d.detail}</p>
+      ${comparisonNote(result)}
       ${elapsed===null ? '<button class="text-action fresh" id="rerun">'+icon('flip')+' Run on this device</button>' :
         (result.kind==='image' ? result.failed.length>0 : result.frames.some(frame=>frame.failed.length>0))
           ? '<button class="text-action fresh" id="rerun">'+icon('flip')+' Retry incomplete checks</button>' : ''}
@@ -146,26 +158,35 @@ export function renderReport(result: Result, selected:number, elapsed:number|nul
       <button class="button primary" data-choose>${icon('up')} New file</button>
       <button class="button secondary" id="export" data-info="save">${icon('down')} Save report</button>
     </div>
+    ${result.mode==='lite' ? '<button class="text-action more-check" id="extend">'+icon('plus')+' Check with Standard</button>' : ''}
     ${result.mode==='standard' ? '<button class="text-action more-check" id="extend">'+icon('plus')+(result.kind==='video'?'Check up to 12 frames':'Third model check · 181 MB')+'</button>' : ''}
     <p class="caution">Use this as a lead. Verify the source before making a decision about a person. <button data-info="limits">See limits</button></p>`;
 }
 
-export function firstFrame(frames:Frame[]) {
+export function firstFrame(clip:Clip) {
+  const {frames,mode} = clip;
+  // A recurring pattern may consist entirely of individually mixed frames.
+  // Start on a marked moment so the evidence is visible on narrow screens.
+  const recurring = decide(clip).kind==='possible' ? persistentFrames(clip) : [];
   const priority = ['strong','possible','mixed','weak','unknown'];
-  const rank = (f:Frame) => f.repeatOf === undefined ? priority.indexOf(pixelDecision(f,'standard').kind) : 9;
+  const rank = (f:Frame) => {
+    if (f.repeatOf!==undefined) return 9;
+    const kind = pixelDecision(f,frameMode(mode)).kind;
+    return kind==='mixed' && recurring.includes(f) ? 1 : priority.indexOf(kind);
+  };
   return frames.reduce((best,f,i)=>rank(f) < rank(frames[best]!) ? i : best,0);
 }
 
 export type Origin = {videoSha256:string; time:number};
 export function exportData(result:Result, elapsed:number|null, origin?:Origin, simulation?:Simulation) {
-  const frameMode = result.kind === 'video' ? 'standard' : result.mode;
+  const evidenceMode = result.kind === 'video' ? frameMode(result.mode) : result.mode;
   const {kind,...report} = result;
   return {
     schema:'frameassay/v1', policy:ruleVersion, kind,
     source:simulation?'simulated-jpeg':elapsed===null?'recorded-example':'on-device', simulation,
     elapsedMs:elapsed===null?null:Math.round(elapsed), extractedFrom:origin,
-    decision:decide(result),
-    modelVersions:models.filter(m=>modelIDs(frameMode).includes(m.id as Measurement['id'])),
+    decision:decide(result),standardComparison:standardComparison(result),
+    modelVersions:models.filter(m=>modelIDs(evidenceMode).includes(m.id as Measurement['id'])),
     trustLists:trust, remoteLookups:false,
     method:{
       scores:'0–1 model outputs. Not probabilities of authorship. Windows are relative to the inspected image or region.',
@@ -173,7 +194,7 @@ export function exportData(result:Result, elapsed:number|null, origin?:Origin, s
       video:kind==='video'?'Time intervals, up to three probes each. Frames capped at 1280 px. No audio or motion classification.':undefined,
       limitations:'Cannot establish authenticity, identify arbitrary generators or exclude small edits. The report itself is unsigned.'
     },
-    pixels:result.kind==='video' ? result.frames.map(f=>pixelDecision(f,'standard')) : pixelDecision(result,result.mode),
+    pixels:result.kind==='video' ? result.frames.map(f=>pixelDecision(f,evidenceMode)) : pixelDecision(result,result.mode),
     report
   };
 }

@@ -1,5 +1,5 @@
 export type ModelID = 'frontier' | 'pe_small' | 'smaug';
-export type Mode = 'standard' | 'extended';
+export type Mode = 'lite' | 'standard' | 'extended';
 export type Rect = { x: number; y: number; width: number; height: number };
 export type InputKind = 'image/jpeg' | 'image/png' | 'image/webp';
 export type VideoKind = 'video/mp4' | 'video/webm' | 'video/quicktime';

@@ -12,7 +12,8 @@ const inputs = JSON.parse(await readFile(manifestPath,'utf8'));
 const resave = process.env.RESAVE_75 === '1';
 const manifest = resave ? inputs.filter(x=>/\.(png|jpe?g|webp)$/i.test(x.name)) : inputs;
 if (!manifest.length) throw Error('No matching media in this manifest.');
-const mode = process.env.EXTENDED === '1' ? 'extended':'standard';
+if(process.env.LITE==='1' && process.env.EXTENDED==='1') throw Error('Choose a single mode.');
+const mode = process.env.LITE==='1'?'lite':process.env.EXTENDED === '1' ? 'extended':'standard';
 if (resave && mode!=='standard') throw Error('The JPEG experiment uses standard mode.');
 const existing = (await readFile(output,'utf8').catch(e => { if (e.code==='ENOENT') return ''; throw e; }))
   .trim().split('\n').filter(Boolean).map(JSON.parse);
@@ -88,7 +89,7 @@ await browserTest(async ({browser,url}) => {
         const decision = decide(report);
         const frames = report.kind === 'video' ? report.frames : [report];
         return {resave:copy,ruleVersion,elapsedMs,decision:decision.kind,reason:decision.title,report,
-          frameLabels:frames.map(f=>pixelDecision(f,report.kind==='video'?'standard':mode).kind)};
+          frameLabels:frames.map(f=>pixelDecision(f,report.kind==='video'&&mode!=='lite'?'standard':mode).kind)};
       } catch(e) {
         return {ruleVersion,elapsedMs:Math.round(performance.now()-start),decision:'error',error:e.message};
       }

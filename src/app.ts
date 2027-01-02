@@ -48,6 +48,7 @@ let blobURL = '';
 let controller: AbortController | undefined;
 let current: Inspection | undefined;
 let historyResult: {file:File;report:HistoryCheck}|undefined;
+const liteMode=node<HTMLInputElement>('lite');
 const historyMode=node<HTMLInputElement>('onlySigned');
 const extendedMode=node<HTMLInputElement>('extended');
 const standardMode=node<HTMLInputElement>('standard');
@@ -215,7 +216,7 @@ async function inspectCurrent(item: Inspection) {
   const image = await new Promise<Blob|null>(ok => canvas.toBlob(ok,'image/png'));
   if (current!==item || controller) return;
   if (!image) {problem('The browser could not extract that frame.');return;}
-  await run({file:new File([image],'frame.png',{type:'image/png'}),origin:{time,videoSha256:item.result.digest}},'standard',undefined,item);
+  await run({file:new File([image],'frame.png',{type:'image/png'}),origin:{time,videoSha256:item.result.digest}},item.result.mode==='lite'?'lite':'standard',undefined,item);
 }
 
 function exportReport(item:Inspection, html:boolean) {
@@ -266,7 +267,7 @@ function render(item: Inspection,restore=false) {
       for(const button of panel.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed','false');
     };
   } else if (!r.region && !item.origin) {
-    regionEditor(r,region=>void run(item,'standard',region,item));
+    regionEditor(r,region=>void run(item,r.mode==='lite'?'lite':'standard',region,item));
   }
   bindEvidence(item);
   const rerun=document.getElementById('rerun');
@@ -288,7 +289,7 @@ function render(item: Inspection,restore=false) {
     }
   }
   const extend=document.getElementById('extend');
-  if (extend) extend.onclick=()=>void run(item,'extended',r.kind==='image'?r.region:undefined,item.parent);
+  if (extend) extend.onclick=()=>void run(item,r.mode==='lite'?'standard':'extended',r.kind==='image'?r.region:undefined,item.parent);
   node('outcome').focus({preventScroll:true});
   announce(node('outcome').textContent!);
 }
@@ -349,12 +350,14 @@ async function checkHistory(file:File) {
 }
 
 function updateMode() {
-  node('modeHint').textContent = historyMode.checked
-    ? 'Look for a signed record. Skips pixel analysis. WebM requires a frame check.'
-    : extendedMode.checked
-      ? 'Three models for photos. Two models check up to 12 video frames.'
-      : 'Two models check a photo or up to six video frames.';
-  const size = historyMode.checked ? '10 MB' : extendedMode.checked ? '297 MB photo · 116 MB video' : '116 MB';
+  const [size,hint] = liteMode.checked
+    ? ['69 MB','One model checks three photo regions or up to six video frames. Uses less memory.']
+    : historyMode.checked
+      ? ['10 MB','Look for a signed record. Skips pixel analysis. WebM requires a frame check.']
+      : extendedMode.checked
+        ? ['297 MB photo · 116 MB video','Three models for photos. Two models check up to 12 video frames.']
+        : ['116 MB','Two models check a photo or up to six video frames.'];
+  node('modeHint').textContent = hint;
   node('loadSize').textContent = isWeb ? 'First download · ' + size : 'Works offline';
 }
 
@@ -373,7 +376,7 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
       <h1 id="pending" tabindex="-1">Checking ${media.video?'video':region?'area':'photo'}…</h1>
       <p id="step" aria-live="polite">Opening file</p>
       <progress id="progress" aria-label="Analysis progress" max="1" value="0"></progress>
-      <p>${isWeb&&mode==='extended'&&!media.video?'Up to 297 MB on first use, including the 181 MB third model. Your photo stays here.':isWeb?'A first check can download 116 MB. Your file stays here.':'The analysis runs on this device. You can cancel at any time.'}</p>
+      <p>${isWeb&&mode==='lite'?'One model, up to 69 MB on first use. Your file stays here.':isWeb&&mode==='extended'&&!media.video?'Up to 297 MB on first use, including the 181 MB third model. Your photo stays here.':isWeb?'A first check can download 116 MB. Your file stays here.':'The analysis runs on this device. You can cancel at any time.'}</p>
       <button id="cancel" class="button secondary">Cancel</button></div>`;
     node('pending').focus({preventScroll:true});
     if (region&&!media.video) highlight({x:region.x/media.width,y:region.y/media.height,width:region.width/media.width,height:region.height/media.height});
@@ -391,7 +394,7 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
     job.signal.throwIfAborted();
     const elapsed=performance.now()-start;
     if (!parent) comparison.reset();
-    render({file,sample,origin,simulation,result,elapsed,thumbnails,parent,selected:result.kind==='video'?firstFrame(result.frames):0});
+    render({file,sample,origin,simulation,result,elapsed,thumbnails,parent,selected:result.kind==='video'?firstFrame(result):0});
   } catch (e) {
     if (job.signal.aborted) return;
     restore(previous);
@@ -414,7 +417,7 @@ async function sampleRun(sample:Example=examples[index]!) {
     job.signal.throwIfAborted();
     comparison.reset();
     selectMedia({file,sample},media.format);
-    const item={file,sample,result,elapsed:null,thumbnails,selected:result.kind==='video'?firstFrame(result.frames):0};
+    const item={file,sample,result,elapsed:null,thumbnails,selected:result.kind==='video'?firstFrame(result):0};
     render(item);
     if (sample.url==='eagle.png' && new URLSearchParams(location.search).get('compare')==='jpeg') {
       void comparison.compare(item,copyExample);
@@ -441,7 +444,7 @@ function files(items:File[]) {
     return;
   }
   if (historyMode.checked) void checkHistory(items[0]);
-  else void run({file:items[0]},extendedMode.checked ? 'extended' : 'standard');
+  else void run({file:items[0]},liteMode.checked ? 'lite' : extendedMode.checked ? 'extended' : 'standard');
 }
 
 async function paste() {
@@ -509,7 +512,7 @@ appearance();
 const matchFiles=setupMatcher();
 setupDialogs();
 prepareViewer(i=>{index=i;reset();});
-for (const mode of [standardMode,extendedMode,historyMode]) mode.onchange=updateMode;
+for (const mode of [liteMode,standardMode,extendedMode,historyMode]) mode.onchange=updateMode;
 updateMode();
 setupGuide(example=>{
   const i=examples.indexOf(example);

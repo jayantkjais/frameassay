@@ -1,4 +1,5 @@
 import evaluation from '../public/evaluation.json';
+import validation from '../public/validation.json';
 import trials from '../public/trials.json';
 import { copyExample, lookup } from './demos.ts';
 import { decide, pixelDecision } from './policy.ts';
@@ -47,19 +48,29 @@ interface Run {
 }
 
 export function benchmark(method:string):Run {
+  if (method==='dev') return {
+    images:'Development set · Standard on the 250 original pictures used in the JPEG experiment.',
+    video:'Development set · Standard on the earlier 76 clips.',
+    rows:evaluation.rows
+  };
+  if (method==='lite') return {
+    images:'One model checked three areas. A pixel pattern alone can only trigger a possible signal in Lite.',
+    video:'One model checked up to six frames. It looked for recurring signals across both halves.',
+    rows:validation.lite
+  };
   if (method==='extended') return {
     images:'We added a third model, Smaug, to the image check.',
     video:'We sampled up to twelve frames per clip with the same two models.',
-    rows:trials.extended
+    rows:validation.extended
   };
   if (method==='jpeg75') return {
-    images:'We ran the standard check on JPEG copies at quality 75. None had a readable credential.',
+    images:'Development set · Standard on JPEG copies at quality 75, compared with the same 250 originals.',
     rows:trials.jpeg75
   };
   return {
     images:'We checked the originals with two image models and looked for signed history.',
     video:'We checked signed history and sampled up to six frames per clip with two models.',
-    rows:evaluation.rows
+    rows:validation.standard
   };
 }
 

@@ -116,7 +116,56 @@ test('a tentative two-of-three signal needs both views and a non-low third respo
   assert.equal(result(votes,views),'possible');
   assert.equal(result(votes,views.slice(0,1)),'mixed');
   assert.equal(result(votes,[views[0],measurement('frontier',.93,.62)]),'mixed');
-  assert.equal(result([votes[0],measurement('pe_small',.4,.2),votes[2]],views),'mixed');
+  // A borderline third response still prevents a two-model rescue.
+  // Only the separate three-region test can retain a tentative warning.
+  const borderline=[votes[0],measurement('pe_small',.4,.2),votes[2]];
+  const moderate=[measurement('frontier',.84),measurement('frontier',.85)];
+  assert.equal(result(votes,moderate),'possible');
+  assert.equal(result(borderline,moderate),'mixed');
+  assert.equal(result(borderline,views),'possible');
   assert.equal(result([votes[0],measurement('pe_small',.89,.32),votes[2]],views),'mixed');
   assert.equal(result([votes[0],measurement('pe_small',.9),votes[2]],views),'strong');
+});
+
+test('Lite never promotes multiple views of one model to strong',()=>{
+  const photo=(a,b,c)=>pixelDecision(pixels(0,0,{
+    measurements:[measurement('frontier',a)],
+    views:[measurement('frontier',b),measurement('frontier',c)]
+  }),'lite').kind;
+  assert.equal(photo(.99,.99,.99),'possible');
+  assert.equal(photo(.8,.9,.9),'possible');
+  assert.equal(photo(.79,.99,.99),'mixed');
+  assert.equal(photo(.98,.99,.05),'mixed');
+  assert.equal(photo(.95,NaN,.95),'mixed');
+  assert.equal(photo(.95,1.2,.95),'mixed');
+  assert.equal(photo(.1,.12,.16),'weak');
+  assert.equal(pixelDecision(ai,'lite').kind,'unknown');
+});
+
+test('compression and crop persistence can retain a disputed lead, never a strong verdict',()=>{
+  const disputed=(side,third=.05)=>pixelDecision({
+    ...ai,measurements:[measurement('frontier',.99),measurement('pe_small',.05),measurement('smaug',third)],
+    views:[measurement('frontier',.95,side),measurement('frontier',.92)]
+  },'extended').kind;
+  assert.equal(disputed(.9),'possible');
+  assert.equal(disputed(.89),'mixed');
+  assert.equal(disputed(.1),'mixed');
+  assert.equal(disputed(.96,NaN),'unknown');
+});
+
+test('recurrence requires distinct moments, time coverage and a second-model check',()=>{
+  const moment=(time,other=.3)=>({...pixels(.98,other),time});
+  const sequence=Array.from({length:6},(_,i)=>moment(i+.5));
+  const timeline=frames=>videoDecision({duration:6,mode:'standard',frames}).kind;
+  assert.equal(timeline(sequence),'possible');
+  assert.equal(timeline(sequence.map(f=>({...f,time:f.time/2}))),'mixed');
+  assert.equal(timeline(sequence.map(f=>moment(f.time,.03))),'mixed');
+  assert.equal(timeline(sequence.map((f,i)=>i>1?{...f,repeatOf:0}:f)),'mixed');
+  assert.equal(timeline(sequence.map((f,i)=>i===0?{...low,time:f.time}:f)),'mixed');
+  assert.equal(timeline(sequence.map(f=>({...f,failed:['pe_small']}))),'unknown');
+  const lite=sequence.map(f=>({...f,measurements:f.measurements.slice(0,1)}));
+  const verdict=frames=>videoDecision({duration:6,mode:'lite',frames}).kind;
+  assert.equal(verdict(lite),'possible');
+  assert.equal(verdict(lite.slice(0,3)),'mixed');
+  assert.equal(verdict(lite.map((f,i)=>i>3?{...f,measurements:[measurement('frontier',.55)]}:f)),'mixed');
 });

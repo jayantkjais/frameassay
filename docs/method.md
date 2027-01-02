@@ -11,10 +11,10 @@ Only a trusted active manifest can supply a signed result. A declared creation u
 ## Image evidence
 
 1. The app checks file signatures and dimensions. Limited resolution, near-uniform texture, transparency, flat colors and extreme panoramas can make the pixel check inconclusive.
-2. The two standard models evaluate the image and a JPEG copy at quality 0.75 with a 2,048-pixel long-edge limit. The UI shows which area each model received. Community Forensics also checks two shifted views of stills. Correlated observations do not count as extra independent votes.
+2. Lite runs Community Forensics alone. The two standard models evaluate the image and a JPEG copy at quality 0.75 with a 2,048-pixel long-edge limit. The UI shows which area each model received. Community Forensics also checks two shifted views of stills. Correlated observations do not count as extra independent votes.
 3. The [rule set](../src/policy.ts) checks score stability. A change greater than 0.35 on a central model after compression is enough to withhold a strong result. Community Forensics needs at least 0.85 on both central passes for its high band. PE-Core Small and the optional Smaug model need 0.80. A strong reading needs agreement across the required models and can be downgraded for contradictory crops. A possible result can include weaker support or disagreement. The interface explains the reason.
 4. A separate [shape check](../src/visual.ts) looks for a bright, concave four-point mark in the lower-right corner. It checks light tips and darker diagonal shoulders. Shapes are easy to add, crop or imitate. A match changes no result.
-5. Extended mode includes Smaug. A third model can still share biases with the first two. On the same 250 stills, it reduced the number of flagged generated images from 95 to 76 and the number of flagged reference photos from two to zero. Flags include signed results, strong signals and possible signals. See the [paired runs](../public/trials.txt).
+5. Extended mode includes Smaug. A third model can still share biases with the first two. On the same 250 stills, it reduced the number of flagged generated images from 97 to 86 and the number of flagged reference photos from two to zero. Flags include signed results, strong signals and possible signals. See the [paired runs](../public/trials.txt).
 
 A score of 90 is a model output on a 0–100 scale. There is no basis for interpreting it as a 90% probability of AI authorship.
 
@@ -40,6 +40,36 @@ The [sampler](../src/sample.ts) partitions a clip into up to six intervals, or t
 
 The decision needs at least two usable distinct samples and usable results for at least two thirds of the distinct set. A repeated strong signal requires strong responses on at least 60% of those distinct samples, at least two strong samples and no low reading. A single unusual frame cannot label an entire scene. Brief inserts and edits outside sampled areas may be missed. The app performs no audio or temporal deepfake analysis.
 
+## What changed in rule 1.3
+
+**Photos.** Take the lower response to the original and JPEG at each of three locations. Reject this new source of evidence if a pair moves by more than 35 points. Two locations must reach 90 and the remaining one must reach 80. In Extended, if a model is consistently low, all three locations must reach 90. This can retain a possible warning when the models disagree. It cannot produce a strong verdict. The two-model and three-model checks keep their existing tests for agreement, failed measurements and contradictory side views.
+
+**Clips.** Keep the earlier decision when enough distinct frames already agree. For an otherwise unresolved timeline, require at least four distinct frames, no low verdict and stable responses before and after compression. The first model has to reach 95 on both passes for at least two thirds of the distinct frames, with hits in both halves of the video. On at least half of all distinct frames, that same high response needs a second model above 20 on both passes. A score above 20 only rules out consistently low support at those moments. It does not imply that the second model found AI.
+
+**Lite.** The same single model checks three photo regions or up to six video frames. It requires the high response in both halves and at least 80% of all distinct frames for a video flag. Neither repeated frames nor overlapping crops count as independent model votes. A pixel verdict in Lite can be possible at most. A verified signed declaration is separate. Decoding and model execution still need memory. Use History only to skip pixel models entirely.
+
+The published [decision code](../src/policy.ts) implements these rules. We chose thresholds using the earlier development files. A stricter rule can lower both false alarms and detection rates.
+
+## Testing on new files
+
+The [new manifest](../evaluation/check-06/sources.json) lists 240 stills and 96 videos. All file hashes and source URLs differ from the 108 pilot files, the 326 development files and the twelve-file follow-up. The source collections are familiar. Similar scenes, shared prompts or training overlap are possible. The test does not represent a random sample of social media.
+
+We used the same pinned collection revisions as the earlier checks. We sampled 120 COCO images, 40 each from the MidJourney, Nano Banana Pro and GPT Image 2 collections, 48 Kinetics Mini clips and 16 each from the Veo 3.1, Sora and Pika 2.2 collections. The downloader shuffled candidates within each group with Python seed 60503. It tried another candidate from the same group when a download failed, was too large or duplicated an existing file. The manifest identifies exactly which bytes were used. Dataset labels are reference labels, not independently verified provenance.
+
+We ran Chrome on Apple silicon using the local server with cross-origin isolation, retaining the inspection worker between files to reuse the loaded models. We collected model responses with the 0.5.0 worker before scoring the new rules. The only worker change in 0.6.0 selects one existing model for Lite. The weights, image processing and video sampling are unchanged. Each picture was measured once with all three models. Each video was measured twice because six and twelve intervals can pick different moments. Standard photo decisions use the first two models. Lite uses the first model on photos and the shorter video run. We count each original file once per mode, including inconclusive results.
+
+Run `node scripts/validation.mjs` to verify the archive and regenerate the counts in memory. The [table by source](../public/validation.txt) includes the earlier decisions on those same inputs. To measure from scratch, place each source file under its manifest name after checking the hash. Use separate paths for each mode.
+
+```sh
+node scripts/benchmark.mjs /path/to/media /path/to/standard.jsonl evaluation/check-06/sources.json
+EXTENDED=1 node scripts/benchmark.mjs /path/to/media /path/to/extended.jsonl evaluation/check-06/sources.json
+LITE=1 node scripts/benchmark.mjs /path/to/media /path/to/lite.jsonl evaluation/check-06/sources.json
+```
+
+We also [ran Lite independently](../evaluation/check-06/lite.jsonl) on the first file in each of the eight collections. All eight results matched the shared readings exactly, including the frame times and the JPEG checks. This is a check of the replay method. These eight files do not increase the sample count.
+
+On Extended photos with a changed verdict the app shows what Standard would have concluded from the first two models. The output keeps the Extended decision. Neither selector searches for the most alarming answer. For video the two timelines may sample different moments, so a Standard verdict cannot be inferred from the Extended run.
+
 ## How we checked rule 1.2
 
 Two details of the decision changed. These changes affect still images, including JPEG copies. The video sampling rule and the model weights are unchanged.
@@ -53,9 +83,9 @@ Seven outcomes changed. We ran the browser again from the original media for all
 
 The [seven fresh checks](../evaluation/check-05/) are in the two files beginning with `changed-`. Run `npm test` to compare their source fingerprints, analyzed bytes, model responses and decisions with the replay.
 
-## Follow-up on new files
+## Twelve-file follow-up on rule 1.2
 
-Standard flagged four of six new generated images. Extended flagged two and left four inconclusive. Neither mode flagged any of the six new reference photos. This small check uses familiar datasets and cannot predict performance on other sources.
+With rule 1.2, Standard flagged four of six new generated images. Extended flagged two and left four inconclusive. Neither mode flagged any of the six new reference photos. Replaying rule 1.3 retains both of the disputed warnings in Extended. These twelve examples informed the change. This small check uses familiar datasets and cannot predict performance on other sources.
 
 We fixed rule 1.2 before sampling six COCO 2017 reference photos and six Nano Banana Pro generated images. We excluded URLs seen in the pilot and regression sets and checked the file hashes for overlap. We drew from sorted paths at the recorded dataset revisions using Python's `random.Random(5027)`, COCO first. Neither near-duplicates nor model training overlap can be ruled out. The test covers stills only.
 
@@ -99,3 +129,19 @@ The [full results](../public/evaluation.txt) show which source collections were 
 ## Responsible use
 
 If two checks conflict, ask for the original and verify the context. Seek independent evidence for any consequential decision. Reports are unsigned summaries. A report can be edited. A digest matches file bytes, and cannot authenticate a story or a report.
+
+## Memory on a small screen
+
+Lite downloads one 43.8 MB model. The first web check also needs the local inference and signature runtimes. Downloads, browser memory and total device memory are different measurements.
+
+| File and mode | Peak renderer RSS, first run | Peak renderer RSS, second run |
+| --- | ---: | ---: |
+| Study photo, Lite | 588 MiB | 719 MiB |
+| Study photo, Standard | 864 MiB | 865 MiB |
+| Study photo, Extended | 989 MiB | 1,077 MiB |
+| Leopard video, Lite | 687 MiB | 787 MiB |
+| Leopard video, Standard | 735 MiB | 955 MiB |
+
+Run `node scripts/profile-memory.mjs 2` after building. We started a fresh Chrome 159 instance for each check on Apple silicon with a 375 × 667 touch viewport and reversed mode order on the second pass. We used the single-threaded web configuration. The script polls renderer resident memory roughly every 150 ms and takes the largest individual renderer reading, including idle overhead. It can miss short peaks, includes shared pages and excludes other browser processes. Two example files on a Mac cannot establish a phone RAM requirement. Real devices, large files, different codecs and other tabs can change the outcome.
+
+A separate [small-patch experiment](../experiments/patches/README.md) tried to avoid the neural weights entirely. It missed all 120 generated images at its chosen threshold. It is excluded from the app.

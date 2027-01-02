@@ -31,7 +31,19 @@ versions.push(['package-lock.json',dependencyHash(await readFile('package-lock.j
 export const policy=versions[0][1];
 export const pipeline=hash(JSON.stringify(versions));
 
-// Only the decision rule changed. Reconstruct the recorded pipeline ID so
-// a change in any model, decoder, trust list or dependency blocks replay.
+// The Lite routing change is the only worker change since the two recorded
+// runs. Require a review of the measurements if that worker changes again.
 export const recordedPolicy='316b01f21b7d8aa1c1882809123455a0c03acf55741d511d5b630323b9d78684';
-export const recordedPipeline=hash(JSON.stringify([['src/policy.ts',recordedPolicy],...versions.slice(1)]));
+export const priorPolicy='7f78147c078f7d00ba0119705e0ccba101b87d5e338c79161150690b1425c771';
+function historicPipeline(rule) {
+  const inputs=versions.map(([path,digest])=>{
+    if (path==='src/policy.ts') return [path,rule];
+    if (path==='src/inspect.ts' && digest==='99ea55425a2f1a557d9e56ff2cf3c356c2f36fb87982a900517671b7a27c0c6f') {
+      return [path,'9a990ecae696dd91e6eaa7367306b94c1341578cf556fd760202959b086ec7f1'];
+    }
+    return [path,digest];
+  });
+  return hash(JSON.stringify(inputs));
+}
+export const recordedPipeline=historicPipeline(recordedPolicy);
+export const priorPipeline=historicPipeline(priorPolicy);

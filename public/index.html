@@ -88,6 +88,7 @@
         <fieldset class="modes" aria-describedby="modeHint">
           <legend>Choose a check</legend>
           <div class="mode-options">
+            <label><input type="radio" name="mode" id="lite"><span>Lite</span></label>
             <label><input type="radio" name="mode" id="standard" checked><span>Standard</span></label>
             <label><input type="radio" name="mode" id="extended"><span>Extended</span></label>
             <label><input type="radio" name="mode" id="onlySigned"><span>History only</span></label>
@@ -176,7 +177,7 @@
       <section class="bench spread" aria-labelledby="benchHeading">
         <div class="story">
           <h2 id="benchHeading">How often did it flag AI?</h2>
-          <p class="prose">We revised the rules using these 250 images and 76 clips. Compare the results before and after a JPEG save, or try a wider scan.</p>
+          <p class="prose">Compare three modes on 240 new images and 96 clips. Check how often a mode flagged real files, too. The JPEG experiment uses a separate, earlier set.</p>
           <button class="text-action" data-info="results">Read the test breakdown <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="chart">
@@ -187,8 +188,10 @@
             <label class="run-choice">Test
               <select id="testMethod" aria-describedby="testConditions">
                 <option value="standard">Standard</option>
+                <option value="lite">Lite</option>
                 <option value="extended">Extended</option>
-                <option value="jpeg75">JPEG save</option>
+                <option value="dev">Originals · earlier set</option>
+                <option value="jpeg75">JPEG · earlier set</option>
               </select>
             </label>
           </div>

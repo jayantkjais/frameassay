@@ -32,7 +32,7 @@ if (external) {
 assert.deepEqual(falseAlarms.map(f=>[f.name,f.decision]),[['div-46.png','possible'],['div-49.png','strong']]);
 assert(samples.every(r=>r.environment.platform==='darwin' && r.environment.arch==='arm64' && r.environment.browser===samples[0].environment.browser));
 const text = `FrameAssay · standard mode · policy ${ruleVersion}
-Rule 1.2 replay of measurements recorded December 31, 2026 UTC.
+Rule ${ruleVersion} replay of measurements recorded December 31, 2026 UTC.
 The examples informed development. Timings describe the original run.
 
 ${intro}

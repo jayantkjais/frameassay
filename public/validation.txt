@@ -1,0 +1,118 @@
+FrameAssay · rule 1.3 · 336 separate files
+Decision pipeline fb79ce9dae3ba2d44777bb3a61cafa6f55a63fea1f90226c35ae5166dd56616c
+120 generated images, 120 reference photos, 48 generated clips, 48 recordings.
+Each source counts once per mode. Unknown and mixed results stay in the denominator.
+The tests use the same source families as development. Labels may be wrong.
+Lite and Standard use subsets of the same measured scores. The 12-frame
+video runs use different timestamps. Model scores are not probabilities.
+
+Standard
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  120     15     50     30      6     19
+Photos                     120      0      0      0    100     20
+AI videos                   48      0     21     20      0      7
+Recordings                  48      0      0      0     19     29
+
+COCO 2017                  120      0      0      0    100     20
+MidJourney collection       40      0     31      6      0      3
+Nano Banana Pro             40     15      6     11      1      7
+GPT Image 2 collection      40      0     13     13      5      9
+Veo 3.1                     16      0      6      6      0      4
+Pika 2.2                    16      0     10      6      0      0
+Sora                        16      0      5      8      0      3
+Kinetics Mini               48      0      0      0     19     29
+Flagged reference files · none
+Insufficient evidence (image) · 1 generated, 1 reference
+Insufficient evidence (video) · 1 generated, 10 reference
+
+Extended
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  120     15     43     26      3     33
+Photos                     120      0      0      0     99     21
+AI videos                   48      0     20     20      0      8
+Recordings                  48      0      0      0     17     31
+
+COCO 2017                  120      0      0      0     99     21
+MidJourney collection       40      0     30      5      0      5
+Nano Banana Pro             40     15      5      9      1     10
+GPT Image 2 collection      40      0      8     12      2     18
+Veo 3.1                     16      0      6      7      0      3
+Pika 2.2                    16      0     10      6      0      0
+Sora                        16      0      4      7      0      5
+Kinetics Mini               48      0      0      0     17     31
+Flagged reference files · none
+Insufficient evidence (image) · 1 generated, 1 reference
+Insufficient evidence (video) · 2 generated, 11 reference
+
+Lite
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  120     15      0     70      2     33
+Photos                     120      0      0      0    112      8
+AI videos                   48      0      0     41      1      6
+Recordings                  48      0      0      0     24     24
+
+COCO 2017                  120      0      0      0    112      8
+MidJourney collection       40      0      0     34      0      6
+Nano Banana Pro             40     15      0     17      0      8
+GPT Image 2 collection      40      0      0     19      2     19
+Veo 3.1                     16      0      0     13      0      3
+Pika 2.2                    16      0      0     16      0      0
+Sora                        16      0      0     12      1      3
+Kinetics Mini               48      0      0      0     24     24
+Flagged reference files · none
+Insufficient evidence (image) · 1 generated, 1 reference
+Insufficient evidence (video) · 1 generated, 10 reference
+
+Previous Standard
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  120     15     50     30      6     19
+Photos                     120      0      0      0    100     20
+AI videos                   48      0     21     13      0     14
+Recordings                  48      0      0      0     19     29
+
+COCO 2017                  120      0      0      0    100     20
+MidJourney collection       40      0     31      6      0      3
+Nano Banana Pro             40     15      6     11      1      7
+GPT Image 2 collection      40      0     13     13      5      9
+Veo 3.1                     16      0      6      2      0      8
+Pika 2.2                    16      0     10      5      0      1
+Sora                        16      0      5      6      0      5
+Kinetics Mini               48      0      0      0     19     29
+Flagged reference files · none
+Insufficient evidence (image) · 1 generated, 1 reference
+Insufficient evidence (video) · 1 generated, 10 reference
+
+Previous Extended
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  120     15     43     15      3     44
+Photos                     120      0      0      0     99     21
+AI videos                   48      0     20     13      0     15
+Recordings                  48      0      0      0     17     31
+
+COCO 2017                  120      0      0      0     99     21
+MidJourney collection       40      0     30      2      0      8
+Nano Banana Pro             40     15      5      5      1     14
+GPT Image 2 collection      40      0      8      8      2     22
+Veo 3.1                     16      0      6      2      0      8
+Pika 2.2                    16      0     10      5      0      1
+Sora                        16      0      4      6      0      6
+Kinetics Mini               48      0      0      0     17     31
+Flagged reference files · none
+Insufficient evidence (image) · 1 generated, 1 reference
+Insufficient evidence (video) · 2 generated, 11 reference
+
+Changes from rule 1.2 to rule 1.3, paired by file
+Flags include signed AI, strong signals and possible signals.
+Added and cleared are counts of files, not differences in model scores.
+
+Standard
+AI images              added 0 / cleared 0
+Photos                 added 0 / cleared 0
+AI videos              added 7 / cleared 0
+Recordings             added 0 / cleared 0
+
+Extended
+AI images              added 11 / cleared 0
+Photos                 added 0 / cleared 0
+AI videos              added 7 / cleared 0
+Recordings             added 0 / cleared 0

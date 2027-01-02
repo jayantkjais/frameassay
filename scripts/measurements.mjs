@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { hash, policy, pipeline, recordedPolicy, recordedPipeline } from './fingerprint.mjs';
-import { decide, modelIDs, pixelDecision, ruleVersion } from '../src/policy.ts';
+import { hash, policy, pipeline, recordedPolicy, recordedPipeline, priorPolicy, priorPipeline } from './fingerprint.mjs';
+import { decide, frameMode, modelIDs, pixelDecision, ruleVersion } from '../src/policy.ts';
 
 const manifest=JSON.parse(await readFile('evaluation/holdout.json','utf8'));
 const pilot=JSON.parse(await readFile('evaluation/files.json','utf8'));
@@ -68,7 +68,7 @@ export function validateRow(row,expected,variant) {
       }
     }
   }
-  assert.deepEqual(frames.map(f=>validatePixels(f,video?'standard':mode,video)),row.frameLabels);
+  assert.deepEqual(frames.map(f=>validatePixels(f,video?frameMode(mode):mode,video)),row.frameLabels);
   const decision=decide(r);
   assert.equal(row.decision,decision.kind);
   assert.equal(row.reason,decision.title);
@@ -83,24 +83,25 @@ const recordedRuns = {
   "jpeg75": "ff8d76d22233e6e8e51c81c37cc55e3e2bebbc7a9d15c74223bd02eed6e5374e"
 };
 
-function replay(row) {
-  assert.equal(row.pipeline,recordedPipeline);
-  assert.equal(row.policy,recordedPolicy);
-  assert.equal(row.ruleVersion,'1.1');
+export function replay(row,version) {
+  assert(['1.1','1.2'].includes(version));
+  assert.equal(row.pipeline,version==='1.1'?recordedPipeline:priorPipeline);
+  assert.equal(row.policy,version==='1.1'?recordedPolicy:priorPolicy);
+  assert.equal(row.ruleVersion,version);
   const report=row.report;
   const result=decide(report);
   const frames=report.kind==='video' ? report.frames : [report];
-  const mode=report.kind==='video' ? 'standard' : report.mode;
+  const mode=report.kind==='video' ? frameMode(report.mode) : report.mode;
   return {...row,policy,pipeline,ruleVersion,previousDecision:row.decision,
     decision:result.kind,reason:result.title,frameLabels:frames.map(f=>pixelDecision(f,mode).kind)};
 }
 
 export async function measurements(mode,file='evaluation/'+mode+'.jsonl') {
-  assert(['standard','extended','jpeg75'].includes(mode));
+  assert(['standard','extended','lite','jpeg75'].includes(mode));
   const files=mode==='jpeg75'?manifest.filter(item=>!item.name.endsWith('.mp4')):manifest;
   const raw=await readFile(file,'utf8');
   const recorded=hash(raw)===recordedRuns[mode];
-  const rows=raw.trimEnd().split('\n').map(line=>JSON.parse(line)).map(row=>recorded ? replay(row) : row);
+  const rows=raw.trimEnd().split('\n').map(line=>JSON.parse(line)).map(row=>recorded ? replay(row,'1.1') : row);
   assert.equal(rows.length,files.length);
   assert.equal(new Set(rows.map(r=>r.sha256)).size,files.length);
   return rows.map((row,i)=>validateRow(row,files[i],mode));

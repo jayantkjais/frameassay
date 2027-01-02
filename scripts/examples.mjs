@@ -1,5 +1,6 @@
 // Regenerate fast, offline walkthroughs from the five distributed originals.
 // User-selected files always take the live analysis path, even on a hash match.
+import { build } from 'esbuild-wasm';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { browserTest } from '../tests/support.mjs';
@@ -9,6 +10,15 @@ const media = ['fox.jpg', 'study.png', 'leopard.mp4', 'astronaut.png', 'eagle.pn
 const destination = new URL('../public/examples/', import.meta.url);
 await browserTest(async ({url, browser}) => {
   const page = await browser.newPage({reducedMotion:'reduce'});
+  // The UI refuses stale example reports. Boot the same analyzer without
+  // the UI so a new policy can regenerate them from the original files.
+  const entry=await build({
+    stdin:{contents:"export {analyze} from './src/analyze.ts'; export {decide,ruleVersion} from './src/policy.ts';",resolveDir:process.cwd()},
+    format:'esm',bundle:true,target:'es2022',write:false
+  });
+  await page.route(url+'app.js',route=>route.fulfill({
+    contentType:'application/javascript',body:entry.outputFiles[0].text
+  }));
   await page.goto(url);
   const records = {};
   // Save a conventional JPEG of our licensed demo image, then classify that

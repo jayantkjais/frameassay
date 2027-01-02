@@ -1,8 +1,23 @@
-import type { Clip, Credential, Decision, Mode, ModelID, PixelReport, Result } from './types.ts';
+import type { Clip, Frame, Measurement, Credential, Decision, Mode, ModelID, PixelReport, Result } from './types.ts';
 
-export const ruleVersion = '1.2';
-export const modelIDs = (mode: Mode): ModelID[] => mode === 'extended'
+export const ruleVersion = '1.3';
+export const modelIDs = (mode: Mode): ModelID[] => mode === 'lite' ? ['frontier'] : mode === 'extended'
   ? ['frontier', 'pe_small', 'smaug'] : ['frontier', 'pe_small'];
+
+export const frameMode = (mode: Mode) => mode === 'lite' ? 'lite' : 'standard';
+
+const floor = (m: Measurement) => Math.min(m.primary, m.resaved);
+const stable = (m: Measurement) => Math.abs(m.primary - m.resaved) <= 0.35;
+
+// Use the weaker pass at each location. One local peak cannot carry a photo.
+// Crops overlap, so even six high readings still count as one model.
+function spatialSignal(center: Measurement, sides: Measurement[], dissent: boolean) {
+  if (sides.length !== 2 || sides.some(m=>m.id !== center.id || !stable(m) ||
+      ![m.primary,m.resaved].every(v=>Number.isFinite(v) && v>=0 && v<=1))) return false;
+  const values = [floor(center), ...sides.map(floor)];
+  if (dissent) return values.every(v=>v>=0.9);
+  return values.every(v=>v>=0.8) && values.filter(v=>v>=0.9).length>=2;
+}
 
 export function band(score: number, id: ModelID) {
   if (score >= (id === 'frontier' ? 0.85 : 0.8)) return 'high';
@@ -35,6 +50,17 @@ export function pixelDecision({ measurements, failed, limitations, views }: Pixe
     return {kind:'mixed',title:'Sensitive to cropping',
       detail:'The central view showed an AI signal, but the same model scored both side views low. Check the original and the wider context.'};
   }
+  if (mode === 'lite') {
+    const frame = views.length === 0;
+    if (frame ? floor(primary)>=0.95 : spatialSignal(primary,views,false)) {
+      return {kind:'possible',title:'Possible AI signal',detail:frame
+        ? 'One model scored this frame high before and after compression. Check nearby moments for context.'
+        : 'One model found a pattern across the center and both sides before and after compression. Check with another source.'};
+    }
+    if (low.length && (frame || sidesAgree(v=>v<=0.2))) return {kind:'weak',title:'No clear AI signal',
+      detail:'One model gave low readings. This cannot rule out AI generation or editing.'};
+    return {kind:'mixed',title:'Inconclusive',detail:'A single model could not find a consistent signal. Try Standard for a second opinion.'};
+  }
   if (high.length === expected.length) return {
     kind:'strong', title:'Strong AI signal',
     detail:'Every model found patterns associated with generated images, even after JPEG compression. Real photos can also trigger this result.'
@@ -45,6 +71,11 @@ export function pixelDecision({ measurements, failed, limitations, views }: Pixe
     return {kind:'possible',title:'Possible AI signal',
       detail:'Community Forensics detected a pattern across the center and both sides, including after compression. '+
         (low.length ? 'The other model scored low. These readings conflict.' : 'The other model did not consistently confirm it.')};
+  }
+  if (spatialSignal(primary,views,mode==='extended' && low.length>0)) {
+    return {kind:'possible', title:'Possible AI signal',
+      detail:'One model found a persistent signal across three areas before and after compression. '+
+        (low.length ? 'Other readings conflict. Treat this as a lead only.' : 'The models did not all agree. Check the original source.')};
   }
   if (high.length && low.length) return {kind:'mixed',title:'Models disagree',
     detail:'One model consistently signaled AI while another found very little evidence. The origin is uncertain.'};
@@ -70,9 +101,28 @@ export function pixelDecision({ measurements, failed, limitations, views }: Pixe
     detail:'The readings do not give a consistent answer. Try a higher-resolution original or check the file with its suspected provider.' };
 }
 
+// Rescue a recurring signal only when it spans time and compression.
+// Count distinct frames once, including inconclusive frames in the denominator.
+export function persistentFrames(clip: Clip): Frame[] {
+  const frames = clip.frames.filter(f=>f.repeatOf===undefined);
+  const n = frames.length;
+  if (n<4 || !(clip.duration>0)) return [];
+  const hits=frames.filter(f=>{
+    const verdict=pixelDecision(f,frameMode(clip.mode));
+    const primary=f.measurements.find(m=>m.id==='frontier');
+    return verdict.kind!=='unknown' && verdict.kind!=='weak' && primary &&
+      f.measurements.every(stable) && floor(primary)>=0.95;
+  });
+  if (hits.length<Math.ceil(n*2/3) || !hits.some(f=>f.time<clip.duration/2) ||
+      !hits.some(f=>f.time>=clip.duration/2)) return [];
+  if (clip.mode==='lite') return hits.length>=Math.ceil(n*0.8) ? hits : [];
+  const supported=hits.filter(f=>f.measurements.some(m=>m.id==='pe_small' && floor(m)>0.2));
+  return supported.length>=Math.ceil(n/2) ? hits : [];
+}
+
 export function videoDecision(clip: Clip): Decision {
   const unique = clip.frames.filter(f => f.repeatOf === undefined);
-  const labels = unique.map(f => pixelDecision(f, 'standard').kind);
+  const labels = unique.map(f => pixelDecision(f, frameMode(clip.mode)).kind);
   const usable = labels.filter(k => k !== 'unknown').length;
   const strong = labels.filter(k => k === 'strong').length;
   const support = strong + labels.filter(k => k === 'possible').length;
@@ -86,9 +136,15 @@ export function videoDecision(clip: Clip): Decision {
     kind:'strong', title:'Repeated AI signals',
     detail:strong+' of '+n+' distinct samples gave a strong AI signal. The result covers those pictures, without testing motion, speech or the entire clip.'
   };
-  if (support >= Math.max(2, Math.ceil(0.6*n)) && !low) return {
+  if (clip.mode!=='lite' && support >= Math.max(2, Math.ceil(0.6*n)) && !low) return {
     kind:'possible', title:'Possible AI in the video',
     detail:support+' of '+n+' distinct samples showed possible or strong AI signals. Frame inspection alone cannot establish how the video was made.'
+  };
+  const recurring = low ? [] : persistentFrames(clip);
+  if (recurring.length) return {
+    kind:'possible', title:'Possible AI in the video',
+    detail:'One model repeatedly scored high on '+recurring.length+' of '+n+' distinct frames across both halves, even after compression. '+
+      (clip.mode==='lite' ? 'Only one model ran.' : 'The second model did not consistently confirm it.')+' Check the marked moments.'
   };
   if (!support && low >= Math.ceil(n * 0.8)) return {
     kind:'weak', title:'No clear AI signal',

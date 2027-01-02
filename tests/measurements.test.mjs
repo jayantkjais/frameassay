@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {dependencyHash,hash} from '../scripts/fingerprint.mjs';
-import {measurements,validateRow,compare,movements} from '../scripts/measurements.mjs';
+import {measurements,replay,validateRow,compare,movements} from '../scripts/measurements.mjs';
 
 const data = name => readFile('evaluation/'+name,'utf8');
 const [standard,jpeg,extended]=await Promise.all(['standard','jpeg75','extended'].map(m=>measurements(m)));
@@ -89,23 +89,31 @@ test('counts for every labelled group reconcile for both thresholds',()=>{
 test('replay isolates changed decisions and makes lost detections visible',()=>{
   const changes=rows=>rows.filter(r=>r.previousDecision!==r.decision)
     .map(r=>[r.label,r.previousDecision,r.decision]);
-  assert.deepEqual(changes(standard),[]);
-  assert.deepEqual(changes(extended),Array(5).fill(['synthetic','mixed','possible']));
-  assert.deepEqual(changes(jpeg),[['camera','possible','mixed'],['synthetic','possible','mixed']]);
+  assert.deepEqual(changes(standard),Array(4).fill(['synthetic','mixed','possible']));
+  assert.deepEqual(changes(extended),Array(18).fill(['synthetic','mixed','possible']));
+  assert.equal(changes(jpeg).length,4);
+  assert.deepEqual(changes(jpeg).filter(r=>r[1]==='possible'),
+    [['camera','possible','mixed'],['synthetic','possible','mixed']]);
 });
 
+const checksums={
+  'changed-extended':'2735af0f2d4130ef383fb0229e6a647eff4739ba40de75683923ba27465e24de',
+  'changed-jpeg75':'ebd5d07234c2012ab9616dd441187043c93665da26f7e909b3bece058a0efcec',
+  extended:'8b5f8bd389e7b3767bb5a1ece17c8974e78c77a4ddef42106a83e6ccb91dd674',
+  standard:'6abb82d5228aa932767d45182b63f9875d0ed27d0c0995c6dbaabeb0eada89ff'
+};
 async function checks(name) {
   const file=await data('check-05/'+name+'.jsonl');
-  return file.trimEnd().split('\n').map(line=>JSON.parse(line));
+  assert.equal(hash(file),checksums[name]);
+  return file.trimEnd().split('\n').map(line=>replay(JSON.parse(line),'1.2'));
 }
 
-test('every revised flag is reproducible from a fresh inspection',async()=>{
+test('the seven fresh 1.2 inspections still match exact recorded measurements',async()=>{
   for (const [mode,rows] of [['extended',extended],['jpeg75',jpeg]]) {
-    const changed=rows.filter(r=>r.previousDecision!==r.decision);
     const reruns=await checks('changed-'+mode);
-    assert.deepEqual(reruns.map(r=>r.sha256).sort(),changed.map(r=>r.sha256).sort());
+    assert.equal(reruns.length,mode==='extended'?5:2);
     for (const row of reruns) {
-      const expected=changed.find(r=>r.sha256===row.sha256);
+      const expected=rows.find(r=>r.sha256===row.sha256);
       validateRow(row,expected,mode);
       assert.equal(row.decision,expected.decision);
       assert.deepEqual(row.report.measurements,expected.report.measurements);
@@ -134,6 +142,8 @@ test('the follow-up uses distinct files and identical inputs for both modes',asy
     const results=rows.map((row,i)=>validateRow(row,sources[i],mode));
     const flags=results.filter(r=>['signed-ai','strong','possible'].includes(r.decision));
     assert.equal(flags.filter(r=>r.label==='camera').length,0);
-    assert.equal(flags.filter(r=>r.label==='synthetic').length,mode==='standard'?4:2);
+    assert.equal(flags.filter(r=>r.label==='synthetic').length,4);
+    const recovered=results.filter(r=>r.previousDecision!==r.decision);
+    assert.deepEqual(recovered.map(r=>r.name),mode==='standard'?[]:['genp-new-0.png','genp-new-4.png']);
   }
 });

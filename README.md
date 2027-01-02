@@ -2,7 +2,7 @@
 
 Check a photo or video for signs of AI generation in your browser. FrameAssay reads signed **Content Credentials (C2PA)**, compares pixel patterns before and after compression, and lets you jump to individual video frames. Your files stay on your device.
 
-[**Open FrameAssay**](https://jayantkjais.github.io/frameassay/) · [Try a signed photo](https://jayantkjais.github.io/frameassay/?example=eagle) · [Inspect a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download offline ZIP](https://github.com/jayantkjais/frameassay/releases/download/v0.5.0/frameassay-0.5.0.zip) · [Test results](#how-well-did-it-work)
+[**Open FrameAssay**](https://jayantkjais.github.io/frameassay/) · [Try a signed photo](https://jayantkjais.github.io/frameassay/?example=eagle) · [Inspect a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download offline ZIP](https://github.com/jayantkjais/frameassay/releases/download/v0.6.0/frameassay-0.6.0.zip) · [Test results](#how-well-did-it-work)
 
 <a href="https://jayantkjais.github.io/frameassay/">
   <picture>
@@ -49,6 +49,7 @@ Choose a check before you select, paste or drop your file. On a mobile connectio
 | Mode | When to use it | First web download |
 | --- | --- | --- |
 | Standard | Start here. Two models check a photo or up to six video frames, alongside signed history. | About 116 MB |
+| Lite | On a limited connection, check three photo regions or up to six frames with one model. Pixel findings are tentative. | About 69 MB |
 | Extended | Cross-check a photo with a third model or sample up to twelve video frames. More checks can still miss AI. | About 297 MB for photos or 116 MB for video |
 | History only | Read a signed record without loading the pixel models. Missing records leave the origin open. WebM needs a frame check. | About 10 MB |
 
@@ -66,43 +67,40 @@ Use a current browser with WebAssembly, workers and canvas support. Still JPEG, 
 
 ## How well did it work?
 
-**Fresh checks after the rule change.** Standard flagged four of six new generated images. Extended flagged two and left four inconclusive. Neither mode flagged any of the six new reference photos. This small check uses familiar datasets and cannot predict performance on other sources. [Inspect all 24 results](docs/method.md#follow-up-on-new-files).
+We checked 336 new files, counting each file once per mode. The table includes signed AI records, strong signals and **possible** signals. A flag on a reference file is a potential false alarm. Inconclusive files stay in the totals.
 
-**Development results.** We reviewed these files while revising the rules. The tables below replay the original measurements with rule 1.2. They show which decisions changed on a known set, without estimating performance on unseen files.
+| Mode | Generated photos flagged | Reference photos flagged | Generated clips flagged | Recordings flagged |
+| --- | ---: | ---: | ---: | ---: |
+| Standard 0.5 | 95 / 120 | 0 / 120 | 34 / 48 | 0 / 48 |
+| Standard 0.6 | 95 / 120 | 0 / 120 | 41 / 48 | 0 / 48 |
+| Extended 0.5 | 73 / 120 | 0 / 120 | 33 / 48 | 0 / 48 |
+| Extended 0.6 | 84 / 120 | 0 / 120 | 40 / 48 | 0 / 48 |
+| Lite 0.6 | 85 / 120 | 0 / 120 | 41 / 48 | 0 / 48 |
 
-A high response can be wrong. **A low reading cannot prove camera origin.** The scores measure model responses. They cannot tell you the probability that someone used AI. FrameAssay cannot reliably attribute an arbitrary file to a generator, verify an invisible watermark or establish what happened in a scene.
+The extra detections in Standard and Extended were **tentative**. The stronger evidence counts stayed the same. More samples can expose disagreement. Extended checks a third photo model or different video moments, so it can flag fewer files than Standard.
 
-| Standard check | Signed AI | Strong | Possible | Low | Inconclusive |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 125 generated images | 16 | 36 | 43 | 0 | 30 |
-| 125 reference photos | 0 | 1 | 1 | 83 | 40 |
-| 36 generated clips | 0 | 21 | 7 | 0 | 8 |
-| 40 recorded clips | 0 | 0 | 0 | 22 | 18 |
+The files are distinct from our development set but come from familiar collections. Their labels can be wrong. A model might have seen related content during training. Low readings cannot prove camera origin, and a video result covers sampled frames only. [See the results by source](public/validation.txt) · [Inspect the method and files](docs/method.md#testing-on-new-files)
 
-Counting possible signals, FrameAssay flagged **95 of 125 generated images** and **28 of 36 generated clips**. Two reference photos triggered false alarms, including one strong signal. The result was inconclusive on 96 files. None of the 40 recorded clips triggered a positive, a sample too small to establish a zero false-alarm rate.
+### Why did Extended miss two extra photos?
 
-### What happens after a JPEG save?
+In the [original six-photo check](docs/method.md#twelve-file-follow-up-on-rule-12), the third model disagreed with evidence from other areas of the picture. The old Extended rule flagged two generated images where Standard flagged four. Rule 1.3 checks whether the response persists in three regions before and after compression. **Both modes now flag four of the six.** These files helped shape the rule, so the table above uses separate files.
 
-We saved the same 250 stills as JPEGs in Chrome and ran fresh checks. All 16 signed results lost their readable credentials. The same two reference photos still triggered false alarms.
+### Can I run it on a phone?
 
-| Check on the same stills | Generated images flagged | Reference photos flagged |
-| --- | ---: | ---: |
-| Standard | 95 / 125 | 2 / 125 |
-| Add a third model | 76 / 125 | 0 / 125 |
-| Standard after a JPEG save | 88 / 125 | 2 / 125 |
+Try Lite first if you have limited memory or data. Its single 44 MB model checks one region or moment at a time. A high reading from that model can only produce a possible pixel signal. The web download includes additional software, and analysis needs more memory than the download size.
 
-The third model removed both false alarms here, but missed 19 more generated images. Sampling up to twelve video frames flagged 27 of 36 generated clips, one fewer than the standard six-frame check. These counts include possible signals.
+In two desktop Chrome runs using a phone viewport, Lite peaked at 588–719 MiB for one photo and 687–787 MiB for one video. Those readings include browser overhead. Physical phone requirements remain unverified. [Memory checks](docs/method.md#memory-on-a-small-screen) · [What happened when we removed all neural weights](experiments/patches/README.md)
 
-Compared with rule 1.1, Extended flagged five more generated photos as possible AI. The JPEG check withheld two earlier flags, one correct and one false. We reran those seven cases from the original files in Chrome. The recorded model readings matched in all seven. [Review the rule changes and limitations](docs/method.md#how-we-checked-rule-12).
+### Earlier tests
 
-The 902 checks cover **326 distinct source files** on one Mac. Labels come from the datasets. Model training overlap is unknown. [Compare both modes and JPEG copies](public/trials.txt) · [Standard results and timing](public/evaluation.txt) · [Repeat the tests](docs/method.md#repeat-the-measurement)
+On the 326 files used during development, Standard flagged 97 of 125 generated pictures and 30 of 36 generated clips. It flagged two reference pictures, one with a strong signal. [Development data](public/evaluation.txt) · [Paired tests and JPEG copies](public/trials.txt)
 
 ## Run offline
 
-[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.5.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.5.0/frameassay-0.5.0.zip.sha256)
+[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.6.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.6.0/frameassay-0.6.0.zip.sha256)
 
 
-[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.5.0.zip` for this release. GitHub’s automatic source archives omit the models.
+[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.6.0.zip` for this release. GitHub’s automatic source archives omit the models.
 
 The launchers require Python 3.9 or later. You can also start it in the extracted directory on Linux, Windows or macOS.
 
@@ -129,7 +127,7 @@ npm run build
 python3 -I -B serve.py --open
 ```
 
-With Chrome installed, run `npm run test:browser` and `npm run test:web`. Set `CHROME_BIN` to an alternate executable or `EXTENDED=1` to include the larger model and additional video samples. Run `python3 -I -B scripts/package.py .artifacts` to build a portable ZIP.
+With Chrome installed, run `npm run test:browser`, `npm run test:lite` and `npm run test:web`. Set `CHROME_BIN` to an alternate executable or `EXTENDED=1` to include the larger model and additional video samples. Run `python3 -I -B scripts/package.py .artifacts` to build a portable ZIP.
 
 [MIT](LICENSE) for FrameAssay code and artwork. Models, examples, trust lists and dependencies retain their [respective licenses](docs/NOTICE.md).
 

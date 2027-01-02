@@ -87,7 +87,7 @@ and strong signals. With possible also includes tentative flags.
 Limitations
 The dataset labels are reference points and can be wrong. The models may
 have seen related examples during training. The source families are small
-and uneven. Rule 1.2 was developed after looking at these files. The
+and uneven. Rule ${ruleVersion} was developed after looking at these files. The
 published results replay the original scores from rule 1.1. They
 cannot predict the probability of AI use in a particular file. Concurrent
 runs shared the host, so elapsed times should not be compared across modes.
