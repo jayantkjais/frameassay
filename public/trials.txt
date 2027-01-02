@@ -1,6 +1,6 @@
-FrameAssay · paired tests · rule set 1.3
+FrameAssay · paired tests · rule set 1.5
 Chrome 159.0.8154.113 · darwin arm64
-Pipeline SHA-256  fb79ce9dae3ba2d44777bb3a61cafa6f55a63fea1f90226c35ae5166dd56616c
+Pipeline SHA-256  c1274d5b97f4bee91d93ea2b798a5fe3b689d2c6bad0e83c506d12c5d9f432be
 
 We checked the same files under different conditions. There are 326
 distinct source files. The 250 temporary JPEGs are copies of the stills,
@@ -8,9 +8,9 @@ so they are not 250 more independent examples.
 
 1. Standard · original inputs
 Set                      Total Signed Strong  Poss.    Low   Open
-AI images                  125     16     36     45      0     28
+AI images                  125     16     36     57      0     16
 Photos                     125      0      1      1     83     40
-AI videos                   36      0     21      9      0      6
+AI videos                   36      0     21     11      0      4
 Recordings                  40      0      0      0     22     18
 
 Flagged reference files · div-46.png (possible), div-49.png (strong)
@@ -39,9 +39,9 @@ DAVIS 2017                  20      0      0      0     13      7
 
 Change from standard    With possible   Strict only
 Set                       Added  Removed   Added  Removed
-AI images                     0       11        0        6
+AI images                     0       23        0        6
 Photos                        0        2        0        1
-AI videos                     1        1        2        1
+AI videos                     0        2        2        1
 Recordings                    0        0        0        0
 
 Flagged reference files · None
@@ -54,21 +54,21 @@ present in the originals. None of the JPEG copies carried a readable
 credential. Individual apps and devices encode differently.
 
 Set                      Total Signed Strong  Poss.    Low   Open
-AI images                  125      0     37     53      2     33
-Photos                     125      0      1      1     97     26
+AI images                  125      0     37     68      2     18
+Photos                     125      0      1      2     97     25
 
 COCO 2017                   65      0      0      0     57      8
-DIV2K                       60      0      1      1     40     18
-MidJourney collection       25      0     16      5      0      4
-Nano Banana Pro             50      0      5     25      2     18
-GPT Image 2 collection      50      0     16     23      0     11
+DIV2K                       60      0      1      2     40     17
+MidJourney collection       25      0     16      6      0      3
+Nano Banana Pro             50      0      5     35      2      8
+GPT Image 2 collection      50      0     16     27      0      7
 
 Change from standard    With possible   Strict only
 Set                       Added  Removed   Added  Removed
-AI images                     0        7        0       15
-Photos                        0        0        0        0
+AI images                     1        5        0       15
+Photos                        1        0        0        0
 
-Flagged reference files · div-46.png (possible), div-49.png (strong)
+Flagged reference files · div-46.png (possible), div-49.png (strong), div-56.png (possible)
 
 Signed means a verified record declared AI generation or editing. Strong
 and possible describe model responses. Open includes mixed evidence or
@@ -80,7 +80,7 @@ and strong signals. With possible also includes tentative flags.
 Limitations
 The dataset labels are reference points and can be wrong. The models may
 have seen related examples during training. The source families are small
-and uneven. Rule 1.3 was developed after looking at these files. The
+and uneven. Rule 1.5 was developed after looking at these files. The
 published results replay the original scores from rule 1.1. They
 cannot predict the probability of AI use in a particular file. Concurrent
 runs shared the host, so elapsed times should not be compared across modes.

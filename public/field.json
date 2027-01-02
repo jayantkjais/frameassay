@@ -1,0 +1,118 @@
+{
+  "standard": [
+    {
+      "group": "AI images",
+      "n": 479,
+      "signed": 15,
+      "high": 158,
+      "possible": 212,
+      "low": 26,
+      "uncertain": 68
+    },
+    {
+      "group": "Photos",
+      "n": 480,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 407,
+      "uncertain": 73
+    },
+    {
+      "group": "AI videos",
+      "n": 116,
+      "signed": 0,
+      "high": 51,
+      "possible": 46,
+      "low": 1,
+      "uncertain": 18
+    },
+    {
+      "group": "Recordings",
+      "n": 120,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 62,
+      "uncertain": 58
+    }
+  ],
+  "previous": [
+    {
+      "group": "AI images",
+      "n": 479,
+      "signed": 15,
+      "high": 158,
+      "possible": 163,
+      "low": 26,
+      "uncertain": 117
+    },
+    {
+      "group": "Photos",
+      "n": 480,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 407,
+      "uncertain": 73
+    },
+    {
+      "group": "AI videos",
+      "n": 116,
+      "signed": 0,
+      "high": 51,
+      "possible": 43,
+      "low": 1,
+      "uncertain": 21
+    },
+    {
+      "group": "Recordings",
+      "n": 120,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 62,
+      "uncertain": 58
+    }
+  ],
+  "gpt": [
+    {
+      "group": "AI images",
+      "n": 200,
+      "signed": 0,
+      "high": 63,
+      "possible": 98,
+      "low": 5,
+      "uncertain": 34
+    },
+    {
+      "group": "Photos",
+      "n": 200,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 180,
+      "uncertain": 20
+    }
+  ],
+  "previousGPT": [
+    {
+      "group": "AI images",
+      "n": 200,
+      "signed": 0,
+      "high": 63,
+      "possible": 72,
+      "low": 5,
+      "uncertain": 60
+    },
+    {
+      "group": "Photos",
+      "n": 200,
+      "signed": 0,
+      "high": 0,
+      "possible": 0,
+      "low": 180,
+      "uncertain": 20
+    }
+  ]
+}

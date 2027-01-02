@@ -177,7 +177,7 @@
       <section class="bench spread" aria-labelledby="benchHeading">
         <div class="story">
           <h2 id="benchHeading">How often did it flag AI?</h2>
-          <p class="prose">Compare three modes on 240 new images and 96 clips. Check how often a mode flagged real files, too. The JPEG experiment uses a separate, earlier set.</p>
+          <p class="prose">Compare Standard with its previous version on the same files. Choose GPT Image 2 for a separate 400-photo test, or compare modes on 336 earlier files.</p>
           <button class="text-action" data-info="results">Read the test breakdown <svg class="ic" aria-hidden="true" width="20" height="20"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="chart">
@@ -187,9 +187,13 @@
             </div>
             <label class="run-choice">Test
               <select id="testMethod" aria-describedby="testConditions">
-                <option value="standard">Standard</option>
-                <option value="lite">Lite</option>
-                <option value="extended">Extended</option>
+                <option value="fresh">Standard · 1,195 files</option>
+                <option value="previous">Previous · 1,195 files</option>
+                <option value="gpt">GPT Image 2 · now</option>
+                <option value="gptBefore">GPT Image 2 · previous</option>
+                <option value="standard">Standard · 336 files</option>
+                <option value="lite">Lite · 336 files</option>
+                <option value="extended">Extended · 336 files</option>
                 <option value="dev">Originals · earlier set</option>
                 <option value="jpeg75">JPEG · earlier set</option>
               </select>

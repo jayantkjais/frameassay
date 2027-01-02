@@ -1,6 +1,6 @@
 {
   "name": "frameassay",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Inspect signed Content Credentials and pixel signals in photos and video frames locally.",
   "type": "module",
   "private": true,
@@ -16,7 +16,7 @@
     "test:browser": "node tests/browser.mjs",
     "start": "python3 serve.py",
     "test:web": "node tests/workspace.mjs && node tests/web.mjs && node tests/matcher.mjs && node tests/trials.mjs && node tests/resilience.mjs",
-    "test:results": "node scripts/results.mjs && node scripts/compare-modes.mjs && node scripts/validation.mjs",
+    "test:results": "node scripts/results.mjs && node scripts/compare-modes.mjs && node scripts/validation.mjs && node scripts/field.mjs",
     "preview": "node scripts/preview.mjs"
   },
   "dependencies": {

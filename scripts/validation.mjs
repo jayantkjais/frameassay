@@ -66,7 +66,7 @@ const sample=manifest.filter(r=>r.name.includes('-000.'));
 assert.equal(sample.length,8);
 assert.equal(checks.length,sample.length);
 for (const [i,row] of checks.entries()){
-  const verified=validateRow(row,sample[i],'lite');
+  const verified=validateRow(replay(row,'1.3'),sample[i],'lite');
   const derived=lite.find(r=>r.sha256===verified.sha256);
   assert.equal(verified.decision,derived.decision);
   assert.deepEqual(verified.report,derived.report,verified.name);

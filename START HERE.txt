@@ -21,6 +21,8 @@ a sampled clip. Click a score label to see which area the model examined.
 Select Lite for one model, Standard for two or Extended to cross-check
 photos with a third model or sample more video frames. History only skips
 the pixel models. Then choose an original file from the device or drag it in.
+Lite stops early when trusted signed history confirms AI generation or
+editing. You can still run the full check to inspect the pixels.
 
 Open the eagle comparison and choose Test JPEG export to try reproducing
 the second file. Save comparison exports both results. To check a report

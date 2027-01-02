@@ -72,6 +72,7 @@ export type WorkerRequest = {
   mode: Mode;
   region?: Rect;
   clip?: Sampling;
+  history?: {digest:string; credential:Credential; format:Format};
 };
 export type WorkerMessage =
   | { type: 'progress'; text: string; done: number; steps: number }

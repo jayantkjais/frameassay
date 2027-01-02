@@ -1,5 +1,5 @@
 {
-  "title": "In a test of 326 files, we flagged 97 of 125 generated images and 30 of 36 generated clips, counting possible signals. We also flagged 2 of 125 reference photos and 0 of 40 recorded clips.",
+  "title": "In a test of 326 files, we flagged 109 of 125 generated images and 32 of 36 generated clips, counting possible signals. We also flagged 2 of 125 reference photos and 0 of 40 recorded clips.",
   "note": "The rules were revised after reviewing these examples. These are replayed scores from a small test. It cannot predict the accuracy on a new file. Reference labels may be imperfect. A low reading does not verify a camera capture.",
   "rows": [
     {
@@ -7,9 +7,9 @@
       "n": 125,
       "signed": 16,
       "high": 36,
-      "possible": 45,
+      "possible": 57,
       "low": 0,
-      "uncertain": 28
+      "uncertain": 16
     },
     {
       "group": "Photos",
@@ -25,9 +25,9 @@
       "n": 36,
       "signed": 0,
       "high": 21,
-      "possible": 9,
+      "possible": 11,
       "low": 0,
-      "uncertain": 6
+      "uncertain": 4
     },
     {
       "group": "Recordings",

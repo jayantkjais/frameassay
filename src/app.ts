@@ -1,4 +1,4 @@
-import { analyze } from './analyze.ts';
+import { analyze, analyzeLite } from './analyze.ts';
 import { setupDialogs } from './about.ts';
 import { setupMatcher } from './matcher.ts';
 import type { Simulation } from './jpeg.ts';
@@ -387,11 +387,16 @@ async function run(selection:Selection,mode:Mode='standard',region?:Rect,parent?
     };
     const start=performance.now();
     let thumbnails:string[]=[];
-    const result=await analyze(file,{
+    const check=mode==='lite' && !region && !origin && !simulation ? analyzeLite : analyze;
+    const result=await check(file,{
       mode,region,signal:job.signal,update:(text,f)=>{if (!job.signal.aborted) progress(text,f);},
       preview:t=>{thumbnails=t;}
     });
     job.signal.throwIfAborted();
+    if (!('kind' in result)) {
+      displayHistory({file,report:result});
+      return;
+    }
     const elapsed=performance.now()-start;
     if (!parent) comparison.reset();
     render({file,sample,origin,simulation,result,elapsed,thumbnails,parent,selected:result.kind==='video'?firstFrame(result):0});

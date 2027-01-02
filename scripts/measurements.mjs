@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { hash, policy, pipeline, recordedPolicy, recordedPipeline, priorPolicy, priorPipeline } from './fingerprint.mjs';
+import { hash, policy, pipeline, recordedPolicy, recordedPipeline, priorPolicy, priorPipeline, litePolicy, litePipeline, initialPhotoPolicy, initialPhotoPipeline } from './fingerprint.mjs';
 import { decide, frameMode, modelIDs, pixelDecision, ruleVersion } from '../src/policy.ts';
 
 const manifest=JSON.parse(await readFile('evaluation/holdout.json','utf8'));
@@ -9,7 +9,7 @@ const devHashes=new Set(pilot.map(r=>r.sha256));
 assert.equal(manifest.length,326);
 assert.equal(devHashes.size,108);
 
-function validatePixels(frame,mode,video) {
+export function validatePixels(frame,mode,video) {
   assert.deepEqual(frame.failed,[],'At least one pixel model failed');
   // The inspector deliberately abstains before inference when the image
   // has too little detail. Missing model readings otherwise invalidate a run.
@@ -84,9 +84,11 @@ const recordedRuns = {
 };
 
 export function replay(row,version) {
-  assert(['1.1','1.2'].includes(version));
-  assert.equal(row.pipeline,version==='1.1'?recordedPipeline:priorPipeline);
-  assert.equal(row.policy,version==='1.1'?recordedPolicy:priorPolicy);
+  const releases={'1.1':[recordedPipeline,recordedPolicy], '1.2':[priorPipeline,priorPolicy], '1.3':[litePipeline,litePolicy],
+    '1.4':[initialPhotoPipeline,initialPhotoPolicy]};
+  assert(Object.hasOwn(releases,version));
+  assert.equal(row.pipeline,releases[version][0]);
+  assert.equal(row.policy,releases[version][1]);
   assert.equal(row.ruleVersion,version);
   const report=row.report;
   const result=decide(report);
@@ -114,7 +116,7 @@ export const groups = [
 export const familyNames = {
   coco:'COCO 2017',div:'DIV2K',genm:'MidJourney collection',genp:'Nano Banana Pro',
   genq:'GPT Image 2 collection', motiong:'Veo 3.1',motionp:'Pika 2.2',motions:'Sora',
-  sport:'Kinetics Mini',wild:'DAVIS 2017'
+  sport:'Kinetics Mini',wild:'DAVIS 2017',stock:'Pexels collection'
 };
 export function stats(group,selected) {
   const count = key => selected.filter(x=>x.decision===key).length;
@@ -128,7 +130,7 @@ export const lines = stats=>stats.map(t=>[t.group.padEnd(23), ...[t.n,t.signed,t
 
 export function summarize(rows) {
   const totals=groups.map(([group,kind,label])=>stats(group,rows.filter(s=>s.report.kind===kind && s.label===label)));
-  const families=Object.entries(familyNames).map(([key,group])=>stats(group,rows.filter(s=>s.family===key)));
+  const families=Object.entries(familyNames).map(([key,group])=>stats(group,rows.filter(s=>s.family===key))).filter(s=>s.n);
   assert.equal(families.reduce((n,s)=>n+s.n,0),rows.length);
   assert.equal(totals.reduce((n,s)=>n+s.n,0),rows.length);
   return {totals,families};

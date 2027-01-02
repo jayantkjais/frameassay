@@ -1,5 +1,5 @@
-FrameAssay · rule 1.3 · 336 separate files
-Decision pipeline fb79ce9dae3ba2d44777bb3a61cafa6f55a63fea1f90226c35ae5166dd56616c
+FrameAssay · rule 1.5 · 336 separate files
+Decision pipeline c1274d5b97f4bee91d93ea2b798a5fe3b689d2c6bad0e83c506d12c5d9f432be
 120 generated images, 120 reference photos, 48 generated clips, 48 recordings.
 Each source counts once per mode. Unknown and mixed results stay in the denominator.
 The tests use the same source families as development. Labels may be wrong.
@@ -8,16 +8,16 @@ video runs use different timestamps. Model scores are not probabilities.
 
 Standard
 Set                      Total Signed Strong  Poss.    Low   Open
-AI images                  120     15     50     30      6     19
+AI images                  120     15     50     38      6     11
 Photos                     120      0      0      0    100     20
-AI videos                   48      0     21     20      0      7
+AI videos                   48      0     21     21      0      6
 Recordings                  48      0      0      0     19     29
 
 COCO 2017                  120      0      0      0    100     20
-MidJourney collection       40      0     31      6      0      3
-Nano Banana Pro             40     15      6     11      1      7
-GPT Image 2 collection      40      0     13     13      5      9
-Veo 3.1                     16      0      6      6      0      4
+MidJourney collection       40      0     31      7      0      2
+Nano Banana Pro             40     15      6     15      1      3
+GPT Image 2 collection      40      0     13     16      5      6
+Veo 3.1                     16      0      6      7      0      3
 Pika 2.2                    16      0     10      6      0      0
 Sora                        16      0      5      8      0      3
 Kinetics Mini               48      0      0      0     19     29
@@ -27,7 +27,7 @@ Insufficient evidence (video) · 1 generated, 10 reference
 
 Extended
 Set                      Total Signed Strong  Poss.    Low   Open
-AI images                  120     15     43     26      3     33
+AI images                  120     15     43     27      3     32
 Photos                     120      0      0      0     99     21
 AI videos                   48      0     20     20      0      8
 Recordings                  48      0      0      0     17     31
@@ -35,7 +35,7 @@ Recordings                  48      0      0      0     17     31
 COCO 2017                  120      0      0      0     99     21
 MidJourney collection       40      0     30      5      0      5
 Nano Banana Pro             40     15      5      9      1     10
-GPT Image 2 collection      40      0      8     12      2     18
+GPT Image 2 collection      40      0      8     13      2     17
 Veo 3.1                     16      0      6      7      0      3
 Pika 2.2                    16      0     10      6      0      0
 Sora                        16      0      4      7      0      5
@@ -106,13 +106,13 @@ Flags include signed AI, strong signals and possible signals.
 Added and cleared are counts of files, not differences in model scores.
 
 Standard
-AI images              added 0 / cleared 0
+AI images              added 8 / cleared 0
 Photos                 added 0 / cleared 0
-AI videos              added 7 / cleared 0
+AI videos              added 8 / cleared 0
 Recordings             added 0 / cleared 0
 
 Extended
-AI images              added 11 / cleared 0
+AI images              added 12 / cleared 0
 Photos                 added 0 / cleared 0
 AI videos              added 7 / cleared 0
 Recordings             added 0 / cleared 0

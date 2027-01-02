@@ -24,5 +24,5 @@ test('only explain a changed two-model finding on a completed Extended photo', a
       changed++;
     }
   }
-  assert.equal(changed, 18);
+  assert.equal(changed, 25);
 });

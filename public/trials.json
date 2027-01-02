@@ -10,7 +10,7 @@
       "uncertain": 39,
       "inclusive": {
         "raised": 0,
-        "cleared": 11
+        "cleared": 23
       },
       "strict": {
         "raised": 0,
@@ -43,8 +43,8 @@
       "low": 0,
       "uncertain": 6,
       "inclusive": {
-        "raised": 1,
-        "cleared": 1
+        "raised": 0,
+        "cleared": 2
       },
       "strict": {
         "raised": 2,
@@ -75,12 +75,12 @@
       "n": 125,
       "signed": 0,
       "high": 37,
-      "possible": 53,
+      "possible": 68,
       "low": 2,
-      "uncertain": 33,
+      "uncertain": 18,
       "inclusive": {
-        "raised": 0,
-        "cleared": 7
+        "raised": 1,
+        "cleared": 5
       },
       "strict": {
         "raised": 0,
@@ -92,11 +92,11 @@
       "n": 125,
       "signed": 0,
       "high": 1,
-      "possible": 1,
+      "possible": 2,
       "low": 97,
-      "uncertain": 26,
+      "uncertain": 25,
       "inclusive": {
-        "raised": 0,
+        "raised": 1,
         "cleared": 0
       },
       "strict": {

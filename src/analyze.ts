@@ -1,3 +1,5 @@
+import { signedHistory } from './preflight.ts';
+import type { HistoryCheck } from './preflight.ts';
 import { validate } from './files.ts';
 import { describe, distance, intervals, select } from './sample.ts';
 import type { Probe } from './sample.ts';
@@ -106,7 +108,33 @@ async function capture(file:File, format:VideoKind, { signal, mode, update, prev
   }
 }
 
-export async function analyze(source: File, options: Options): Promise<Result> {
+// Keep the signed reader and its full-file buffer out of the pixel worker.
+// Only trust the fresh result for this File. Imported reports cannot enter here.
+export async function analyzeLite(source:File, options:Options):Promise<Result | HistoryCheck> {
+  if (options.mode!=='lite' || options.region) throw Error('Expected a whole-file Lite check.');
+  const {signal,update}=options;
+  const {format}=await validate(source);
+  signal.throwIfAborted();
+  if (format==='video/webm') return inspect(source,options);
+  update('Reading signed Content Credentials',0);
+  let history:HistoryCheck;
+  try {
+    history=await signedHistory(source,signal);
+  } catch {
+    signal.throwIfAborted();
+    return inspect(source,options);
+  }
+  signal.throwIfAborted();
+  const {status,action}=history.credential;
+  if (status==='trusted' && (action==='generated' || action==='edited')) return history;
+  return inspect(source,options,history);
+}
+
+export function analyze(source:File, options:Options) {
+  return inspect(source,options);
+}
+
+async function inspect(source: File, options: Options, history?:HistoryCheck): Promise<Result> {
   const {signal,update,mode,region} = options;
   signal.throwIfAborted();
   if (!globalThis.isSecureContext || typeof OffscreenCanvas === 'undefined' || typeof createImageBitmap !== 'function') {
@@ -141,7 +169,7 @@ export async function analyze(source: File, options: Options): Promise<Result> {
         signal.removeEventListener('abort',cancel);
         clearTimeout(timer);
       };
-      const request: WorkerRequest = {source,clip,mode,region};
+      const request: WorkerRequest = {source,clip,mode,region,history};
       if (signal.aborted) cancel();
       else worker.postMessage(request,clip?.frames.map(f=>f.image) ?? []);
     });

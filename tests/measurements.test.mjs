@@ -89,9 +89,9 @@ test('counts for every labelled group reconcile for both thresholds',()=>{
 test('replay isolates changed decisions and makes lost detections visible',()=>{
   const changes=rows=>rows.filter(r=>r.previousDecision!==r.decision)
     .map(r=>[r.label,r.previousDecision,r.decision]);
-  assert.deepEqual(changes(standard),Array(4).fill(['synthetic','mixed','possible']));
+  assert.deepEqual(changes(standard),Array(18).fill(['synthetic','mixed','possible']));
   assert.deepEqual(changes(extended),Array(18).fill(['synthetic','mixed','possible']));
-  assert.equal(changes(jpeg).length,4);
+  assert.equal(changes(jpeg).length,20);
   assert.deepEqual(changes(jpeg).filter(r=>r[1]==='possible'),
     [['camera','possible','mixed'],['synthetic','possible','mixed']]);
 });

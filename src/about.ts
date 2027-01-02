@@ -12,7 +12,7 @@ const about: Record<string,[string,string]> = {
     <h3>1. Read the signed history</h3>
     <p>Where available, a Content Credential can say who signed the file and whether they recorded AI creation, an AI edit or a camera capture.</p>
     <h3>2. Check the pixels</h3>
-    <p><strong>Lite</strong> uses one model to save memory. It checks three parts of a photo or up to six video frames. It can flag a pattern for review, but cannot give a strong pixel verdict.</p>
+    <p><strong>Lite</strong> uses one model to save memory. If a trusted signature confirms AI creation or editing, Lite stops before downloading a pixel model. Otherwise it checks three parts of a photo or up to six video frames. It can flag a pattern for review, but cannot give a strong pixel verdict.</p>
     <p><strong>Standard</strong> checks up to six video frames with two models. <strong>Extended</strong> checks up to twelve, or adds a third model for photos. A third opinion can catch false alarms, but can also miss generated images.</p>
     <p>Each model examines the image and a temporary JPEG. You can see both scores, which part they saw, and whether their readings change. On a video, select a frame to inspect its readings.</p>
     <h3>3. Follow up on uncertainty</h3>
@@ -27,7 +27,7 @@ const about: Record<string,[string,string]> = {
     <h3>Look beyond the center</h3>
     <p>For still pictures we also move the first model’s view to two sides. Large differences may point to an unreliable result. The outlined areas are inputs to a classifier. They do not locate edits.</p>
     <h3>When to trust a signal</h3>
-    <p>For a strong pixel signal, at least two models must run and all must stay high in both versions. A pattern that persists across three regions can trigger a possible signal even when another model disagrees. A low result cannot guarantee a photograph came from a camera.</p>
+    <p>For a strong pixel signal, at least two models must run and all must stay high in both versions. A pattern across three regions can trigger a possible signal. So can a very high center reading with support from one other view or model. Both need to survive compression. A low result cannot guarantee a photograph came from a camera.</p>
     ${help('results','Test results')}${help('limits','Limits')}`],
   credentials:['Content Credentials',`
     <p>A Content Credential is a signed statement about a file. FrameAssay uses the C2PA SDK to check the active record against the media and two local trust lists. It shows the issuer and the recorded action when supported.</p>
@@ -87,9 +87,13 @@ const about: Record<string,[string,string]> = {
   results:['Test results',`
     <label class="run-choice">Test
       <select id="breakdownMethod">
-        <option value="standard">Standard</option>
-        <option value="lite">Lite</option>
-        <option value="extended">Extended</option>
+        <option value="fresh">Standard · 1,195 files</option>
+        <option value="previous">Previous · 1,195 files</option>
+        <option value="gpt">GPT Image 2 · now</option>
+        <option value="gptBefore">GPT Image 2 · previous</option>
+        <option value="standard">Standard · 336 files</option>
+        <option value="lite">Lite · 336 files</option>
+        <option value="extended">Extended · 336 files</option>
         <option value="dev">Originals · earlier set</option>
         <option value="jpeg75">JPEG · earlier set</option>
       </select>
@@ -99,8 +103,8 @@ const about: Record<string,[string,string]> = {
     <p>Signed AI means a verified record declared AI generation or editing. We count signed AI and strong signals. The chart lets you include possible signals too.</p>
     <p>Inconclusive covers disagreement, sensitivity to processing and too little detail. A low signal cannot verify a camera capture.</p>
     <h3>What the sample can tell us</h3>
-    <p>We chose the rules before scoring 336 new files. The modes reuse the same model readings for shared inputs. Extended samples video separately. The earlier 326 files helped us develop the rules. The JPEG test covers only those earlier photos. Dataset labels can be wrong, and these sources cover a small part of what people share online.</p>
-    <p>${link('./validation.txt','New files by source')} · ${link('./trials.txt','Earlier test runs')} · ${link('./evaluation.txt','Standard results by source')}</p>
+    <p>We used the 1,195 files to refine photo checks. The video rule was already fixed. We then tested the final photo rule on a separate 400 files. Chrome decoded the media and native ONNX Runtime scored it. We repeated 140 checks in the browser. The 336-file mode comparison and the older JPEG test use development data. Labels can be wrong and familiar collections can overstate performance.</p>
+    <p>${link('./field.txt','New files by source')} · ${link('./validation.txt','Mode comparison')} · ${link('./trials.txt','Earlier test runs')} · ${link('./evaluation.txt','Standard results by source')}</p>
     ${help('limits','Limits')}`]
 };
 

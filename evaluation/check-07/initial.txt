@@ -1,0 +1,67 @@
+FrameAssay · Standard · rule 1.4 · 1195 separate files
+Chrome decoding, sampling and signature checks with native ONNX Runtime on CPU.
+No video is counted more than once. Open includes mixed and insufficient results.
+Flags include signed AI records, strong signals and possible signals.
+Known source collections. These labels cannot establish real-world accuracy.
+
+Standard · current rule
+Set                      Total Signed Strong  Poss.    Low   Open
+AI images                  479     15    158    180     26    100
+Photos                     480      0      0      0    407     73
+AI videos                  116      0     51     46      1     18
+Recordings                 120      0      0      0     62     58
+
+GPT Image 2                300      0     62    133     24     81
+Nano Banana Pro             59     15     10     26      0      8
+MidJourney                 120      0     86     21      2     11
+COCO 2017                  480      0      0      0    407     73
+Veo 3.1                     36      0     12     19      0      5
+Sora                        40      0     11     15      1     13
+Pika 2.2                    40      0     28     12      0      0
+Kinetics Mini               20      0      0      0     13      7
+DAVIS 2017                  70      0      0      0     41     29
+Pexels collection           30      0      0      0      8     22
+
+Previous Standard · rule 1.3
+AI images                  479     15    158    163     26    117
+Photos                     480      0      0      0    407     73
+AI videos                  116      0     51     43      1     21
+Recordings                 120      0      0      0     62     58
+
+GPT Image 2                300      0     62    118     24     96
+Nano Banana Pro             59     15     10     24      0     10
+MidJourney                 120      0     86     21      2     11
+COCO 2017                  480      0      0      0    407     73
+Veo 3.1                     36      0     12     16      0      8
+Sora                        40      0     11     15      1     13
+Pika 2.2                    40      0     28     12      0      0
+Kinetics Mini               20      0      0      0     13      7
+DAVIS 2017                  70      0      0      0     41     29
+Pexels collection           30      0      0      0      8     22
+
+Paired changes including possible signals
+AI images · added 17, cleared 0
+Photos · added 0, cleared 0
+AI videos · added 3, cleared 0
+Recordings · added 0, cleared 0
+
+Current flag rates with 95% Wilson intervals, including possible signals.
+These intervals do not account for label errors, related scenes or dataset bias.
+GPT Image 2         195/300  65.0%  (59.4% to 70.2%)
+AI images           353/479  73.7%  (69.6% to 77.4%)
+Photos              0/480  0.0%  (0.0% to 0.8%)
+AI videos           97/116  83.6%  (75.8% to 89.3%)
+Recordings          0/120  0.0%  (0.0% to 3.1%)
+
+Reference files flagged for review
+None
+
+Browser cross-check · 100 of these same files, including 60 GPT images.
+Same decisions on 99 / 100. Different decisions on genq-0423.jpg.
+Largest absolute score difference across 1176 paired readings on a 0–1 scale: 0.004004
+Browser subset · each file is already in the total above
+AI images                   64      1     16     24      7     16
+Photos                      12      0      0      0     12      0
+AI videos                   12      0      6      3      0      3
+Recordings                  12      0      0      0      5      7
+GPT Image 2                 60      0     15     23      7     15

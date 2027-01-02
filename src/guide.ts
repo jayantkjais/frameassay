@@ -1,3 +1,4 @@
+import field from '../public/field.json';
 import evaluation from '../public/evaluation.json';
 import validation from '../public/validation.json';
 import trials from '../public/trials.json';
@@ -48,6 +49,15 @@ interface Run {
 }
 
 export function benchmark(method:string):Run {
+  if (method==='fresh' || method==='previous') return {
+    images:'Development photos. We used these to refine the rules. Choose GPT Image 2 for the separate test.',
+    video:'Each clip counts once. Chrome sampled up to six frames and native ONNX Runtime scored them on CPU.',
+    rows:method==='fresh'?field.standard:field.previous
+  };
+  if (method==='gpt' || method==='gptBefore') return {
+    images:'Separate test with 200 GPT Image 2 images and 200 COCO photos. We fixed the rules before scoring them.',
+    rows:method==='gpt'?field.gpt:field.previousGPT
+  };
   if (method==='dev') return {
     images:'Development set · Standard on the 250 original pictures used in the JPEG experiment.',
     video:'Development set · Standard on the earlier 76 clips.',
@@ -106,7 +116,7 @@ function evaluationChart() {
       const run=benchmark(option.value);
       option.disabled=video && (!run.video || run.rows.length<4);
     }
-    if (method.selectedOptions[0]?.disabled) method.value='standard';
+    if (method.selectedOptions[0]?.disabled) method.value='fresh';
     const run=benchmark(method.value);
     const [positive,negative]=run.rows.slice(video?2:0);
     if (!positive || !negative) return;

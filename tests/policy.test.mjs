@@ -169,3 +169,41 @@ test('recurrence requires distinct moments, time coverage and a second-model che
   assert.equal(verdict(lite.slice(0,3)),'mixed');
   assert.equal(verdict(lite.map((f,i)=>i>3?{...f,measurements:[measurement('frontier',.55)]}:f)),'mixed');
 });
+
+test('stable central evidence needs another reading and cannot override a crop conflict',()=>{
+  const evaluate=(second,left,right,center=.98)=>check(center,second,{
+    views:[measurement('frontier',left),measurement('frontier',right)]
+  });
+  assert.equal(evaluate(.30,.05,.45),'possible');
+  assert.equal(evaluate(.30,.05,.15),'mixed');
+  assert.equal(evaluate(.24,.05,.45),'mixed');
+  assert.equal(evaluate(.12,.91,.4),'possible');
+  assert.equal(evaluate(.30,.85,.61,.75),'possible');
+  assert.equal(evaluate(.30,.85,.49,.75),'mixed');
+  assert.equal(evaluate(.30,.85,.61,.69),'mixed');
+  assert.equal(evaluate(.30,.85,NaN,.75),'mixed');
+});
+
+test('six-frame support must span time, include peaks and survive both encodings',()=>{
+  const clip=(values,mode='standard')=>videoDecision({
+    mode,duration:6,frames:values.map((v,i)=>({...pixels(v,.3),time:i+.5}))
+  }).kind;
+  assert.equal(clip([.99,.97,.92,.99,.88,.9]),'possible');
+  assert.equal(clip([.99,.97,.92,.99,.88,.9],'extended'),'mixed');
+  assert.equal(clip([.99,.97,.92,.89,.88,.9]),'mixed');
+  assert.equal(clip([.99,.97,.99,.84,.44,.43]),'mixed');
+});
+
+test('two locations must retain their signal separately, with no duplicate votes',()=>{
+  const region=(x,primary,resaved=primary)=>({
+    ...measurement('frontier',primary,resaved),window:{x,y:0,width:.6,height:.6}
+  });
+  const evaluate=(left,right,center=region(.2,.32))=>check(.32,.1,{
+    measurements:[center,measurement('pe_small',.1)],views:[left,right]
+  });
+  assert.equal(evaluate(region(0,.90),region(.4,.55)),'possible');
+  assert.notEqual(evaluate(region(0,.90),region(0,.90)),'possible');
+  assert.notEqual(evaluate(region(0,.90,.40),region(.4,.55,.95)),'possible');
+  assert.notEqual(evaluate(region(0,.90),region(.4,.49)),'possible');
+  assert.notEqual(evaluate(region(0,.90),region(.4,.7),region(.2,.8,.1)),'possible');
+});

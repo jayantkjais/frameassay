@@ -107,14 +107,14 @@ await browserTest(async({browser,url})=>{
   await clear();
   assert.equal(p.url(),url);
   await p.selectOption('#testMethod','dev');
-  assert.equal(await p.innerText('#aiTotal'),'97 of 125');
+  assert.equal(await p.innerText('#aiTotal'),'109 of 125');
   await p.uncheck('#includePossible');
   assert.equal(await p.innerText('#aiTotal'),'52 of 125');
   assert.equal(await p.innerText('#cameraTotal'),'1 of 125');
   await p.locator('#testGroups button').last().click();
   assert.equal(await p.innerText('#aiTotal'),'21 of 36');
   await p.check('#includePossible');
-  assert.equal(await p.innerText('#aiTotal'),'30 of 36');
+  assert.equal(await p.innerText('#aiTotal'),'32 of 36');
   await p.locator('#exampleCompare button').last().click();
   assert.equal(await p.innerText('#caseRecord'),'No record found');
   await p.locator('#exampleCompare button').first().click();

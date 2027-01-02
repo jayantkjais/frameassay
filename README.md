@@ -2,7 +2,7 @@
 
 Check a photo or video for signs of AI generation in your browser. FrameAssay reads signed **Content Credentials (C2PA)**, compares pixel patterns before and after compression, and lets you jump to individual video frames. Your files stay on your device.
 
-[**Open FrameAssay**](https://jayantkjais.github.io/frameassay/) · [Try a signed photo](https://jayantkjais.github.io/frameassay/?example=eagle) · [Inspect a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download offline ZIP](https://github.com/jayantkjais/frameassay/releases/download/v0.6.0/frameassay-0.6.0.zip) · [Test results](#how-well-did-it-work)
+[**Open FrameAssay**](https://jayantkjais.github.io/frameassay/) · [Try a signed photo](https://jayantkjais.github.io/frameassay/?example=eagle) · [Inspect a video](https://jayantkjais.github.io/frameassay/?example=leopard) · [Download offline ZIP](https://github.com/jayantkjais/frameassay/releases/download/v0.7.0/frameassay-0.7.0.zip) · [Test results](#how-well-did-it-work)
 
 <a href="https://jayantkjais.github.io/frameassay/">
   <picture>
@@ -49,7 +49,7 @@ Choose a check before you select, paste or drop your file. On a mobile connectio
 | Mode | When to use it | First web download |
 | --- | --- | --- |
 | Standard | Start here. Two models check a photo or up to six video frames, alongside signed history. | About 116 MB |
-| Lite | On a limited connection, check three photo regions or up to six frames with one model. Pixel findings are tentative. | About 69 MB |
+| Lite | Read signed history first. If a trusted record declares AI use, skip the pixel model. Otherwise check three photo regions or up to six frames. | Up to 69 MB |
 | Extended | Cross-check a photo with a third model or sample up to twelve video frames. More checks can still miss AI. | About 297 MB for photos or 116 MB for video |
 | History only | Read a signed record without loading the pixel models. Missing records leave the origin open. WebM needs a frame check. | About 10 MB |
 
@@ -67,19 +67,20 @@ Use a current browser with WebAssembly, workers and canvas support. Still JPEG, 
 
 ## How well did it work?
 
-We checked 336 new files, counting each file once per mode. The table includes signed AI records, strong signals and **possible** signals. A flag on a reference file is a potential false alarm. Inconclusive files stay in the totals.
+On a separate test of **200 GPT Image 2 images**, Standard flagged **161 (80.5%)**. The previous release flagged **135 (67.5%)** on the same files. The new checks found more patterns to investigate. **All 26 additional flags were possible signals.** The number of strong signals stayed at 63. Of the 39 remaining images, 34 were inconclusive and five showed low signals.
 
-| Mode | Generated photos flagged | Reference photos flagged | Generated clips flagged | Recordings flagged |
-| --- | ---: | ---: | ---: | ---: |
-| Standard 0.5 | 95 / 120 | 0 / 120 | 34 / 48 | 0 / 48 |
-| Standard 0.6 | 95 / 120 | 0 / 120 | 41 / 48 | 0 / 48 |
-| Extended 0.5 | 73 / 120 | 0 / 120 | 33 / 48 | 0 / 48 |
-| Extended 0.6 | 84 / 120 | 0 / 120 | 40 / 48 | 0 / 48 |
-| Lite 0.6 | 85 / 120 | 0 / 120 | 41 / 48 | 0 / 48 |
+| Test | 0.6.0 flagged | 0.7.0 flagged | Strong or signed in 0.7.0 |
+| --- | ---: | ---: | ---: |
+| GPT Image 2 | 135 / 200 | 161 / 200 | 63 / 200 |
+| Reference photos | 0 / 200 | 0 / 200 | 0 / 200 |
+| Generated clips | 94 / 116 | 97 / 116 | 51 / 116 |
+| Recorded clips | 0 / 120 | 0 / 120 | 0 / 120 |
 
-The extra detections in Standard and Extended were **tentative**. The stronger evidence counts stayed the same. More samples can expose disagreement. Extended checks a third photo model or different video moments, so it can flag fewer files than Standard.
+These are flag rates. A possible signal is a reason to check the source, and a low signal cannot establish authenticity. We include every file in the denominator. On an earlier test of 125 **recompressed reference photos**, false alarms rose from two to three. Use the original when you can.
 
-The files are distinct from our development set but come from familiar collections. Their labels can be wrong. A model might have seen related content during training. Low readings cannot prove camera origin, and a video result covers sampled frames only. [See the results by source](public/validation.txt) · [Inspect the method and files](docs/method.md#testing-on-new-files)
+We tested 1,595 distinct files in two batches. The first included 959 images and 236 videos. We used those images to improve the rule, so the photo rows above use only the 400 new images in the second batch. We fixed the video rule before the first batch. Each clip counts once. All files came from familiar collections. The results cannot predict performance on every generator or on posts from social media.
+
+Chrome decoded the files. Native ONNX Runtime scored them on CPU. We repeated 140 checks with the browser engine and got the same verdict on 139, including all 40 repeats from the second batch. [See the results by source and uncertainty intervals](public/field.txt) · [Read how we tested](docs/method.md#testing-on-new-files) · [Compare modes](public/validation.txt)
 
 ### Why did Extended miss two extra photos?
 
@@ -87,20 +88,16 @@ In the [original six-photo check](docs/method.md#twelve-file-follow-up-on-rule-1
 
 ### Can I run it on a phone?
 
-Try Lite first if you have limited memory or data. Its single 44 MB model checks one region or moment at a time. A high reading from that model can only produce a possible pixel signal. The web download includes additional software, and analysis needs more memory than the download size.
+Choose **Lite** on a limited connection. For a trusted signed declaration of AI generation or editing, it skips the pixel model. **History only** skips all pixel checks, even when the file has no record.
 
-In two desktop Chrome runs using a phone viewport, Lite peaked at 588–719 MiB for one photo and 687–787 MiB for one video. Those readings include browser overhead. Physical phone requirements remain unverified. [Memory checks](docs/method.md#memory-on-a-small-screen) · [What happened when we removed all neural weights](experiments/patches/README.md)
-
-### Earlier tests
-
-On the 326 files used during development, Standard flagged 97 of 125 generated pictures and 30 of 36 generated clips. It flagged two reference pictures, one with a strong signal. [Development data](public/evaluation.txt) · [Paired tests and JPEG copies](public/trials.txt)
+Standard now releases one model before loading the next. In two Chrome runs at a 375 × 667 touch viewport, the study photo peaked at 685 and 696 MiB, down from 866 and 759 MiB. The leopard clip peaked at 655 and 695 MiB, down from 747 and 757 MiB. These are desktop renderer measurements. Real phones, files and browser limits vary. [See the memory tests](docs/method.md#memory-on-a-small-screen).
 
 ## Run offline
 
-[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.6.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.6.0/frameassay-0.6.0.zip.sha256)
+[Release notes](https://github.com/jayantkjais/frameassay/releases/tag/v0.7.0) · [ZIP checksum](https://github.com/jayantkjais/frameassay/releases/download/v0.7.0/frameassay-0.7.0.zip.sha256)
 
 
-[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.6.0.zip` for this release. GitHub’s automatic source archives omit the models.
+[Download the portable ZIP](https://github.com/jayantkjais/frameassay/releases/latest), extract it, and open **Open FrameAssay.command** on macOS or **Open FrameAssay.cmd** on Windows. Use the file named `frameassay-0.7.0.zip` for this release. GitHub’s automatic source archives omit the models.
 
 The launchers require Python 3.9 or later. You can also start it in the extracted directory on Linux, Windows or macOS.
 

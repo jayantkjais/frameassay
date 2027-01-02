@@ -1,6 +1,6 @@
 import type { Clip, Frame, Measurement, Credential, Decision, Mode, ModelID, PixelReport, Result } from './types.ts';
 
-export const ruleVersion = '1.3';
+export const ruleVersion = '1.5';
 export const modelIDs = (mode: Mode): ModelID[] => mode === 'lite' ? ['frontier'] : mode === 'extended'
   ? ['frontier', 'pe_small', 'smaug'] : ['frontier', 'pe_small'];
 
@@ -77,6 +77,36 @@ export function pixelDecision({ measurements, failed, limitations, views }: Pixe
       detail:'One model found a persistent signal across three areas before and after compression. '+
         (low.length ? 'Other readings conflict. Treat this as a lead only.' : 'The models did not all agree. Check the original source.')};
   }
+  // For a partial signal, require a second stable view or support from
+  // another detector. Never infer a location for an edit from these crops.
+  if (views.length===2 && sidesAgree(()=>true) && views.every(stable)) {
+    const secondary = valid.find(m=>m.id==='pe_small')!;
+    const [larger,smaller] = views.map(floor).sort((a,b)=>b-a);
+    const across = floor(primary)>=0.7 && larger! >= 0.8 && smaller! >= 0.5 && floor(secondary)>=0.2;
+    const localized = floor(primary)>=0.95 && (larger! >= 0.9 || floor(secondary)>=0.25);
+    const dissent = mode==='extended' && (valid.some(m=>floor(m)<=0.2) ||
+      views.some(m=>Math.abs(m.primary-m.resaved)>0.25));
+    if (!dissent && (across || localized)) {
+      return {kind:'possible',title:'Possible AI signal',
+        detail:(across ? 'A pattern persisted across three regions after compression.'
+          : 'The center scored high twice, with partial support from another reading.')+
+          ' The models did not agree on a strong signal. Verify the source before acting.'};
+    }
+  }
+  // The two strongest *distinct* views need not include the center. Compare
+  // each location with itself after compression before ranking the views.
+  if (mode==='standard' && sidesAgree(()=>true)) {
+    const regions = [primary,...views].filter(stable).filter((m,i,all)=>
+      m.window && all.findIndex(other=>other.window && other.window.x===m.window.x &&
+        other.window.y===m.window.y && other.window.width===m.window.width &&
+        other.window.height===m.window.height)===i);
+    const scores = regions.map(floor).sort((a,b)=>b-a);
+    if (scores.length>=2 && scores[0]!>=0.85 && scores[1]!>=0.5) {
+      return {kind:'possible',title:'Possible AI signal',
+        detail:'One region scored high and another showed a weaker pattern. Both persisted after compression. '+
+          'These are overlapping views from a single model. Check the source before drawing a conclusion.'};
+    }
+  }
   if (high.length && low.length) return {kind:'mixed',title:'Models disagree',
     detail:'One model consistently signaled AI while another found very little evidence. The origin is uncertain.'};
   // Two stable votes can support a tentative result only when the third
@@ -107,17 +137,24 @@ export function persistentFrames(clip: Clip): Frame[] {
   const frames = clip.frames.filter(f=>f.repeatOf===undefined);
   const n = frames.length;
   if (n<4 || !(clip.duration>0)) return [];
-  const hits=frames.filter(f=>{
+  const candidates=frames.filter(f=>{
     const verdict=pixelDecision(f,frameMode(clip.mode));
-    const primary=f.measurements.find(m=>m.id==='frontier');
-    return verdict.kind!=='unknown' && verdict.kind!=='weak' && primary &&
-      f.measurements.every(stable) && floor(primary)>=0.95;
+    return verdict.kind!=='unknown' && verdict.kind!=='weak' && f.measurements.every(stable);
   });
-  if (hits.length<Math.ceil(n*2/3) || !hits.some(f=>f.time<clip.duration/2) ||
-      !hits.some(f=>f.time>=clip.duration/2)) return [];
-  if (clip.mode==='lite') return hits.length>=Math.ceil(n*0.8) ? hits : [];
-  const supported=hits.filter(f=>f.measurements.some(m=>m.id==='pe_small' && floor(m)>0.2));
-  return supported.length>=Math.ceil(n/2) ? hits : [];
+  const above=(threshold:number)=>candidates.filter(f=>floor(f.measurements.find(m=>m.id==='frontier')!)>=threshold);
+  const spansBothHalves=(hits:Frame[])=>hits.some(f=>f.time<clip.duration/2) && hits.some(f=>f.time>=clip.duration/2);
+  const hits=above(0.95);
+  if (clip.mode==='lite') return hits.length>=Math.ceil(n*0.8) && spansBothHalves(hits) ? hits : [];
+
+  // Allow a few lower readings between peaks only when the other model
+  // also supports the sequence. Keep low and skipped frames in n.
+  const supported=(samples:Frame[])=>samples.length>=Math.ceil(n*2/3) && spansBothHalves(samples) &&
+    samples.filter(f=>f.measurements.some(m=>m.id==='pe_small' && floor(m)>0.2)).length>=Math.ceil(n/2);
+  if (supported(hits)) return hits;
+  // The six-frame fallback produced a false flag on a longer timeline.
+  if (clip.mode!=='standard' || hits.length<Math.ceil(n/2)) return [];
+  const sustained=above(0.85);
+  return supported(sustained) ? sustained : [];
 }
 
 export function videoDecision(clip: Clip): Decision {

@@ -10,8 +10,8 @@ const repetitions=Number(process.argv[2]??1);
 assert(Number.isSafeInteger(repetitions)&&repetitions>0);
 process.env.WEB_RUNTIME='1';
 for(let i=0;i<repetitions;i++) {
-  for (const file of ['study.png','leopard.mp4']) {
-    const modes=file.endsWith('png')?['lite','standard','extended']:['lite','standard'];
+  for (const file of ['eagle.png','study.png','leopard.mp4']) {
+    const modes=file==='eagle.png'?['lite']:file.endsWith('png')?['lite','standard','extended']:['lite','standard'];
     for (const mode of (i%2?modes.reverse():modes)) await browserTest(async ({url,browser})=>{
       const session=await browser.newBrowserCDPSession();
       const page=await browser.newPage({viewport:{width:375,height:667},isMobile:true,hasTouch:true});
@@ -47,7 +47,7 @@ for(let i=0;i<repetitions;i++) {
         finished=true;
         await monitor;
       }
-      if(mode==='lite') assert.deepEqual([...weights],['frontier.onnx']);
+      if(mode==='lite') assert.deepEqual([...weights],file==='eagle.png'?[]:['frontier.onnx']);
       console.log(JSON.stringify({file,mode,run:i+1,browser:browser.version(),samples,
         idleMiB:Math.round(idle),peakMiB:Math.round(peak),models:[...weights]}));
     });

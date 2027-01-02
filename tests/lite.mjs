@@ -6,6 +6,19 @@ import { browserTest } from './support.mjs';
 
 const examples=JSON.parse(await readFile('public/examples/reports.json','utf8')).records;
 await browserTest(async ({browser,url})=>{
+  // A verified declaration of AI use needs no pixel confirmation in Lite.
+  const signed=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,isMobile:true});
+  const downloads=[];
+  signed.on('request',r=>{if(/\.onnx|ort-wasm/.test(r.url())) downloads.push(r.url())});
+  await signed.goto(url);
+  await signed.tap('#lite');
+  await signed.setInputFiles('#choose','public/examples/eagle.png');
+  await signed.waitForSelector('#saveHistory',{timeout:90000});
+  assert.match(await signed.innerText('#outcome'),/Signed as AI-generated/);
+  assert.deepEqual(downloads,[]);
+  assert(await signed.isVisible('#fullCheck'));
+  await signed.close();
+  console.log('Verified AI record in Lite without downloading pixel models');
   for (const name of ['study.png','leopard.mp4']) {
     const p=await browser.newPage({
       viewport:{width:375,height:667},isMobile:true,hasTouch:true,reducedMotion:'reduce'

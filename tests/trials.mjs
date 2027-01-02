@@ -6,7 +6,9 @@ const data=async name=>JSON.parse(await readFile(new URL('../public/'+name,impor
 const {rows:dev}=await data('evaluation.json');
 const {jpeg75}=await data('trials.json');
 const {standard,extended,lite}=await data('validation.json');
-const runs={standard,extended,lite,dev,jpeg75};
+const field=await data('field.json');
+const runs={fresh:field.standard,previous:field.previous,gpt:field.gpt,gptBefore:field.previousGPT,
+  standard,extended,lite,dev,jpeg75};
 const flags=(r,include)=>r.high+r.signed+(include?r.possible:0);
 const fields=['signed','high','possible','low','uncertain','n'];
 
@@ -69,7 +71,7 @@ await browserTest(async({browser,url})=>{
       }
       await layout();
     };
-    assert.equal(await method.inputValue(),'standard');
+    assert.equal(await method.inputValue(),'fresh');
     for (const name of Object.keys(runs)) {
       await method.selectOption(name);
       await readout(name,0);
@@ -79,9 +81,12 @@ await browserTest(async({browser,url})=>{
     }
     assert.match(await page.innerText('#testConditions'),/75/);
     await select(groups.last());
-    assert.equal(await method.inputValue(),'standard');
+    assert.equal(await method.inputValue(),'fresh');
     assert(await method.locator('option[value="jpeg75"]').isDisabled());
-    await readout('standard',2);
+    await readout('fresh',2);
+    assert(await method.locator('option[value="gpt"]').isDisabled());
+    await method.selectOption('previous');
+    await readout('previous',2);
     await method.selectOption('extended');
     await readout('extended',2);
     await include.press('Space');

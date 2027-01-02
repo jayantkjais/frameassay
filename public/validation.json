@@ -5,9 +5,9 @@
       "n": 120,
       "signed": 15,
       "high": 50,
-      "possible": 30,
+      "possible": 38,
       "low": 6,
-      "uncertain": 19
+      "uncertain": 11
     },
     {
       "group": "Photos",
@@ -23,9 +23,9 @@
       "n": 48,
       "signed": 0,
       "high": 21,
-      "possible": 20,
+      "possible": 21,
       "low": 0,
-      "uncertain": 7
+      "uncertain": 6
     },
     {
       "group": "Recordings",
@@ -43,12 +43,12 @@
       "n": 120,
       "signed": 15,
       "high": 43,
-      "possible": 26,
+      "possible": 27,
       "low": 3,
-      "uncertain": 33,
+      "uncertain": 32,
       "inclusive": {
         "raised": 0,
-        "cleared": 11
+        "cleared": 18
       },
       "strict": {
         "raised": 0,
@@ -81,7 +81,7 @@
       "low": 0,
       "uncertain": 8,
       "inclusive": {
-        "raised": 1,
+        "raised": 0,
         "cleared": 2
       },
       "strict": {
@@ -118,7 +118,7 @@
       "uncertain": 33,
       "inclusive": {
         "raised": 0,
-        "cleared": 10
+        "cleared": 18
       },
       "strict": {
         "raised": 0,
@@ -152,7 +152,7 @@
       "uncertain": 6,
       "inclusive": {
         "raised": 1,
-        "cleared": 1
+        "cleared": 2
       },
       "strict": {
         "raised": 0,
